@@ -206,7 +206,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.2}
+  m_LocalPosition: {x: 0, y: 0.36, z: 0.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -538,7 +538,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputController
   speedMove: 5.6
+  heightJump: 1.5
+  heightCrouch: 1.1
+  heightCrouchCamera: 0.12
+  transCrouch: 8.4
   sensitivityLook: 0.32
+  yGravity: -9.81
 --- !u!43 &1809648871
 Mesh:
   m_ObjectHideFlags: 0

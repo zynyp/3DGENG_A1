@@ -5,23 +5,42 @@ using UnityEngine.InputSystem;
 public class InputController : MonoBehaviour
 {
     [SerializeField] private float speedMove;
+
+    [SerializeField] private float heightJump;
+
+    [SerializeField] private float heightCrouch;
+    [SerializeField] private float heightCrouchCamera;
+    [SerializeField] private float transCrouch;
+
     [SerializeField] private float sensitivityLook;
+
+    [SerializeField] private float yGravity;
 
     private CharacterController controller;
     private InputMain input;
 
     private new Camera camera;
 
+    private Vector3 vel;
+
+    private float heightNormal;
+    private float heightNormalCamera;
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
-        input = new();
+        input = new(); // must be assigned here since OnEnable() runs before Start()
 
         camera = GetComponentInChildren<Camera>();
     }
 
     private void Start()
     {
+        vel = Vector3.zero;
+
+        heightNormal = controller.height;
+        heightNormalCamera = camera.transform.localPosition.y;
+
         camera.transform.localRotation = Quaternion.Euler(Vector3.zero); // fix issue where the camera will start facing in the extreme up direction.
     }
 
@@ -39,7 +58,17 @@ public class InputController : MonoBehaviour
 
     private void Update()
     {
+        vel.x = 0.0f;
+        vel.z = 0.0f;
+
         Move();
+
+        Jump();
+        Crouch();
+        Sprint();
+
+        controller.Move(vel * Time.deltaTime);
+
         Look();
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame) CursorUnlock();
@@ -57,7 +86,38 @@ public class InputController : MonoBehaviour
         movement.y = 0.0f;
         movement.Normalize();
 
-        controller.Move(speedMove * Time.deltaTime * movement);
+        vel += speedMove * movement;
+    }
+
+    private void Jump()
+    {
+        if (controller.isGrounded)
+        {
+            if (vel.y <= 0.0f) vel.y = -2.0f; // keep the character grounded
+            if (input.Player.Jump.IsPressed()) vel.y = Mathf.Sqrt(heightJump * -2.0f * yGravity);
+        }
+
+        vel.y += yGravity * Time.deltaTime;
+    }
+
+    private void Crouch()
+    {
+        bool isCrouching = input.Player.Crouch.IsPressed();
+
+        float heightPrev = controller.height;
+        controller.height = isCrouching ? heightCrouch : heightNormal;
+
+        float heightDiff = (controller.height - heightPrev) / 2.0f;
+
+        controller.Move(heightDiff * Vector3.up);
+
+        camera.transform.localPosition = camera.transform.localPosition.WithY(camera.transform.localPosition.y - heightDiff);
+        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y, isCrouching ? heightCrouchCamera : heightNormalCamera, transCrouch * Time.deltaTime));
+    }
+
+    private void Sprint()
+    {
+
     }
 
     private void Look()
