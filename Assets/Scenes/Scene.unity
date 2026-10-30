@@ -541,8 +541,13 @@ MonoBehaviour:
   heightJump: 1.5
   heightCrouch: 1.1
   heightCrouchCamera: 0.12
+  speedMulCrouch: 0.56
   transCrouch: 8.4
+  speedMulSprint: 1.44
+  fovSprint: 84
+  transSprint: 3.6
   sensitivityLook: 0.32
+  transSpeedMul: 5.6
   yGravity: -9.81
 --- !u!43 &1809648871
 Mesh:

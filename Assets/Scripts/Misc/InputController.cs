@@ -4,15 +4,30 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class InputController : MonoBehaviour
 {
+    private enum StateMovement
+    { 
+        Normal,
+
+        Crouch,
+        Sprint
+    }
+
     [SerializeField] private float speedMove;
 
     [SerializeField] private float heightJump;
 
-    [SerializeField] private float heightCrouch;
-    [SerializeField] private float heightCrouchCamera;
-    [SerializeField] private float transCrouch;
+    [SerializeField] private float   heightCrouch;
+    [SerializeField] private float   heightCrouchCamera;
+    [SerializeField] private float speedMulCrouch;
+    [SerializeField] private float    transCrouch;
+
+    [SerializeField] private float speedMulSprint;
+    [SerializeField] private float      fovSprint;
+    [SerializeField] private float    transSprint;
 
     [SerializeField] private float sensitivityLook;
+
+    [SerializeField] private float transSpeedMul;
 
     [SerializeField] private float yGravity;
 
@@ -22,9 +37,14 @@ public class InputController : MonoBehaviour
     private new Camera camera;
 
     private Vector3 vel;
+    private float speedMul;
+
+    private StateMovement stateMovement;
 
     private float heightNormal;
     private float heightNormalCamera;
+
+    private float fovNormal;
 
     private void Awake()
     {
@@ -37,9 +57,14 @@ public class InputController : MonoBehaviour
     private void Start()
     {
         vel = Vector3.zero;
+        speedMul = 1.0f;
+
+        stateMovement = StateMovement.Normal;
 
         heightNormal = controller.height;
         heightNormalCamera = camera.transform.localPosition.y;
+
+        fovNormal = camera.fieldOfView;
 
         camera.transform.localRotation = Quaternion.Euler(Vector3.zero); // fix issue where the camera will start facing in the extreme up direction.
     }
@@ -86,7 +111,23 @@ public class InputController : MonoBehaviour
         movement.y = 0.0f;
         movement.Normalize();
 
-        vel += speedMove * movement;
+        speedMul =
+            Mathf.Lerp(
+                speedMul,
+                stateMovement switch
+                {
+                    StateMovement.Normal => 1.0f,
+
+                    StateMovement.Crouch => speedMulCrouch,
+                    StateMovement.Sprint => speedMulSprint,
+
+                    _ => 1.0f
+                },
+
+                transSpeedMul * Time.deltaTime
+            );
+
+        vel += speedMove * speedMul * movement;
     }
 
     private void Jump()
@@ -102,7 +143,9 @@ public class InputController : MonoBehaviour
 
     private void Crouch()
     {
-        bool isCrouching = input.Player.Crouch.IsPressed();
+        if (input.Player.Crouch.WasPressedThisFrame()) stateMovement = stateMovement == StateMovement.Crouch ? StateMovement.Normal : StateMovement.Crouch;
+
+        bool isCrouching = stateMovement == StateMovement.Crouch;
 
         float heightPrev = controller.height;
         controller.height = isCrouching ? heightCrouch : heightNormal;
@@ -117,7 +160,10 @@ public class InputController : MonoBehaviour
 
     private void Sprint()
     {
+        if (input.Player.Sprint.WasPressedThisFrame()) stateMovement = stateMovement == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
 
+        bool isSprinting = stateMovement == StateMovement.Sprint;
+        camera.fieldOfView = Mathf.LerpAngle(camera.fieldOfView, isSprinting ? fovSprint : fovNormal, transSprint * Time.deltaTime);
     }
 
     private void Look()
