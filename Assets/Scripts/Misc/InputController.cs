@@ -152,6 +152,9 @@ public class InputController : MonoBehaviour
             if (input.Player.Jump.IsPressed()) vel.y = Mathf.Sqrt(heightJump * -2.0f * yGravity);
         }
 
+        // if the character hits on the head, remove any upward velocity
+        if ((controller.collisionFlags & CollisionFlags.Above) != 0 && vel.y > 0.0f) vel.y = 0.0f; 
+
         vel.y += yGravity * Time.deltaTime;
     }
 
