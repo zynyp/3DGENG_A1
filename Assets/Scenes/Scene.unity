@@ -1149,12 +1149,16 @@ MonoBehaviour:
   heightCrouch: 1.1
   heightCrouchCamera: 0.12
   speedMulCrouch: 0.56
+  bobMulCrouch: 0.64
   transCrouch: 8.4
   speedMulSprint: 1.44
   fovSprint: 84
   transSprint: 3.6
   sensitivityLook: 0.32
   transSpeedMul: 5.6
+  ampBob: 0.28
+  freqBob: 7.2
+  transBob: 9.6
   yGravity: -9.81
 --- !u!1 &764631434
 GameObject:

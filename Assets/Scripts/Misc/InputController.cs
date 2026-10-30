@@ -19,6 +19,7 @@ public class InputController : MonoBehaviour
     [SerializeField] private float   heightCrouch;
     [SerializeField] private float   heightCrouchCamera;
     [SerializeField] private float speedMulCrouch;
+    [SerializeField] private float   bobMulCrouch;
     [SerializeField] private float    transCrouch;
 
     [SerializeField] private float speedMulSprint;
@@ -29,6 +30,10 @@ public class InputController : MonoBehaviour
 
     [SerializeField] private float transSpeedMul;
 
+    [SerializeField] private float   ampBob;
+    [SerializeField] private float  freqBob;
+    [SerializeField] private float transBob;
+
     [SerializeField] private float yGravity;
 
     private CharacterController controller;
@@ -36,10 +41,13 @@ public class InputController : MonoBehaviour
 
     private new Camera camera;
 
+    private StateMovement stateMovement;
+
     private Vector3 vel;
     private float speedMul;
 
-    private StateMovement stateMovement;
+    private float       amtBob;
+    private float timeStartBob;
 
     private float heightNormal;
     private float heightNormalCamera;
@@ -56,10 +64,13 @@ public class InputController : MonoBehaviour
 
     private void Start()
     {
+        stateMovement = StateMovement.Normal;
+
         vel = Vector3.zero;
         speedMul = 1.0f;
 
-        stateMovement = StateMovement.Normal;
+              amtBob = 0.0f;
+        timeStartBob = 0.0f;
 
         heightNormal = controller.height;
         heightNormalCamera = camera.transform.localPosition.y;
@@ -128,6 +139,9 @@ public class InputController : MonoBehaviour
             );
 
         vel += speedMove * speedMul * movement;
+
+        if (input.Player.Move.WasPressedThisFrame()) timeStartBob = Time.time;
+        amtBob = input.Player.Move.IsPressed() ? Mathf.Sin((Time.time - timeStartBob) * freqBob) * ampBob : Mathf.Lerp(amtBob, 0.0f, transBob * Time.deltaTime);
     }
 
     private void Jump()
@@ -155,7 +169,7 @@ public class InputController : MonoBehaviour
         controller.Move(heightDiff * Vector3.up);
 
         camera.transform.localPosition = camera.transform.localPosition.WithY(camera.transform.localPosition.y - heightDiff);
-        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y, isCrouching ? heightCrouchCamera : heightNormalCamera, transCrouch * Time.deltaTime));
+        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y, (isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob), transCrouch * Time.deltaTime));
     }
 
     private void Sprint()
