@@ -141,7 +141,7 @@ public class InputController : MonoBehaviour
         vel += speedMove * speedMul * movement;
 
         if (input.Player.Move.WasPressedThisFrame()) timeStartBob = Time.time;
-        amtBob = input.Player.Move.IsPressed() ? Mathf.Sin((Time.time - timeStartBob) * freqBob) * ampBob : Mathf.Lerp(amtBob, 0.0f, transBob * Time.deltaTime);
+        amtBob = input.Player.Move.IsPressed() && controller.isGrounded ? Mathf.Sin((Time.time - timeStartBob) * freqBob) * ampBob : Mathf.Lerp(amtBob, 0.0f, transBob * Time.deltaTime);
     }
 
     private void Jump()
