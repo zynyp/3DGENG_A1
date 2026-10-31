@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2386852873993738597}
   - component: {fileID: 4626535393792054532}
   - component: {fileID: 4616109798630850930}
+  - component: {fileID: 3415577633961028206}
   m_Layer: 0
   m_Name: Target
   m_TagString: Untagged
@@ -47,10 +48,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfafd9755817eea41a876f831b51f8bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectTarget
-  thresholdHit: 0.42
-  onHit:
-    m_PersistentCalls:
-      m_Calls: []
   transFall: 14.4
 --- !u!54 &4616109798630850930
 Rigidbody:
@@ -79,6 +76,23 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &3415577633961028206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6331035486493208743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c76e0a774f9d5f24da35317db1531a88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractionHit
+  thresholdHit: 0.42
+  onHit:
+    m_PersistentCalls:
+      m_Calls: []
+  allowMultipleHits: 0
 --- !u!1 &6635670508388155331
 GameObject:
   m_ObjectHideFlags: 0
