@@ -22,17 +22,18 @@ public class InputController : MonoBehaviour
     [SerializeField] private float   bobMulCrouch;
     [SerializeField] private float    transCrouch;
 
-    [SerializeField] private float speedMulSprint;
-    [SerializeField] private float      fovSprint;
-    [SerializeField] private float    transSprint;
+    [SerializeField] private float     speedMulSprint;
+    [SerializeField] private float          fovSprint;
+    [SerializeField] private float   freqBobMulSprint;
+    [SerializeField] private float        transSprint;
 
     [SerializeField] private float sensitivityLook;
 
     [SerializeField] private float transSpeedMul;
 
-    [SerializeField] private float   ampBob;
-    [SerializeField] private float  freqBob;
-    [SerializeField] private float transBob;
+    [SerializeField] private float       ampBob;
+    [SerializeField] private float      freqBob;
+    [SerializeField] private float     transBob;
 
     [SerializeField] private float yGravity;
 
@@ -47,6 +48,7 @@ public class InputController : MonoBehaviour
     private float speedMul;
 
     private float       amtBob;
+    private float   freqMulBob;
     private float timeStartBob;
 
     private float heightNormal;
@@ -70,6 +72,7 @@ public class InputController : MonoBehaviour
         speedMul = 1.0f;
 
               amtBob = 0.0f;
+          freqMulBob = 1.0f;
         timeStartBob = 0.0f;
 
         heightNormal = controller.height;
@@ -141,7 +144,7 @@ public class InputController : MonoBehaviour
         vel += speedMove * speedMul * movement;
 
         if (input.Player.Move.WasPressedThisFrame()) timeStartBob = Time.time;
-        amtBob = input.Player.Move.IsPressed() && controller.isGrounded ? Mathf.Sin((Time.time - timeStartBob) * freqBob) * ampBob : Mathf.Lerp(amtBob, 0.0f, transBob * Time.deltaTime);
+        amtBob = input.Player.Move.IsPressed() && controller.isGrounded ? Mathf.Sin((Time.time - timeStartBob) * freqBob * freqMulBob) * ampBob : Mathf.Lerp(amtBob, 0.0f, transBob * Time.deltaTime);
     }
 
     private void Jump()
@@ -172,7 +175,7 @@ public class InputController : MonoBehaviour
         controller.Move(heightDiff * Vector3.up);
 
         camera.transform.localPosition = camera.transform.localPosition.WithY(camera.transform.localPosition.y - heightDiff);
-        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y, (isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob), transCrouch * Time.deltaTime));
+        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y, isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob, transCrouch * Time.deltaTime));
     }
 
     private void Sprint()
@@ -180,6 +183,8 @@ public class InputController : MonoBehaviour
         if (input.Player.Sprint.WasPressedThisFrame()) stateMovement = stateMovement == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
 
         bool isSprinting = stateMovement == StateMovement.Sprint;
+
+        freqMulBob = isSprinting ? freqBobMulSprint : 1.0f;
         camera.fieldOfView = Mathf.LerpAngle(camera.fieldOfView, isSprinting ? fovSprint : fovNormal, transSprint * Time.deltaTime);
     }
 
