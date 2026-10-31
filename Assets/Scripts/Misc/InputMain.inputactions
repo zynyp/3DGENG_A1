@@ -47,6 +47,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Shoot",
+                    "type": "Button",
+                    "id": "a1dab49a-9cd4-4c48-a72d-d49d3385aabe",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Look",
                     "type": "Value",
                     "id": "50fe9b26-d433-4689-87fd-fa7d32de5bc3",
@@ -154,6 +164,17 @@
                     "processors": "",
                     "groups": ";PC",
                     "action": "Look",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3bb63b7d-e19d-4e45-8423-7bc79124fc3e",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "Shoot",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
