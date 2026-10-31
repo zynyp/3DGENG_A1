@@ -1,41 +1,38 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(ControllerMovement))]
 [RequireComponent(typeof(CharacterController))]
-public class InputController : MonoBehaviour
+public class ControllerInput : MonoBehaviour
 {
     private enum StateMovement
-    { 
+    {
         Normal,
 
         Crouch,
         Sprint
     }
 
-    [SerializeField] private float speedMove;
-
-    [SerializeField] private float heightJump;
-
-    [SerializeField] private float   heightCrouch;
-    [SerializeField] private float   heightCrouchCamera;
+    [SerializeField] private float heightCrouch;
+    [SerializeField] private float heightCrouchCamera;
     [SerializeField] private float speedMulCrouch;
-    [SerializeField] private float   bobMulCrouch;
-    [SerializeField] private float    transCrouch;
+    [SerializeField] private float bobMulCrouch;
+    [SerializeField] private float transCrouch;
 
-    [SerializeField] private float     speedMulSprint;
-    [SerializeField] private float          fovSprint;
-    [SerializeField] private float   freqBobMulSprint;
-    [SerializeField] private float        transSprint;
+    [SerializeField] private float speedMulSprint;
+    [SerializeField] private float fovSprint;
+    [SerializeField] private float freqBobMulSprint;
+    [SerializeField] private float transSprint;
 
     [SerializeField] private float sensitivityLook;
 
     [SerializeField] private float transSpeedMul;
 
-    [SerializeField] private float       ampBob;
-    [SerializeField] private float      freqBob;
-    [SerializeField] private float     transBob;
+    [SerializeField] private float ampBob;
+    [SerializeField] private float freqBob;
+    [SerializeField] private float transBob;
 
-    [SerializeField] private float yGravity;
+    private ControllerMovement movement;
 
     private CharacterController controller;
     private InputMain input;
@@ -44,11 +41,8 @@ public class InputController : MonoBehaviour
 
     private StateMovement stateMovement;
 
-    private Vector3 vel;
-    private float speedMul;
-
-    private float       amtBob;
-    private float   freqMulBob;
+    private float amtBob;
+    private float freqMulBob;
     private float timeStartBob;
 
     private float heightNormal;
@@ -58,6 +52,8 @@ public class InputController : MonoBehaviour
 
     private void Awake()
     {
+        movement = GetComponent<ControllerMovement>();
+
         controller = GetComponent<CharacterController>();
         input = new(); // must be assigned here since OnEnable() runs before Start()
 
@@ -68,11 +64,8 @@ public class InputController : MonoBehaviour
     {
         stateMovement = StateMovement.Normal;
 
-        vel = Vector3.zero;
-        speedMul = 1.0f;
-
-              amtBob = 0.0f;
-          freqMulBob = 1.0f;
+        amtBob = 0.0f;
+        freqMulBob = 1.0f;
         timeStartBob = 0.0f;
 
         heightNormal = controller.height;
@@ -97,16 +90,11 @@ public class InputController : MonoBehaviour
 
     private void Update()
     {
-        vel.x = 0.0f;
-        vel.z = 0.0f;
-
         Move();
 
         Jump();
         Crouch();
         Sprint();
-
-        controller.Move(vel * Time.deltaTime);
 
         Look();
 
@@ -119,15 +107,17 @@ public class InputController : MonoBehaviour
         Vector2 inputMove = input.Player.Move.ReadValue<Vector2>();
 
         Vector3 movement =
-            camera.transform.right   * inputMove.x +
+            camera.transform.right * inputMove.x +
             camera.transform.forward * inputMove.y;
 
         movement.y = 0.0f;
         movement.Normalize();
 
-        speedMul =
+        this.movement.movement = movement;
+
+        this.movement.speedMul =
             Mathf.Lerp(
-                speedMul,
+                this.movement.speedMul,
                 stateMovement switch
                 {
                     StateMovement.Normal => 1.0f,
@@ -141,24 +131,13 @@ public class InputController : MonoBehaviour
                 transSpeedMul * Time.deltaTime
             );
 
-        vel += speedMove * speedMul * movement;
-
         if (input.Player.Move.WasPressedThisFrame()) timeStartBob = Time.time;
         amtBob = input.Player.Move.IsPressed() && controller.isGrounded ? Mathf.Sin((Time.time - timeStartBob) * freqBob * freqMulBob) * ampBob : Mathf.Lerp(amtBob, 0.0f, transBob * Time.deltaTime);
     }
 
     private void Jump()
     {
-        if (controller.isGrounded)
-        {
-            if (vel.y <= 0.0f) vel.y = -2.0f; // keep the character grounded
-            if (input.Player.Jump.IsPressed()) vel.y = Mathf.Sqrt(heightJump * -2.0f * yGravity);
-        }
-
-        // if the character hits on the head, remove any upward velocity
-        if ((controller.collisionFlags & CollisionFlags.Above) != 0 && vel.y > 0.0f) vel.y = 0.0f; 
-
-        vel.y += yGravity * Time.deltaTime;
+        if (input.Player.Jump.IsPressed()) movement.DoJump = true;
     }
 
     private void Crouch()
@@ -172,7 +151,7 @@ public class InputController : MonoBehaviour
 
         float heightDiff = (controller.height - heightPrev) / 2.0f;
 
-        controller.Move(heightDiff * Vector3.up);
+        if (Mathf.Abs(heightDiff) > 0.01f) controller.Move(heightDiff * Vector3.up);
 
         camera.transform.localPosition = camera.transform.localPosition.WithY(camera.transform.localPosition.y - heightDiff);
         camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y, isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob, transCrouch * Time.deltaTime));
