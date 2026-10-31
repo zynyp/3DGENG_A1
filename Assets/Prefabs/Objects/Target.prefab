@@ -48,7 +48,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfafd9755817eea41a876f831b51f8bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectTarget
+  transDesaturate: 5.6
   transFall: 14.4
+  tFace: {fileID: 3005396781224876070}
 --- !u!54 &4616109798630850930
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -91,7 +93,19 @@ MonoBehaviour:
   thresholdHit: 0.42
   onHit:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4626535393792054532}
+        m_TargetAssemblyTypeName: ObjectTarget, Assembly-CSharp
+        m_MethodName: set_DoDesaturate
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   allowMultipleHits: 0
 --- !u!1 &6635670508388155331
 GameObject:
