@@ -1,0 +1,28 @@
+using UnityEngine;
+using UnityEngine.Events;
+
+public class InteractionHit : MonoBehaviour
+{
+    [SerializeField] private float thresholdHit;
+    [SerializeField] private UnityEvent onHit;
+
+    [SerializeField] private bool allowMultipleHits;
+
+    private bool hasBeenHit;
+
+    private void Start()
+    {
+        hasBeenHit = false;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        ContactPoint contact = collision.contacts[0];
+
+        if (Vector3.Dot(-contact.normal, transform.up) >= thresholdHit && (allowMultipleHits || !hasBeenHit))
+        {
+            onHit.Invoke();
+            hasBeenHit = true;
+        }
+    }
+}
