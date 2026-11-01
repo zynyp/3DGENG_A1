@@ -25,4 +25,12 @@ public class InteractionHit : MonoBehaviour
             hasBeenHit = true;
         }
     }
+
+    public void ForceHit()
+    {
+        if (!allowMultipleHits && hasBeenHit) return;
+
+        onHit.Invoke();
+        hasBeenHit = true;
+    }
 }

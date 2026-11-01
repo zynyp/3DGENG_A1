@@ -48,7 +48,7 @@ public class ControllerWeapon : MonoBehaviour
             Vector3 directionLocal = new Vector3(posScreenTarget.x, posScreenTarget.y, 1.0f).normalized;
             bullet.transform.forward = Quaternion.LookRotation(camera.transform.forward) * directionLocal;
 
-            bullet.transform.position = transform.position + bullet.transform.forward * distStartShoot;
+            bullet.transform.position = camera.transform.position + bullet.transform.forward * distStartShoot;
 
             if (bullet.TryGetComponent<WeaponBullet>(out var w)) w.speed = speedShoot;
 

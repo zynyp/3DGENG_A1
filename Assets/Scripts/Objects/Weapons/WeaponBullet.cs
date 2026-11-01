@@ -1,37 +1,44 @@
+using System;
 using System.Collections;
+
 using UnityEngine;
+
+using Random = UnityEngine.Random;
 
 public class WeaponBullet : MonoBehaviour
 {
     [SerializeField] private float durationMaxSecsLifetime;
+
     [SerializeField] private float distStartCheck;
+    [SerializeField] private float distHitPopout;
 
     [SerializeField] private GameObject pfHole;
 
-    public float speed;
+    [NonSerialized] public float speed;
 
     private void Start()
     {
-        float lifetimeSecs = durationMaxSecsLifetime;
+        bool willHit = Physics.Raycast(transform.position + transform.forward * distStartCheck, transform.forward, out RaycastHit hit);
 
-        if (Physics.Raycast(transform.position + transform.forward * distStartCheck, transform.forward, out RaycastHit hit))
+        float lifetimeSecs = willHit ? hit.distance / speed : durationMaxSecsLifetime;
+
+        if (willHit) 
         {
-            lifetimeSecs = hit.distance / speed;
-            StartCoroutine(CreateHole(hit.point, hit.normal, lifetimeSecs));
+            StartCoroutine(CreateHoleAndDestroy(hit.point, hit.normal, lifetimeSecs));
+            if (hit.transform.TryGetComponent<InteractionHit>(out var h)) h.ForceHit();
         }
-
-        Destroy(gameObject, lifetimeSecs);
+        else Destroy(gameObject, lifetimeSecs);
     }
 
-    private IEnumerator CreateHole(Vector3 pos, Vector3 direction, float delaySecs)
+    private IEnumerator CreateHoleAndDestroy(Vector3 pos, Vector3 direction, float delaySecs)
     {
         yield return new WaitForSeconds(delaySecs);
 
         GameObject hole = Instantiate(pfHole);
-
-        hole.transform.position = pos;
-        hole.transform.forward = direction;
+        hole.transform.SetPositionAndRotation(pos + direction * distHitPopout, Quaternion.FromToRotation(Vector3.up, direction) * Quaternion.AngleAxis(Random.Range(0.0f, 360.0f), Vector3.up));
 
         hole.SetActive(true);
+
+        Destroy(gameObject);
     }
 }
