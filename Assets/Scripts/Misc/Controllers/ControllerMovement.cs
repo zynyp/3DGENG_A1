@@ -8,7 +8,7 @@ public class ControllerMovement : MonoBehaviour
 
     public bool DoJump { get; set; }
 
-    public Vector3 vel;
+    [NonSerialized] public Vector3 vel;
     [NonSerialized] public float speedMul;
 
     [NonSerialized] public Vector3 movement;
