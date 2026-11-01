@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfafd9755817eea41a876f831b51f8bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectTarget
-  transDesaturate: 5.6
+  transDesaturate: 10.6
   transFall: 14.4
   tFace: {fileID: 3005396781224876070}
 --- !u!54 &4616109798630850930

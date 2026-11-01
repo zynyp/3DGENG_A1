@@ -2623,10 +2623,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de8b73d698cfed742a256c3937718768, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControllerWeapon
-  speedShoot: 36
-  rangeAngShoot: 2.4
+  speedShoot: 64
+  rangeAngShoot: 1.2
   distStartShoot: 0.64
-  cooldownSecsShoot: 0.14
+  cooldownSecsShoot: 0.09
   pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}
 --- !u!1 &764631434
 GameObject:

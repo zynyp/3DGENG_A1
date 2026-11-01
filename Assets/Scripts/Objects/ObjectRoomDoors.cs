@@ -25,10 +25,10 @@ public class ObjectGateDoors : MonoBehaviour
 
     private void Update()
     {
-        if (canOpen)
+        if (canOpen && Time.time - timeStartOpen < durationOpen)
         {
-            tDoorL.position = tDoorL.position.WithX(posStartDoorL.x - amtOpen * (Time.time - timeStartOpen) / durationOpen);
-            tDoorR.position = tDoorR.position.WithX(posStartDoorR.x + amtOpen * (Time.time - timeStartOpen) / durationOpen);
+            tDoorL.position = tDoorL.position.WithX(posStartDoorL.x + amtOpen * (Time.time - timeStartOpen) / durationOpen);
+            tDoorR.position = tDoorR.position.WithX(posStartDoorR.x - amtOpen * (Time.time - timeStartOpen) / durationOpen);
         }
     }
 
