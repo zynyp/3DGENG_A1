@@ -108,5 +108,5 @@ MonoBehaviour:
   - {fileID: 2800000, guid: bb29f43e185309c43b45eef450dd0104, type: 3}
   - {fileID: 2800000, guid: 1eb73557685bf11458917e13125d3829, type: 3}
   - {fileID: 2800000, guid: 7085bee02abdd604cbb14ab654e724ee, type: 3}
-  timeFadeSecs: 14.8
+  timeFadeSecs: 15.6
   timeDestroySecs: 16.4

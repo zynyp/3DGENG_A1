@@ -24,18 +24,20 @@ public class WeaponBullet : MonoBehaviour
 
         if (willHit) 
         {
-            StartCoroutine(CreateHoleAndDestroy(hit.point, hit.normal, lifetimeSecs));
+            StartCoroutine(CreateHoleAndDestroy(hit.transform, hit.point, hit.normal, lifetimeSecs));
             if (hit.transform.TryGetComponent<InteractionHit>(out var h)) h.ForceHit();
         }
         else Destroy(gameObject, lifetimeSecs);
     }
 
-    private IEnumerator CreateHoleAndDestroy(Vector3 pos, Vector3 direction, float delaySecs)
+    private IEnumerator CreateHoleAndDestroy(Transform target, Vector3 pos, Vector3 direction, float delaySecs)
     {
         yield return new WaitForSeconds(delaySecs);
-
+        
         GameObject hole = Instantiate(pfHole);
         hole.transform.SetPositionAndRotation(pos + direction * distHitPopout, Quaternion.FromToRotation(Vector3.up, direction) * Quaternion.AngleAxis(Random.Range(0.0f, 360.0f), Vector3.up));
+
+        hole.transform.SetParent(target, true);
 
         hole.SetActive(true);
 
