@@ -32,6 +32,9 @@ public class ControllerInput : MonoBehaviour
     [SerializeField] private float freqBob;
     [SerializeField] private float transBob;
 
+    [SerializeField] private float            amtPush;
+    [SerializeField] private float thresholdStandPush;
+
     private ControllerMovement movement;
 
     private CharacterController controller;
@@ -100,6 +103,27 @@ public class ControllerInput : MonoBehaviour
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame) CursorUnlock();
         if (Mouse.current.leftButton.wasPressedThisFrame) CursorLock();
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        Rigidbody body = hit.collider.attachedRigidbody;
+
+        if (
+            body == null || body.isKinematic ||
+            hit.moveDirection.y < thresholdStandPush
+        ) return;
+
+        body.AddForceAtPosition(
+            new Vector3(
+                hit.moveDirection.x,
+                0.0f,
+                hit.moveDirection.z
+            ) * amtPush,
+
+            hit.point,
+            ForceMode.Impulse
+        );
     }
 
     private void Move()
