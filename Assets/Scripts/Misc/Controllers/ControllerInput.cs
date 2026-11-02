@@ -1,7 +1,11 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(ControllerMovement))]
+[RequireComponent(typeof(ControllerWeapon))]
+
 [RequireComponent(typeof(CharacterController))]
 public class ControllerInput : MonoBehaviour
 {
@@ -35,7 +39,10 @@ public class ControllerInput : MonoBehaviour
     [SerializeField] private float            amtPush;
     [SerializeField] private float thresholdStandPush;
 
-    private ControllerMovement movement;
+    [SerializeField] private HUDHighlight hudHighlight;
+
+    private ControllerMovement controllerMovement;
+    private ControllerWeapon   controllerWeapon;
 
     private CharacterController controller;
     private InputMain input;
@@ -43,6 +50,9 @@ public class ControllerInput : MonoBehaviour
     private new Camera camera;
 
     private StateMovement stateMovement;
+
+    private HashSet<Transform> transformsLooked;
+    private Dictionary<Transform, WeaponObject> weaponsLooked;
 
     private float amtBob;
     private float freqMulBob;
@@ -55,7 +65,8 @@ public class ControllerInput : MonoBehaviour
 
     private void Awake()
     {
-        movement = GetComponent<ControllerMovement>();
+        controllerMovement = GetComponent<ControllerMovement>();
+          controllerWeapon = GetComponent<ControllerWeapon  >();
 
         controller = GetComponent<CharacterController>();
         input = new(); // must be assigned here since OnEnable() runs before Start()
@@ -66,6 +77,9 @@ public class ControllerInput : MonoBehaviour
     private void Start()
     {
         stateMovement = StateMovement.Normal;
+
+        transformsLooked = new();
+           weaponsLooked = new();
 
         amtBob = 0.0f;
         freqMulBob = 1.0f;
@@ -137,11 +151,11 @@ public class ControllerInput : MonoBehaviour
         movement.y = 0.0f;
         movement.Normalize();
 
-        this.movement.movement = movement;
+        controllerMovement.movement = movement;
 
-        this.movement.speedMul =
+        controllerMovement.speedMul =
             Mathf.Lerp(
-                this.movement.speedMul,
+                controllerMovement.speedMul,
                 stateMovement switch
                 {
                     StateMovement.Normal => 1.0f,
@@ -161,7 +175,7 @@ public class ControllerInput : MonoBehaviour
 
     private void Jump()
     {
-        if (input.Player.Jump.IsPressed()) movement.DoJump = true;
+        if (input.Player.Jump.IsPressed()) controllerMovement.DoJump = true;
     }
 
     private void Crouch()
@@ -215,6 +229,33 @@ public class ControllerInput : MonoBehaviour
             0.0f,
             0.0f
         );
+
+        if (Physics.Raycast(camera.transform.position, camera.transform.forward, out RaycastHit hit))
+        {
+            Transform transform = hit.transform;
+            if (transformsLooked.Contains(transform))
+            {
+                hudHighlight.Hide();
+                return;
+            }
+
+            if (weaponsLooked.TryGetValue(transform, out var w) || transform.TryGetComponent<WeaponObject>(out w))
+            {
+                if (!weaponsLooked.ContainsKey(transform)) weaponsLooked.Add(transform, w);
+
+                hudHighlight.Show();
+                hudHighlight.SetTextPickup(transform.gameObject);
+
+                if (input.Player.Pickup.WasPressedThisFrame()) controllerWeapon.data = w.data;
+
+                return;
+            }
+
+            transformsLooked.Add(transform);
+
+            hudHighlight.Hide();
+        }
+        else hudHighlight.Hide();
     }
 
     private void CursorLock()

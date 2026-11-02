@@ -147,4 +147,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8176fedd50b63b949ad9feebf8256f71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponObject
-  weapon: 1
+  data: {fileID: 11400000, guid: f1661aa46fd6faa4ebc67ef87d8fd9e7, type: 2}
