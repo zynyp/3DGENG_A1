@@ -47,9 +47,49 @@
                     "priority": 0
                 },
                 {
+                    "name": "Pickup",
+                    "type": "Button",
+                    "id": "cf9e42aa-2d9d-4eca-aeef-5a49bc94aa1b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Drop",
+                    "type": "Button",
+                    "id": "4a211546-c6f0-4f5d-9a36-d208c51f78d0",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Shoot",
                     "type": "Button",
                     "id": "a1dab49a-9cd4-4c48-a72d-d49d3385aabe",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Hit",
+                    "type": "Button",
+                    "id": "6300f64f-cfae-46e7-b940-522826d1fa7c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Reload",
+                    "type": "Button",
+                    "id": "3a92a654-d25e-48ce-9b8b-1c01176d409d",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -175,6 +215,50 @@
                     "processors": "",
                     "groups": ";PC",
                     "action": "Shoot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6d691c57-1c41-4104-bfc0-8d9d602ccf5a",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "Reload",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a650aca2-6682-4830-bda1-a43967cf3282",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "Hit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5d1f893f-786e-40b4-934e-08c6f09afea1",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "Pickup",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "04e5943e-9ba5-468a-9874-e41f4668199b",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "Drop",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
