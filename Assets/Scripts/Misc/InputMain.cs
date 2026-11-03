@@ -191,6 +191,26 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": true,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""PeerLeft"",
+                    ""type"": ""Button"",
+                    ""id"": ""923913ba-1f4f-4fe0-a710-0246d01a44d7"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""PeerRight"",
+                    ""type"": ""Button"",
+                    ""id"": ""8ac9fbf9-3cf4-4014-9e58-dfed337f9040"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -347,6 +367,28 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
                     ""action"": ""Drop"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e92abc57-5228-4f24-9a7b-dc5c31a84e39"",
+                    ""path"": ""<Keyboard>/z"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""PeerLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8c373fe8-1b5b-4c1d-8c06-cc2359caba0b"",
+                    ""path"": ""<Keyboard>/c"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""PeerRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -382,6 +424,8 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
         m_Player_Hit = m_Player.FindAction("Hit", throwIfNotFound: true);
         m_Player_Reload = m_Player.FindAction("Reload", throwIfNotFound: true);
         m_Player_Look = m_Player.FindAction("Look", throwIfNotFound: true);
+        m_Player_PeerLeft = m_Player.FindAction("PeerLeft", throwIfNotFound: true);
+        m_Player_PeerRight = m_Player.FindAction("PeerRight", throwIfNotFound: true);
     }
 
     ~@InputMain()
@@ -472,6 +516,8 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Hit;
     private readonly InputAction m_Player_Reload;
     private readonly InputAction m_Player_Look;
+    private readonly InputAction m_Player_PeerLeft;
+    private readonly InputAction m_Player_PeerRight;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -523,6 +569,14 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Look".
         /// </summary>
         public InputAction @Look => m_Wrapper.m_Player_Look;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/PeerLeft".
+        /// </summary>
+        public InputAction @PeerLeft => m_Wrapper.m_Player_PeerLeft;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/PeerRight".
+        /// </summary>
+        public InputAction @PeerRight => m_Wrapper.m_Player_PeerRight;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -579,6 +633,12 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
             @Look.started += instance.OnLook;
             @Look.performed += instance.OnLook;
             @Look.canceled += instance.OnLook;
+            @PeerLeft.started += instance.OnPeerLeft;
+            @PeerLeft.performed += instance.OnPeerLeft;
+            @PeerLeft.canceled += instance.OnPeerLeft;
+            @PeerRight.started += instance.OnPeerRight;
+            @PeerRight.performed += instance.OnPeerRight;
+            @PeerRight.canceled += instance.OnPeerRight;
         }
 
         /// <summary>
@@ -620,6 +680,12 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
             @Look.started -= instance.OnLook;
             @Look.performed -= instance.OnLook;
             @Look.canceled -= instance.OnLook;
+            @PeerLeft.started -= instance.OnPeerLeft;
+            @PeerLeft.performed -= instance.OnPeerLeft;
+            @PeerLeft.canceled -= instance.OnPeerLeft;
+            @PeerRight.started -= instance.OnPeerRight;
+            @PeerRight.performed -= instance.OnPeerRight;
+            @PeerRight.canceled -= instance.OnPeerRight;
         }
 
         /// <summary>
@@ -743,5 +809,19 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnLook(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PeerLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPeerLeft(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PeerRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPeerRight(InputAction.CallbackContext context);
     }
 }
