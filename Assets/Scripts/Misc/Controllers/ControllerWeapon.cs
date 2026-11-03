@@ -1,17 +1,26 @@
-using System;
 using UnityEngine;
 
 using Random = UnityEngine.Random;
 
 public class ControllerWeapon : MonoBehaviour
 {
-    [NonSerialized] public DataWeapon? data;
+    [SerializeField] private Transform tHand;
+    [SerializeField] private LayerMask layerAlwaysOnTop;
+
+    [SerializeField] private float      amtDrop;
+    [SerializeField] private Vector3 offsetDrop;
+
+    private DataWeapon? weapon;
+    private Transform? tWeapon;
+
+    private Transform? tWeaponParentPrev;
+    private int          weaponLayerPrev;
 
     private InputMain input;
     private new Camera camera;
 
     private float timeStartShoot;
-
+    
     private void Awake()
     {
         input = new(); // must be assigned here since OnEnable() runs before Start()
@@ -30,30 +39,85 @@ public class ControllerWeapon : MonoBehaviour
 
     private void Start()
     {
-        data = null;
+        weapon = null;
+        tWeapon = null;
+
+        tWeaponParentPrev = null;
+        weaponLayerPrev = -1;
+
         timeStartShoot = 0.0f;
     }
 
     private void Update()
     {
-        if (data == null) return;
+        if (weapon == null) return;
 
-        if ((Time.time - timeStartShoot) > data.cooldownSecsShoot && input.Player.Shoot.WasPressedThisFrame())
+        if ((Time.time - timeStartShoot) > weapon.cooldownSecsShoot && input.Player.Shoot.WasReleasedThisFrame())
         {
             timeStartShoot = Time.time;
 
-            GameObject bullet = Instantiate(data.pfBullet);
+            GameObject bullet = Instantiate(weapon.pfBullet);
 
-            Vector2 posScreenTarget = Random.insideUnitCircle * Mathf.Tan(data.rangeAngShoot * Mathf.Deg2Rad);
+            Vector2 posScreenTarget = Random.insideUnitCircle * Mathf.Tan(weapon.rangeAngShoot * Mathf.Deg2Rad);
 
             Vector3 directionLocal = new Vector3(posScreenTarget.x, posScreenTarget.y, 1.0f).normalized;
             bullet.transform.forward = Quaternion.LookRotation(camera.transform.forward) * directionLocal;
 
-            bullet.transform.position = camera.transform.position + bullet.transform.forward * data.distStartShoot;
+            bullet.transform.position = camera.transform.position + bullet.transform.forward * weapon.distStartShoot;
 
-            if (bullet.TryGetComponent<WeaponBullet>(out var w)) w.speed = data.speedShoot;
+            if (bullet.TryGetComponent<WeaponBullet>(out var w)) w.speed = weapon.speedShoot;
 
             bullet.SetActive(true);
         }
+    }
+
+    public void Pickup(WeaponObject weapon)
+    {
+        this.weapon = weapon.data;
+        tWeapon = weapon.transform;
+
+        tWeaponParentPrev = tWeapon.parent;
+        tWeapon.SetParent(tHand);
+
+        weaponLayerPrev = tWeapon.gameObject.layer;
+        tWeapon.gameObject.layer = Mathf.RoundToInt(Mathf.Log(layerAlwaysOnTop.value, 2.0f));
+
+        tWeapon.SetLocalPositionAndRotation(Vector3.zero, Quaternion.AngleAxis(90.0f, Vector3.up) * Quaternion.AngleAxis(180.0f, Vector3.right));
+
+        if (tWeapon.TryGetComponent<Rigidbody>(out var b))
+        {
+            b.useGravity = false;
+
+            b.linearVelocity = Vector3.zero;
+            b.angularVelocity = Vector3.zero;
+        }
+
+        Collider[] colliders = tWeapon.GetComponents<Collider>();
+        foreach (Collider collider in colliders) collider.enabled = false;
+    }
+
+    public void Drop()
+    {
+        if (tWeapon == null) return;
+
+        Collider[] colliders = tWeapon.GetComponents<Collider>();
+        foreach (Collider collider in colliders) collider.enabled = true;
+
+        if (tWeapon.TryGetComponent<Rigidbody>(out var b))
+        {
+            b.useGravity = true;
+            b.AddForce(amtDrop * camera.transform.forward, ForceMode.Impulse);
+        }
+
+        tWeapon.localPosition += offsetDrop;
+
+        tWeapon.gameObject.layer = weaponLayerPrev;
+        weaponLayerPrev = -1;
+
+        tWeapon.SetParent(tWeaponParentPrev, true);
+        tWeaponParentPrev = null;
+
+        tWeapon = null;
+        weapon = null;
     }
 }

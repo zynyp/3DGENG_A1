@@ -51,7 +51,7 @@ public class ControllerInput : MonoBehaviour
 
     private StateMovement stateMovement;
 
-    private HashSet<Transform> transformsLooked;
+    private HashSet<Transform>          uninteractablesLooked;
     private Dictionary<Transform, WeaponObject> weaponsLooked;
 
     private float amtBob;
@@ -78,8 +78,8 @@ public class ControllerInput : MonoBehaviour
     {
         stateMovement = StateMovement.Normal;
 
-        transformsLooked = new();
-           weaponsLooked = new();
+        uninteractablesLooked = new();
+                weaponsLooked = new();
 
         amtBob = 0.0f;
         freqMulBob = 1.0f;
@@ -114,6 +114,9 @@ public class ControllerInput : MonoBehaviour
         Sprint();
 
         Look();
+
+        Pickup();
+        Drop();
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame) CursorUnlock();
         if (Mouse.current.leftButton.wasPressedThisFrame) CursorLock();
@@ -207,6 +210,8 @@ public class ControllerInput : MonoBehaviour
 
     private void Look()
     {
+        if (Cursor.lockState != CursorLockMode.Locked) return;
+        
         Vector2 inputLook = input.Player.Look.ReadValue<Vector2>();
 
         float yaw = inputLook.x * sensitivityLook;
@@ -229,11 +234,14 @@ public class ControllerInput : MonoBehaviour
             0.0f,
             0.0f
         );
+    }
 
+    private void Pickup()
+    {
         if (Physics.Raycast(camera.transform.position, camera.transform.forward, out RaycastHit hit))
         {
             Transform transform = hit.transform;
-            if (transformsLooked.Contains(transform))
+            if (uninteractablesLooked.Contains(transform))
             {
                 hudHighlight.Hide();
                 return;
@@ -246,16 +254,21 @@ public class ControllerInput : MonoBehaviour
                 hudHighlight.Show();
                 hudHighlight.SetTextPickup(transform.gameObject);
 
-                if (input.Player.Pickup.WasPressedThisFrame()) controllerWeapon.data = w.data;
+                if (input.Player.Pickup.WasPressedThisFrame()) controllerWeapon.Pickup(w);
 
                 return;
             }
 
-            transformsLooked.Add(transform);
+            uninteractablesLooked.Add(transform);
 
             hudHighlight.Hide();
         }
         else hudHighlight.Hide();
+    }
+
+    private void Drop()
+    {
+        if (input.Player.Drop.WasPressedThisFrame()) controllerWeapon.Drop();
     }
 
     private void CursorLock()
