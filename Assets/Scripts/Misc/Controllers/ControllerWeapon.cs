@@ -50,6 +50,11 @@ public class ControllerWeapon : MonoBehaviour
 
     private void Update()
     {
+        Shoot();
+    }
+
+    private void Shoot()
+    {
         if (weapon == null) return;
 
         if ((Time.time - timeStartShoot) > weapon.cooldownSecsShoot && input.Player.Shoot.WasReleasedThisFrame())
@@ -65,8 +70,12 @@ public class ControllerWeapon : MonoBehaviour
 
             bullet.transform.position = camera.transform.position + bullet.transform.forward * weapon.distStartShoot;
 
-            if (bullet.TryGetComponent<WeaponBullet>(out var w)) w.speed = weapon.speedShoot;
-
+            if (bullet.TryGetComponent<WeaponBullet>(out var w))
+            {
+                w.speed = weapon.speedShoot;
+                w.amtPushHit = weapon.amtPushHit;
+            }
+         
             bullet.SetActive(true);
         }
     }

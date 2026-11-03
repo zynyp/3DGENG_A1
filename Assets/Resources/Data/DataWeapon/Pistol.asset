@@ -16,4 +16,5 @@ MonoBehaviour:
   rangeAngShoot: 1.2
   distStartShoot: 0.4
   cooldownSecsShoot: 0.09
+  amtPushHit: 4.2
   pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}

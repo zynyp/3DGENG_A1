@@ -7,6 +7,8 @@ public class DataWeapon : ScriptableObject
     public float     rangeAngShoot;
     public float    distStartShoot;
     public float cooldownSecsShoot;
+
+    public float amtPushHit;
     
     public GameObject pfBullet;
 }

@@ -15,6 +15,7 @@ public class WeaponBullet : MonoBehaviour
     [SerializeField] private GameObject pfHole;
 
     [NonSerialized] public float speed;
+    [NonSerialized] public float amtPushHit;
 
     private void Start()
     {
@@ -25,6 +26,8 @@ public class WeaponBullet : MonoBehaviour
         if (willHit) 
         {
             StartCoroutine(CreateHoleAndDestroy(hit.transform, hit.point, hit.normal, lifetimeSecs));
+
+            if (hit.transform.TryGetComponent<Rigidbody>(out var b)) b.AddForceAtPosition(transform.forward * amtPushHit, hit.point, ForceMode.Impulse);
             if (hit.transform.TryGetComponent<InteractionHit>(out var h)) h.ForceHit();
         }
         else Destroy(gameObject, lifetimeSecs);
