@@ -17,24 +17,28 @@ public class ControllerInput : MonoBehaviour
         Sprint
     }
 
-    [SerializeField] private float heightCrouch;
-    [SerializeField] private float heightCrouchCamera;
-    [SerializeField] private float speedMulCrouch;
-    [SerializeField] private float bobMulCrouch;
-    [SerializeField] private float transCrouch;
+    [SerializeField] private Transform tHand;
 
-    [SerializeField] private float speedMulSprint;
-    [SerializeField] private float fovSprint;
+    [SerializeField] private float   heightCrouch;
+    [SerializeField] private float   heightCrouchCamera;
+    [SerializeField] private float speedMulCrouch;
+    [SerializeField] private float   bobMulCrouch;
+    [SerializeField] private float    transCrouch;
+    [SerializeField] private float  handMulCrouch;
+
+    [SerializeField] private float   speedMulSprint;
+    [SerializeField] private float        fovSprint;
     [SerializeField] private float freqBobMulSprint;
-    [SerializeField] private float transSprint;
+    [SerializeField] private float      transSprint;
 
     [SerializeField] private float sensitivityLook;
 
     [SerializeField] private float transSpeedMul;
 
-    [SerializeField] private float ampBob;
-    [SerializeField] private float freqBob;
-    [SerializeField] private float transBob;
+    [SerializeField] private float           ampBob;
+    [SerializeField] private float          freqBob;
+    [SerializeField] private float         transBob;
+    [SerializeField] private float followHandMulBob;
 
     [SerializeField] private float            amtPush;
     [SerializeField] private float thresholdStandPush;
@@ -54,12 +58,14 @@ public class ControllerInput : MonoBehaviour
     private HashSet<Transform>          uninteractablesLooked;
     private Dictionary<Transform, WeaponObject> weaponsLooked;
 
-    private float amtBob;
-    private float freqMulBob;
+    private float       amtBob;
+    private float   amtHandBob;
+    private float   freqMulBob;
     private float timeStartBob;
 
     private float heightNormal;
     private float heightNormalCamera;
+    private float heightNormalHand;
 
     private float fovNormal;
 
@@ -81,12 +87,14 @@ public class ControllerInput : MonoBehaviour
         uninteractablesLooked = new();
                 weaponsLooked = new();
 
-        amtBob = 0.0f;
-        freqMulBob = 1.0f;
+              amtBob = 0.0f;
+          amtHandBob = 0.0f;
+          freqMulBob = 1.0f;
         timeStartBob = 0.0f;
 
-        heightNormal = controller.height;
+        heightNormal       = controller.height;
         heightNormalCamera = camera.transform.localPosition.y;
+        heightNormalHand   = tHand.localPosition.y;
 
         fovNormal = camera.fieldOfView;
 
@@ -173,7 +181,9 @@ public class ControllerInput : MonoBehaviour
             );
 
         if (input.Player.Move.WasPressedThisFrame()) timeStartBob = Time.time;
+
         amtBob = input.Player.Move.IsPressed() && controller.isGrounded ? Mathf.Sin((Time.time - timeStartBob) * freqBob * freqMulBob) * ampBob : Mathf.Lerp(amtBob, 0.0f, transBob * Time.deltaTime);
+        amtHandBob = amtBob * followHandMulBob;
     }
 
     private void Jump()
@@ -194,8 +204,9 @@ public class ControllerInput : MonoBehaviour
 
         if (Mathf.Abs(heightDiff) > 0.01f) controller.Move(heightDiff * Vector3.up);
 
-        camera.transform.localPosition = camera.transform.localPosition.WithY(camera.transform.localPosition.y - heightDiff);
-        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y, isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob, transCrouch * Time.deltaTime));
+        //camera.transform.localPosition = camera.transform.localPosition.WithY(camera.transform.localPosition.y);
+        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y - heightDiff, isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob, transCrouch * Time.deltaTime));
+        tHand.localPosition = tHand.localPosition.WithY(Mathf.Lerp(tHand.localPosition.y - heightDiff, isCrouching ? heightNormalHand * followHandMulBob + amtHandBob * bobMulCrouch : heightNormalHand + amtHandBob, transCrouch * Time.deltaTime));
     }
 
     private void Sprint()
