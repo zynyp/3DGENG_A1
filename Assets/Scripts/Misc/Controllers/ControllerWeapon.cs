@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 using Random = UnityEngine.Random;
@@ -10,6 +11,8 @@ public class ControllerWeapon : MonoBehaviour
     [SerializeField] private float      amtDrop;
     [SerializeField] private Vector3 offsetDrop;
 
+    [SerializeField] private float timeFocus;
+
     private DataWeapon? weapon;
     private Transform? tWeapon;
 
@@ -19,7 +22,10 @@ public class ControllerWeapon : MonoBehaviour
     private InputMain input;
     private new Camera camera;
 
+    private Vector3 posHandNormal;
+
     private float timeStartShoot;
+    private float timeStartFocus;
     
     private void Awake()
     {
@@ -45,19 +51,23 @@ public class ControllerWeapon : MonoBehaviour
         tWeaponParentPrev = null;
         weaponLayerPrev = -1;
 
+        posHandNormal = tHand.localPosition;
+
         timeStartShoot = 0.0f;
+        timeStartFocus = 0.0f;
     }
 
     private void Update()
     {
         Shoot();
+        Focus();
     }
 
     private void Shoot()
     {
         if (weapon == null) return;
 
-        if ((Time.time - timeStartShoot) > weapon.cooldownSecsShoot && input.Player.Shoot.WasReleasedThisFrame())
+        if (Time.time - timeStartShoot > weapon.cooldownSecsShoot && input.Player.Shoot.WasReleasedThisFrame())
         {
             timeStartShoot = Time.time;
 
@@ -80,6 +90,14 @@ public class ControllerWeapon : MonoBehaviour
         }
     }
 
+    private void Focus()
+    {
+        if (weapon == null) return;
+        
+        if (input.Player.Shoot.WasPressedThisFrame()) timeStartFocus = Time.time;
+        tHand.localPosition = Vector3.Lerp(tHand.localPosition, Time.time - timeStartFocus > timeFocus && input.Player.Shoot.IsPressed() ? weapon.posFocus : posHandNormal, weapon.transFocus * Time.deltaTime);
+    }
+
     public void Pickup(WeaponObject weapon)
     {
         this.weapon = weapon.data;
@@ -88,8 +106,14 @@ public class ControllerWeapon : MonoBehaviour
         tWeaponParentPrev = tWeapon.parent;
         tWeapon.SetParent(tHand);
 
+        static void RecursivelySetLayer(Transform transform, int layer)
+        {
+            transform.gameObject.layer = layer;
+            foreach (Transform tChild in transform) RecursivelySetLayer(tChild, layer);
+        }
+
         weaponLayerPrev = tWeapon.gameObject.layer;
-        tWeapon.gameObject.layer = Mathf.RoundToInt(Mathf.Log(layerAlwaysOnTop.value, 2.0f));
+        RecursivelySetLayer(tWeapon, Mathf.RoundToInt(Mathf.Log(layerAlwaysOnTop.value, 2.0f)));
 
         tWeapon.SetLocalPositionAndRotation(Vector3.zero, Quaternion.AngleAxis(90.0f, Vector3.up) * Quaternion.AngleAxis(180.0f, Vector3.right));
 
@@ -120,7 +144,13 @@ public class ControllerWeapon : MonoBehaviour
 
         tWeapon.localPosition += offsetDrop;
 
-        tWeapon.gameObject.layer = weaponLayerPrev;
+        static void RecursivelySetLayer(Transform transform, int layer)
+        {
+            transform.gameObject.layer = layer;
+            foreach (Transform tChild in transform) RecursivelySetLayer(tChild, layer);
+        }
+
+        RecursivelySetLayer(tWeapon, weaponLayerPrev);
         weaponLayerPrev = -1;
 
         tWeapon.SetParent(tWeaponParentPrev, true);

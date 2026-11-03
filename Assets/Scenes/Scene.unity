@@ -1257,12 +1257,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 307188285}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.42, y: 0.12, z: 0.42}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.32, y: -0.16, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 729579795}
+  m_Father: {fileID: 330585546}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &330585543
 GameObject:
@@ -1356,6 +1356,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1809864595}
+  - {fileID: 307188286}
   m_Father: {fileID: 729579795}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &330585547
@@ -2723,7 +2724,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 330585546}
-  - {fileID: 307188286}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &729579796
@@ -2769,7 +2769,7 @@ MonoBehaviour:
   speedMulCrouch: 0.56
   bobMulCrouch: 0.64
   transCrouch: 10.6
-  handMulCrouch: 0.36
+  handMulCrouch: 0.64
   speedMulSprint: 1.68
   fovSprint: 82
   freqBobMulSprint: 1.36
@@ -2779,7 +2779,7 @@ MonoBehaviour:
   ampBob: 0.14
   freqBob: 9.6
   transBob: 10.4
-  followHandMulBob: 0.84
+  followHandMulBob: 0.18
   amtPush: 0.42
   thresholdStandPush: -0.36
   hudHighlight: {fileID: 1971014874}
@@ -2814,6 +2814,7 @@ MonoBehaviour:
     m_Bits: 1024
   amtDrop: 8.8
   offsetDrop: {x: 0, y: 0, z: 0.24}
+  timeFocus: 0.42
 --- !u!1 &764631434
 GameObject:
   m_ObjectHideFlags: 0
@@ -7564,7 +7565,7 @@ Transform:
   m_GameObject: {fileID: 1809864594}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

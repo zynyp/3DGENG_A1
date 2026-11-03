@@ -9,6 +9,9 @@ public class DataWeapon : ScriptableObject
     public float cooldownSecsShoot;
 
     public float amtPushHit;
-    
+
+    public Vector3 posFocus;
+    public float transFocus;
+
     public GameObject pfBullet;
 }

@@ -17,4 +17,6 @@ MonoBehaviour:
   distStartShoot: 0.4
   cooldownSecsShoot: 0.09
   amtPushHit: 5.6
+  posFocus: {x: 0, y: -0.08, z: 0.36}
+  transFocus: 7.2
   pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}
