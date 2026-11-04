@@ -1,8 +1,9 @@
-using System;
 using UnityEngine;
 
 using Random = UnityEngine.Random;
 
+[RequireComponent(typeof(ControllerMovement))]
+[RequireComponent(typeof(ControllerInput   ))]
 public class ControllerWeapon : MonoBehaviour
 {
     [SerializeField] private Transform tHand;
@@ -11,7 +12,8 @@ public class ControllerWeapon : MonoBehaviour
     [SerializeField] private float      amtDrop;
     [SerializeField] private Vector3 offsetDrop;
 
-    [SerializeField] private float timeFocus;
+    private ControllerMovement controllerMovement;
+    private ControllerInput    controllerInput;
 
     private DataWeapon? weapon;
     private Transform? tWeapon;
@@ -26,11 +28,16 @@ public class ControllerWeapon : MonoBehaviour
 
     private float timeStartShoot;
     private float timeStartFocus;
+
+    private float rotationRecoil;
     
     private void Awake()
     {
         input = new(); // must be assigned here since OnEnable() runs before Start()
         camera = GetComponentInChildren<Camera>();
+
+        controllerMovement = GetComponent<ControllerMovement>();
+        controllerInput    = GetComponent<ControllerInput   >();
     }
 
     private void OnEnable()
@@ -53,6 +60,8 @@ public class ControllerWeapon : MonoBehaviour
 
         posHandNormal = tHand.localPosition;
 
+        rotationRecoil = 0.0f;
+
         timeStartShoot = 0.0f;
         timeStartFocus = 0.0f;
     }
@@ -61,6 +70,7 @@ public class ControllerWeapon : MonoBehaviour
     {
         Shoot();
         Focus();
+        Recoil();
     }
 
     private void Shoot()
@@ -95,7 +105,26 @@ public class ControllerWeapon : MonoBehaviour
         if (weapon == null) return;
         
         if (input.Player.Shoot.WasPressedThisFrame()) timeStartFocus = Time.time;
-        tHand.localPosition = Vector3.Lerp(tHand.localPosition, Time.time - timeStartFocus > timeFocus && input.Player.Shoot.IsPressed() ? weapon.posFocus : posHandNormal, weapon.transFocus * Time.deltaTime);
+        tHand.localPosition = Vector3.Lerp(tHand.localPosition, controllerInput.State == ControllerInput.StateMovement.Crouch ? weapon.posFocus : posHandNormal, weapon.transFocus * Time.deltaTime);
+    }
+
+    private void Recoil()
+    {
+        if (weapon == null) return;
+
+        if (input.Player.Shoot.WasReleasedThisFrame()) controllerMovement.ApplyImpulse(weapon.amtRecoil * -transform.forward, weapon.dampingRecoil);
+
+        rotationRecoil =
+            Time.time - timeStartShoot < weapon.timeReturnRecoil
+                ? weapon.torqueRecoil * (Time.time - timeStartShoot) / weapon.timeReturnRecoil
+                : Mathf.Lerp(rotationRecoil, 0.0f, weapon.transRecoil * Time.deltaTime);
+
+        tWeapon.localRotation =
+            Quaternion.AngleAxis(weapon.azimuthPickup, Vector3.up) *
+            Quaternion.AngleAxis(weapon.altitudePickup, Vector3.right) *
+            Quaternion.AngleAxis(rotationRecoil, Vector3.forward);
+
+        controllerInput.cameraOffset = Time.time - timeStartShoot < weapon.timeShakeRecoil ? Random.insideUnitCircle * weapon.shakeRecoil : Vector3.zero;
     }
 
     public void Pickup(WeaponObject weapon)
@@ -115,7 +144,12 @@ public class ControllerWeapon : MonoBehaviour
         weaponLayerPrev = tWeapon.gameObject.layer;
         RecursivelySetLayer(tWeapon, Mathf.RoundToInt(Mathf.Log(layerAlwaysOnTop.value, 2.0f)));
 
-        tWeapon.SetLocalPositionAndRotation(Vector3.zero, Quaternion.AngleAxis(90.0f, Vector3.up) * Quaternion.AngleAxis(180.0f, Vector3.right));
+        tWeapon.SetLocalPositionAndRotation(
+            Vector3.zero,
+
+            Quaternion.AngleAxis(this.weapon. azimuthPickup, Vector3.up   ) *
+            Quaternion.AngleAxis(this.weapon.altitudePickup, Vector3.right)
+        );
 
         if (tWeapon.TryGetComponent<Rigidbody>(out var b))
         {

@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class ControllerInput : MonoBehaviour
 {
-    private enum StateMovement
+    public enum StateMovement
     {
         Normal,
 
@@ -53,10 +53,13 @@ public class ControllerInput : MonoBehaviour
 
     private new Camera camera;
 
-    private StateMovement stateMovement;
+    public StateMovement State { get; private set; }
 
     private HashSet<Transform>          uninteractablesLooked;
     private Dictionary<Transform, WeaponObject> weaponsLooked;
+
+    public  Vector3 cameraOffset;
+    private Vector3 cameraOffsetPrev;
 
     private float       amtBob;
     private float   amtHandBob;
@@ -82,10 +85,13 @@ public class ControllerInput : MonoBehaviour
 
     private void Start()
     {
-        stateMovement = StateMovement.Normal;
+        State = StateMovement.Normal;
 
         uninteractablesLooked = new();
                 weaponsLooked = new();
+
+        cameraOffsetPrev = Vector3.zero;
+        cameraOffset = cameraOffsetPrev;
 
               amtBob = 0.0f;
           amtHandBob = 0.0f;
@@ -97,8 +103,6 @@ public class ControllerInput : MonoBehaviour
         heightNormalHand   = tHand.localPosition.y;
 
         fovNormal = camera.fieldOfView;
-
-        camera.transform.localRotation = Quaternion.Euler(Vector3.zero); // fix issue where the camera will start facing in the extreme up direction.
     }
 
     private void OnEnable()
@@ -167,7 +171,7 @@ public class ControllerInput : MonoBehaviour
         controllerMovement.speedMul =
             Mathf.Lerp(
                 controllerMovement.speedMul,
-                stateMovement switch
+                State switch
                 {
                     StateMovement.Normal => 1.0f,
 
@@ -193,9 +197,9 @@ public class ControllerInput : MonoBehaviour
 
     private void Crouch()
     {
-        if (input.Player.Crouch.WasPressedThisFrame()) stateMovement = stateMovement == StateMovement.Crouch ? StateMovement.Normal : StateMovement.Crouch;
+        if (input.Player.Crouch.WasPressedThisFrame()) State = State == StateMovement.Crouch ? StateMovement.Normal : StateMovement.Crouch;
 
-        bool isCrouching = stateMovement == StateMovement.Crouch;
+        bool isCrouching = State == StateMovement.Crouch;
 
         float heightPrev = controller.height;
         controller.height = isCrouching ? heightCrouch : heightNormal;
@@ -204,16 +208,18 @@ public class ControllerInput : MonoBehaviour
 
         if (Mathf.Abs(heightDiff) > 0.01f) controller.Move(heightDiff * Vector3.up);
 
-        //camera.transform.localPosition = camera.transform.localPosition.WithY(camera.transform.localPosition.y);
-        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y - heightDiff, isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob, transCrouch * Time.deltaTime));
+        camera.transform.localPosition -= cameraOffsetPrev;
+        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y - heightDiff, isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob, transCrouch * Time.deltaTime)) + cameraOffset;
+        cameraOffsetPrev = cameraOffset;
+
         tHand.localPosition = tHand.localPosition.WithY(Mathf.Lerp(tHand.localPosition.y - heightDiff, isCrouching ? heightNormalHand * followHandMulBob + amtHandBob * bobMulCrouch : heightNormalHand + amtHandBob, transCrouch * Time.deltaTime));
     }
 
     private void Sprint()
     {
-        if (input.Player.Sprint.WasPressedThisFrame()) stateMovement = stateMovement == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
+        if (input.Player.Sprint.WasPressedThisFrame()) State = State == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
 
-        bool isSprinting = stateMovement == StateMovement.Sprint;
+        bool isSprinting = State == StateMovement.Sprint;
 
         freqMulBob = isSprinting ? freqBobMulSprint : 1.0f;
         camera.fieldOfView = Mathf.LerpAngle(camera.fieldOfView, isSprinting ? fovSprint : fovNormal, transSprint * Time.deltaTime);

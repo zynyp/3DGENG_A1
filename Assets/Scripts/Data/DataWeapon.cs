@@ -13,5 +13,16 @@ public class DataWeapon : ScriptableObject
     public Vector3 posFocus;
     public float transFocus;
 
+    public float        amtRecoil;
+    public float    dampingRecoil;
+    public float      shakeRecoil;
+    public float  timeShakeRecoil;
+    public float     torqueRecoil;
+    public float      transRecoil;
+    public float timeReturnRecoil;
+
+    public float altitudePickup;
+    public float  azimuthPickup;
+
     public GameObject pfBullet;
 }

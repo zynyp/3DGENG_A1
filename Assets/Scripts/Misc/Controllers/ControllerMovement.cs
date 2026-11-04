@@ -1,9 +1,12 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
 public class ControllerMovement : MonoBehaviour
 {
+    [SerializeField] private float impulseMagMin;
+
     public DataMovement data;
 
     public bool DoJump { get; set; }
@@ -12,6 +15,9 @@ public class ControllerMovement : MonoBehaviour
     [NonSerialized] public float speedMul;
 
     [NonSerialized] public Vector3 movement;
+
+    private List<(Vector3, float)> impulsesAndDampings;
+    private float velYFromImpulses;
 
     private CharacterController controller;
 
@@ -28,12 +34,17 @@ public class ControllerMovement : MonoBehaviour
         speedMul = 1.0f;
 
         movement = Vector3.zero;
+
+        impulsesAndDampings = new();
+        velYFromImpulses = 0.0f;
     }
 
     private void Update()
     {
         vel.x = 0.0f;
         vel.z = 0.0f;
+
+        vel.y -= velYFromImpulses;
 
         Move();
         Jump();
@@ -44,6 +55,26 @@ public class ControllerMovement : MonoBehaviour
     private void Move()
     {
         vel += data.speedMove * speedMul * movement;
+
+        velYFromImpulses = 0.0f;
+        for (int i = 0; i < impulsesAndDampings.Count;)
+        {
+            var pair = impulsesAndDampings[i];
+            var (impulse, damping) = pair;
+
+            if (impulse.magnitude < impulseMagMin)
+            {
+                impulsesAndDampings.RemoveAt(i);
+                continue;
+            }
+
+            vel += impulse;
+            velYFromImpulses += impulse.y;
+
+            impulsesAndDampings[i] = (impulse * (1.0f - damping * Time.deltaTime), damping);
+
+            i++;
+        }
     }
 
     private void Jump()
@@ -60,5 +91,10 @@ public class ControllerMovement : MonoBehaviour
         if ((controller.collisionFlags & CollisionFlags.Above) != 0 && vel.y > 0.0f) vel.y = 0.0f;
 
         vel.y += data.yGravity * Time.deltaTime;
+    }
+
+    public void ApplyImpulse(Vector3 impulse, float damping)
+    {
+        impulsesAndDampings.Add((impulse, damping));
     }
 }
