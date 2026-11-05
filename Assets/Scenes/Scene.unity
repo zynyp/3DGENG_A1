@@ -280,6 +280,9 @@ MonoBehaviour:
   timeMaxShade: 0.18
   transShade: 2.8
   healthMax: 6
+  onDead:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &32192210
 MonoBehaviour:
   m_ObjectHideFlags: 0

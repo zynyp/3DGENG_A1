@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(MeshFilter))]
 public class InteractionDamagable : MonoBehaviour
@@ -12,6 +13,8 @@ public class InteractionDamagable : MonoBehaviour
     [SerializeField] private float   transShade;
 
     [SerializeField] private float healthMax;
+
+    [SerializeField] private UnityEvent onDead;
 
     private Material material;
 
@@ -46,19 +49,10 @@ public class InteractionDamagable : MonoBehaviour
 
     public void Damage(float damage)
     {
-        Damage(
-            new Range
-            {
-                min = damage,
-                max = damage
-            }
-        );
-    }
-
-    public void Damage(Range damage)
-    {
         if (Health <= 0.0f) return;
-        Health -= Random.Range(damage.min, damage.max);
+
+        Health -= damage;
+        if (Health <= 0.0f) onDead.Invoke();
 
         timeStartDamage = Time.time;
     }
