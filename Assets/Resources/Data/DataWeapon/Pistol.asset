@@ -19,10 +19,11 @@ MonoBehaviour:
   amtPushHit: 5.6
   posFocus: {x: 0, y: -0.08, z: 0.36}
   transFocus: 7.2
-  amtRecoil: 0.42
-  dampingRecoil: 1602.1
-  shakeRecoil: 0
-  torqueRecoil: 16.4
+  amtRecoil: 0.74
+  dampingRecoil: 5.6
+  shakeRecoil: 0.04
+  timeShakeRecoil: 0.12
+  torqueRecoil: 42.4
   transRecoil: 10.8
   timeReturnRecoil: 0.06
   altitudePickup: 180
