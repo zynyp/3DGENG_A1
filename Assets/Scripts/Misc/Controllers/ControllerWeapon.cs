@@ -27,8 +27,6 @@ public class ControllerWeapon : MonoBehaviour
     private Vector3 posHandNormal;
 
     private float timeStartShoot;
-    private float timeStartFocus;
-
     private float rotationRecoil;
     
     private void Awake()
@@ -60,10 +58,8 @@ public class ControllerWeapon : MonoBehaviour
 
         posHandNormal = tHand.localPosition;
 
-        rotationRecoil = 0.0f;
-
         timeStartShoot = 0.0f;
-        timeStartFocus = 0.0f;
+        rotationRecoil = 0.0f;
     }
 
     private void Update()
@@ -103,8 +99,6 @@ public class ControllerWeapon : MonoBehaviour
     private void Focus()
     {
         if (weapon == null) return;
-        
-        if (input.Player.Shoot.WasPressedThisFrame()) timeStartFocus = Time.time;
         tHand.localPosition = Vector3.Lerp(tHand.localPosition, controllerInput.State == ControllerInput.StateMovement.Crouch ? weapon.posFocus : posHandNormal, weapon.transFocus * Time.deltaTime);
     }
 
