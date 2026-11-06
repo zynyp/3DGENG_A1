@@ -14,6 +14,7 @@ public class InteractionDamagable : MonoBehaviour
 
     [SerializeField] private float healthMax;
 
+    [SerializeField] private UnityEvent onDamage;
     [SerializeField] private UnityEvent onDead;
 
     private Material material;
@@ -52,7 +53,9 @@ public class InteractionDamagable : MonoBehaviour
         if (Health <= 0.0f) return;
 
         Health -= damage;
-        if (Health <= 0.0f) onDead.Invoke();
+
+        if (Health > 0.0f) onDamage.Invoke();
+        else               onDead  .Invoke();
 
         timeStartDamage = Time.time;
     }
