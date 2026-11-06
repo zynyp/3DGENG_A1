@@ -9,6 +9,9 @@ public class ControllerWeapon : MonoBehaviour
     [SerializeField] private Transform tHand;
     [SerializeField] private LayerMask layerAlwaysOnTop;
 
+    [SerializeField] private Transform tCrosshair;
+    [SerializeField] private Transform tCrosshairCross;
+
     [SerializeField] private float      amtDrop;
     [SerializeField] private Vector3 offsetDrop;
 
@@ -50,6 +53,8 @@ public class ControllerWeapon : MonoBehaviour
 
     private void Start()
     {
+        tCrosshairCross.gameObject.SetActive(false);
+
         weapon = null;
         tWeapon = null;
 
@@ -99,7 +104,13 @@ public class ControllerWeapon : MonoBehaviour
     private void Focus()
     {
         if (weapon == null) return;
-        tHand.localPosition = Vector3.Lerp(tHand.localPosition, controllerInput.State == ControllerInput.StateMovement.Crouch ? weapon.posFocus : posHandNormal, weapon.transFocus * Time.deltaTime);
+
+        bool isCrouching = controllerInput.State == ControllerInput.StateMovement.Crouch;
+
+        tHand.localPosition = Vector3.Lerp(tHand.localPosition, isCrouching ? weapon.posFocus : posHandNormal, weapon.transFocus * Time.deltaTime);
+
+        tCrosshair     .gameObject.SetActive(!isCrouching);
+        tCrosshairCross.gameObject.SetActive( isCrouching);
     }
 
     private void Recoil()
