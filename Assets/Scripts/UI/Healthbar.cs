@@ -43,7 +43,7 @@ public class Healthbar : MonoBehaviour
             float t = Time.time - timeAppearSecs;
 
             float opacity =
-                t < timeReturnAppear && tHealth > 0.0f
+                t < timeReturnAppear
                     ? Mathf.Clamp01(t / timeOpaqueAppear)
                     : Mathf.Lerp(imageBar.color.a, 0.0f, transAppear * Time.deltaTime);
 
