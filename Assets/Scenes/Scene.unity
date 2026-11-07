@@ -2884,12 +2884,15 @@ MonoBehaviour:
   freqBob: 9.6
   transBob: 10.4
   followHandMulBob: 0.18
+  distMaxPickup: 2.14
   amtPeer: 14.4
   movePeer: 0.32
   transPeer: 12.6
   amtPush: 0.42
   thresholdStandPush: -0.36
   hudHighlight: {fileID: 1971014874}
+  stateMovement: 0
+  statePeer: 0
   cameraOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &729579799
 MonoBehaviour:

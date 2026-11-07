@@ -48,6 +48,8 @@ public class ControllerInput : MonoBehaviour
     [SerializeField] private float         transBob;
     [SerializeField] private float followHandMulBob;
 
+    [SerializeField] private float distMaxPickup;
+
     [SerializeField] private float   amtPeer;
     [SerializeField] private float  movePeer;
     [SerializeField] private float transPeer;
@@ -320,7 +322,7 @@ public class ControllerInput : MonoBehaviour
 
     private void Pickup()
     {
-        if (Physics.Raycast(camera.transform.position, camera.transform.forward, out RaycastHit hit))
+        if (Physics.Raycast(camera.transform.position, camera.transform.forward, out RaycastHit hit, distMaxPickup))
         {
             Transform transform = hit.transform;
             if (uninteractablesLooked.Contains(transform))
