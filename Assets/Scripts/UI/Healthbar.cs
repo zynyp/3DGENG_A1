@@ -13,21 +13,25 @@ public class Healthbar : MonoBehaviour
     [SerializeField] private float timeOpaqueAppear;
     [SerializeField] private float timeReturnAppear;
 
+    [SerializeField] private float transShrink;
+
     private Image imageBar;
     private Image imageOutline;
 
-    private float scaleFull;
+    private Vector3 scaleFirst;
 
     private float timeAppearSecs;
+    private float timeShrinkSecs;
 
     private void Start()
     {
         imageBar     = tBar.GetComponent<Image>();
         imageOutline =      GetComponent<Image>();
 
-        scaleFull = tBar.localScale.x;
+        scaleFirst = tBar.localScale;
         
         timeAppearSecs = -Mathf.Infinity;
+        timeShrinkSecs = -Mathf.Infinity;
         
         imageBar    .color = imageBar    .color.WithA(0.0f);
         imageOutline.color = imageOutline.color.WithA(0.0f);
@@ -37,7 +41,8 @@ public class Healthbar : MonoBehaviour
     {
         float tHealth = interactableDamagable.Health / interactableDamagable.HealthMax;
 
-        tBar.localScale = tBar.localScale.WithX(Mathf.Lerp(tBar.localScale.x, Mathf.Max(scaleFull * tHealth, 0.0f), transBar * Time.deltaTime));
+        tBar.localScale = tBar.localScale.WithX(Mathf.Lerp(tBar.localScale.x, Mathf.Max(scaleFirst.x * tHealth, 0.0f), transBar * Time.deltaTime));
+        if (timeShrinkSecs >= 0.0f) transform.localScale = transform.localScale.WithY(Mathf.Lerp(transform.localScale.y, 0.0f, transShrink * Time.deltaTime));
 
         {
             float t = Time.time - timeAppearSecs;
@@ -55,5 +60,10 @@ public class Healthbar : MonoBehaviour
     public void Appear()
     {
         if (Time.time - timeAppearSecs > timeReturnAppear) timeAppearSecs = Time.time;
+    }
+
+    public void Shrink()
+    {
+        timeShrinkSecs = Time.time;
     }
 }

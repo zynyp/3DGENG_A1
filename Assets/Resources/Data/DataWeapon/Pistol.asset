@@ -15,7 +15,7 @@ MonoBehaviour:
   speedShoot: 64
   rangeAngShoot: 1.2
   distStartShoot: 0.4
-  cooldownSecsShoot: 0.09
+  cooldownSecsShoot: 0.32
   amtPushHit: 5.6
   posFocus: {x: 0, y: -0.08, z: 0.36}
   transFocus: 7.2
