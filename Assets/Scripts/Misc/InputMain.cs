@@ -211,6 +211,56 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""SwitchPrev"",
+                    ""type"": ""Button"",
+                    ""id"": ""7bdd3f2c-344d-49c7-b8a4-4da9322ed001"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""SwitchNext"",
+                    ""type"": ""Button"",
+                    ""id"": ""d604d451-92b9-466a-a842-6f70384170eb"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Inventory1"",
+                    ""type"": ""Button"",
+                    ""id"": ""4b768bc9-b61e-4c26-a0a7-08afa6609511"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Inventory2"",
+                    ""type"": ""Button"",
+                    ""id"": ""772c1c31-e370-47d2-ad3e-5cd5df213bfc"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Inventory3"",
+                    ""type"": ""Button"",
+                    ""id"": ""f61139d0-90da-4f6e-ad60-2ff855a9c30d"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -327,7 +377,7 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""6d691c57-1c41-4104-bfc0-8d9d602ccf5a"",
-                    ""path"": ""<Keyboard>/r"",
+                    ""path"": ""<Keyboard>/x"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";PC"",
@@ -389,6 +439,61 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
                     ""action"": ""PeerRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d15eb37a-87d2-45a7-819d-cec148f88c83"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""SwitchPrev"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0c58a9b4-c1df-45b0-be32-625090da46b2"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""SwitchNext"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e7e0e973-e734-491f-a57b-5ed3f9b80877"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""Inventory1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""77d3634b-5c3b-44c5-b1a3-e7f022ce772f"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""Inventory2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f86a10e7-ede7-49c7-9686-78244f52bed8"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""Inventory3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -426,6 +531,11 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
         m_Player_Look = m_Player.FindAction("Look", throwIfNotFound: true);
         m_Player_PeerLeft = m_Player.FindAction("PeerLeft", throwIfNotFound: true);
         m_Player_PeerRight = m_Player.FindAction("PeerRight", throwIfNotFound: true);
+        m_Player_SwitchPrev = m_Player.FindAction("SwitchPrev", throwIfNotFound: true);
+        m_Player_SwitchNext = m_Player.FindAction("SwitchNext", throwIfNotFound: true);
+        m_Player_Inventory1 = m_Player.FindAction("Inventory1", throwIfNotFound: true);
+        m_Player_Inventory2 = m_Player.FindAction("Inventory2", throwIfNotFound: true);
+        m_Player_Inventory3 = m_Player.FindAction("Inventory3", throwIfNotFound: true);
     }
 
     ~@InputMain()
@@ -518,6 +628,11 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Look;
     private readonly InputAction m_Player_PeerLeft;
     private readonly InputAction m_Player_PeerRight;
+    private readonly InputAction m_Player_SwitchPrev;
+    private readonly InputAction m_Player_SwitchNext;
+    private readonly InputAction m_Player_Inventory1;
+    private readonly InputAction m_Player_Inventory2;
+    private readonly InputAction m_Player_Inventory3;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -577,6 +692,26 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/PeerRight".
         /// </summary>
         public InputAction @PeerRight => m_Wrapper.m_Player_PeerRight;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SwitchPrev".
+        /// </summary>
+        public InputAction @SwitchPrev => m_Wrapper.m_Player_SwitchPrev;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SwitchNext".
+        /// </summary>
+        public InputAction @SwitchNext => m_Wrapper.m_Player_SwitchNext;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Inventory1".
+        /// </summary>
+        public InputAction @Inventory1 => m_Wrapper.m_Player_Inventory1;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Inventory2".
+        /// </summary>
+        public InputAction @Inventory2 => m_Wrapper.m_Player_Inventory2;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Inventory3".
+        /// </summary>
+        public InputAction @Inventory3 => m_Wrapper.m_Player_Inventory3;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -639,6 +774,21 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
             @PeerRight.started += instance.OnPeerRight;
             @PeerRight.performed += instance.OnPeerRight;
             @PeerRight.canceled += instance.OnPeerRight;
+            @SwitchPrev.started += instance.OnSwitchPrev;
+            @SwitchPrev.performed += instance.OnSwitchPrev;
+            @SwitchPrev.canceled += instance.OnSwitchPrev;
+            @SwitchNext.started += instance.OnSwitchNext;
+            @SwitchNext.performed += instance.OnSwitchNext;
+            @SwitchNext.canceled += instance.OnSwitchNext;
+            @Inventory1.started += instance.OnInventory1;
+            @Inventory1.performed += instance.OnInventory1;
+            @Inventory1.canceled += instance.OnInventory1;
+            @Inventory2.started += instance.OnInventory2;
+            @Inventory2.performed += instance.OnInventory2;
+            @Inventory2.canceled += instance.OnInventory2;
+            @Inventory3.started += instance.OnInventory3;
+            @Inventory3.performed += instance.OnInventory3;
+            @Inventory3.canceled += instance.OnInventory3;
         }
 
         /// <summary>
@@ -686,6 +836,21 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
             @PeerRight.started -= instance.OnPeerRight;
             @PeerRight.performed -= instance.OnPeerRight;
             @PeerRight.canceled -= instance.OnPeerRight;
+            @SwitchPrev.started -= instance.OnSwitchPrev;
+            @SwitchPrev.performed -= instance.OnSwitchPrev;
+            @SwitchPrev.canceled -= instance.OnSwitchPrev;
+            @SwitchNext.started -= instance.OnSwitchNext;
+            @SwitchNext.performed -= instance.OnSwitchNext;
+            @SwitchNext.canceled -= instance.OnSwitchNext;
+            @Inventory1.started -= instance.OnInventory1;
+            @Inventory1.performed -= instance.OnInventory1;
+            @Inventory1.canceled -= instance.OnInventory1;
+            @Inventory2.started -= instance.OnInventory2;
+            @Inventory2.performed -= instance.OnInventory2;
+            @Inventory2.canceled -= instance.OnInventory2;
+            @Inventory3.started -= instance.OnInventory3;
+            @Inventory3.performed -= instance.OnInventory3;
+            @Inventory3.canceled -= instance.OnInventory3;
         }
 
         /// <summary>
@@ -823,5 +988,40 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPeerRight(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SwitchPrev" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSwitchPrev(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SwitchNext" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSwitchNext(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Inventory1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInventory1(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Inventory2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInventory2(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Inventory3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInventory3(InputAction.CallbackContext context);
     }
 }

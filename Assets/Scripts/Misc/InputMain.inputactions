@@ -125,6 +125,56 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "SwitchPrev",
+                    "type": "Button",
+                    "id": "7bdd3f2c-344d-49c7-b8a4-4da9322ed001",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "SwitchNext",
+                    "type": "Button",
+                    "id": "d604d451-92b9-466a-a842-6f70384170eb",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Inventory1",
+                    "type": "Button",
+                    "id": "4b768bc9-b61e-4c26-a0a7-08afa6609511",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Inventory2",
+                    "type": "Button",
+                    "id": "772c1c31-e370-47d2-ad3e-5cd5df213bfc",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Inventory3",
+                    "type": "Button",
+                    "id": "f61139d0-90da-4f6e-ad60-2ff855a9c30d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -241,7 +291,7 @@
                 {
                     "name": "",
                     "id": "6d691c57-1c41-4104-bfc0-8d9d602ccf5a",
-                    "path": "<Keyboard>/r",
+                    "path": "<Keyboard>/x",
                     "interactions": "",
                     "processors": "",
                     "groups": ";PC",
@@ -301,6 +351,61 @@
                     "processors": "",
                     "groups": ";PC",
                     "action": "PeerRight",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d15eb37a-87d2-45a7-819d-cec148f88c83",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "SwitchPrev",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0c58a9b4-c1df-45b0-be32-625090da46b2",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "SwitchNext",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e7e0e973-e734-491f-a57b-5ed3f9b80877",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "Inventory1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "77d3634b-5c3b-44c5-b1a3-e7f022ce772f",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "Inventory2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f86a10e7-ede7-49c7-9686-78244f52bed8",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "Inventory3",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

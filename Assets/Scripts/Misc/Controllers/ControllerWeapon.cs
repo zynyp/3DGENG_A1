@@ -6,6 +6,15 @@ using Random = UnityEngine.Random;
 [RequireComponent(typeof(ControllerInput   ))]
 public class ControllerWeapon : MonoBehaviour
 {
+    private struct WeaponInfo
+    {
+        public DataWeapon data;
+        public Transform transform;
+
+        public Transform tParentPrev;
+        public int         layerPrev;
+    }
+
     [SerializeField] private Transform tHand;
     [SerializeField] private LayerMask layerAlwaysOnTop;
 
@@ -18,11 +27,10 @@ public class ControllerWeapon : MonoBehaviour
     private ControllerMovement controllerMovement;
     private ControllerInput    controllerInput;
 
-    private DataWeapon? weapon;
-    private Transform? tWeapon;
+    private WeaponInfo?[] weapons;
+    private int iWeapon;
 
-    private Transform? tWeaponParentPrev;
-    private int          weaponLayerPrev;
+    private WeaponInfo? WeaponCurr { get { return weapons[iWeapon]; } }
 
     private InputMain input;
     private new Camera camera;
@@ -55,11 +63,8 @@ public class ControllerWeapon : MonoBehaviour
     {
         tCrosshairCross.gameObject.SetActive(false);
 
-        weapon = null;
-        tWeapon = null;
-
-        tWeaponParentPrev = null;
-        weaponLayerPrev = -1;
+        weapons = new WeaponInfo?[3];
+        iWeapon = 0;
 
         posHandNormal = tHand.localPosition;
 
@@ -72,11 +77,18 @@ public class ControllerWeapon : MonoBehaviour
         Shoot();
         Focus();
         Recoil();
+
+        Hit();
+        Reload();
+
+        Switch();
     }
 
     private void Shoot()
     {
-        if (weapon == null) return;
+        if (WeaponCurr == null) return;
+
+        DataWeapon weapon = WeaponCurr.Value.data;
 
         if (Time.time - timeStartShoot > weapon.cooldownSecsShoot && input.Player.Shoot.IsPressed())
         {
@@ -105,7 +117,9 @@ public class ControllerWeapon : MonoBehaviour
 
     private void Focus()
     {
-        if (weapon == null) return;
+        if (WeaponCurr == null) return;
+
+        DataWeapon weapon = WeaponCurr.Value.data;
 
         bool isCrouching = controllerInput.stateMovement == ControllerInput.StateMovement.Crouch;
 
@@ -117,7 +131,10 @@ public class ControllerWeapon : MonoBehaviour
 
     private void Recoil()
     {
-        if (weapon == null) return;
+        if (WeaponCurr == null) return;
+
+        DataWeapon weapon = WeaponCurr.Value.data;
+        Transform tWeapon = WeaponCurr.Value.transform;
 
         rotationRecoil =
             Time.time - timeStartShoot < weapon.timeReturnRecoil
@@ -132,12 +149,58 @@ public class ControllerWeapon : MonoBehaviour
         controllerInput.cameraOffset = Time.time - timeStartShoot < weapon.timeShakeRecoil ? Random.insideUnitCircle * weapon.shakeRecoil : Vector3.zero;
     }
 
+    private void Hit()
+    {
+        if (
+            WeaponCurr == null ||
+            controllerInput.stateMovement == ControllerInput.StateMovement.Crouch
+        ) return;
+
+        Debug.Log("Hitting...");
+    }
+
+    private void Reload()
+    {
+        if (WeaponCurr == null) return;
+
+        Debug.Log("Reloading...");
+    }
+
+    private void Switch()
+    {
+        if (input.Player.SwitchPrev.WasPressedThisFrame()) iWeapon = iWeapon >                  0 ? iWeapon - 1 : weapons.Length - 1;
+        if (input.Player.SwitchNext.WasPressedThisFrame()) iWeapon = iWeapon < weapons.Length - 1 ? iWeapon + 1 :                  0;
+
+        if (input.Player.Inventory1.WasPressedThisFrame()) iWeapon = 0;
+        if (input.Player.Inventory2.WasPressedThisFrame()) iWeapon = 1;
+        if (input.Player.Inventory3.WasPressedThisFrame()) iWeapon = 2;
+
+        for (int i = 0; i < weapons.Length; i++)
+        {
+            WeaponInfo? info = weapons[i];
+            if (info != null) info.Value.transform.gameObject.SetActive(i == iWeapon);
+        }
+    }
+
     public void Pickup(WeaponObject weapon)
     {
-        this.weapon = weapon.data;
-        tWeapon = weapon.transform;
+        int iSelected = iWeapon;
 
-        tWeaponParentPrev = tWeapon.parent;
+        for (int i = 0; i < weapons.Length; i++, iSelected = iSelected < weapons.Length - 1 ? iSelected + 1 : 0)
+            if (weapons[iSelected] == null) break;
+
+        WeaponInfo info = new()
+        {
+            data = weapon.data,
+            transform = weapon.transform,
+
+            tParentPrev = weapon.transform.parent,
+              layerPrev = weapon.gameObject.layer
+        };
+
+        DataWeapon data = info.data;
+        Transform tWeapon = info.transform;
+
         tWeapon.SetParent(tHand);
 
         static void RecursivelySetLayer(Transform transform, int layer)
@@ -146,14 +209,13 @@ public class ControllerWeapon : MonoBehaviour
             foreach (Transform tChild in transform) RecursivelySetLayer(tChild, layer);
         }
 
-        weaponLayerPrev = tWeapon.gameObject.layer;
         RecursivelySetLayer(tWeapon, Mathf.RoundToInt(Mathf.Log(layerAlwaysOnTop.value, 2.0f)));
 
         tWeapon.SetLocalPositionAndRotation(
             Vector3.zero,
 
-            Quaternion.AngleAxis(this.weapon. azimuthPickup, Vector3.up   ) *
-            Quaternion.AngleAxis(this.weapon.altitudePickup, Vector3.right)
+            Quaternion.AngleAxis(data. azimuthPickup, Vector3.up   ) *
+            Quaternion.AngleAxis(data.altitudePickup, Vector3.right)
         );
 
         if (tWeapon.TryGetComponent<Rigidbody>(out var b))
@@ -166,11 +228,15 @@ public class ControllerWeapon : MonoBehaviour
 
         Collider[] colliders = tWeapon.GetComponents<Collider>();
         foreach (Collider collider in colliders) collider.enabled = false;
+
+        weapons[iSelected] = info;
     }
 
     public void Drop()
     {
-        if (tWeapon == null) return;
+        if (WeaponCurr == null) return;
+
+        Transform tWeapon = WeaponCurr.Value.transform;
 
         Collider[] colliders = tWeapon.GetComponents<Collider>();
         foreach (Collider collider in colliders) collider.enabled = true;
@@ -189,14 +255,10 @@ public class ControllerWeapon : MonoBehaviour
             foreach (Transform tChild in transform) RecursivelySetLayer(tChild, layer);
         }
 
-        RecursivelySetLayer(tWeapon, weaponLayerPrev);
-        weaponLayerPrev = -1;
+        RecursivelySetLayer(tWeapon, WeaponCurr.Value.layerPrev);
+        tWeapon.SetParent(WeaponCurr.Value.tParentPrev, true);
 
-        tWeapon.SetParent(tWeaponParentPrev, true);
-        tWeaponParentPrev = null;
-
-        tWeapon = null;
-        weapon = null;
+        weapons[iWeapon] = null;
 
         controllerInput.statePeer = ControllerInput.StatePeer.None;
     }
