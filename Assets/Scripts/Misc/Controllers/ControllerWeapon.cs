@@ -107,7 +107,7 @@ public class ControllerWeapon : MonoBehaviour
     {
         if (weapon == null) return;
 
-        bool isCrouching = controllerInput.State == ControllerInput.StateMovement.Crouch;
+        bool isCrouching = controllerInput.stateMovement == ControllerInput.StateMovement.Crouch;
 
         tHand.localPosition = Vector3.Lerp(tHand.localPosition, isCrouching ? weapon.posFocus : posHandNormal, weapon.transFocus * Time.deltaTime);
 
@@ -197,5 +197,7 @@ public class ControllerWeapon : MonoBehaviour
 
         tWeapon = null;
         weapon = null;
+
+        controllerInput.statePeer = ControllerInput.StatePeer.None;
     }
 }

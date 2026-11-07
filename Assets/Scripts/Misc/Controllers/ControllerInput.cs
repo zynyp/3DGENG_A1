@@ -17,6 +17,14 @@ public class ControllerInput : MonoBehaviour
         Sprint
     }
 
+    public enum StatePeer
+    { 
+        None,
+
+        PeerLeft,
+        PeerRight
+    }
+
     [SerializeField] private Transform tHand;
 
     [SerializeField] private float   heightCrouch;
@@ -40,6 +48,10 @@ public class ControllerInput : MonoBehaviour
     [SerializeField] private float         transBob;
     [SerializeField] private float followHandMulBob;
 
+    [SerializeField] private float   amtPeer;
+    [SerializeField] private float  movePeer;
+    [SerializeField] private float transPeer;
+
     [SerializeField] private float            amtPush;
     [SerializeField] private float thresholdStandPush;
 
@@ -53,7 +65,8 @@ public class ControllerInput : MonoBehaviour
 
     private new Camera camera;
 
-    public StateMovement State { get; private set; }
+    public StateMovement stateMovement;
+    public StatePeer     statePeer;
 
     private HashSet<Transform>          uninteractablesLooked;
     private Dictionary<Transform, WeaponObject> weaponsLooked;
@@ -65,6 +78,11 @@ public class ControllerInput : MonoBehaviour
     private float   amtHandBob;
     private float   freqMulBob;
     private float timeStartBob;
+
+    private float      xPeer;
+    private float rotatePeer;
+
+    private float xCameraNormal;
 
     private float heightNormal;
     private float heightNormalCamera;
@@ -85,7 +103,8 @@ public class ControllerInput : MonoBehaviour
 
     private void Start()
     {
-        State = StateMovement.Normal;
+        stateMovement = StateMovement.Normal;
+        statePeer = StatePeer.None;
 
         uninteractablesLooked = new();
                 weaponsLooked = new();
@@ -97,6 +116,11 @@ public class ControllerInput : MonoBehaviour
           amtHandBob = 0.0f;
           freqMulBob = 1.0f;
         timeStartBob = 0.0f;
+
+             xPeer = 0.0f;
+        rotatePeer = 0.0f;
+
+        xCameraNormal = camera.transform.localPosition.x;
 
         heightNormal       = controller.height;
         heightNormalCamera = camera.transform.localPosition.y;
@@ -171,7 +195,7 @@ public class ControllerInput : MonoBehaviour
         controllerMovement.speedMul =
             Mathf.Lerp(
                 controllerMovement.speedMul,
-                State switch
+                stateMovement switch
                 {
                     StateMovement.Normal => 1.0f,
 
@@ -197,9 +221,9 @@ public class ControllerInput : MonoBehaviour
 
     private void Crouch()
     {
-        if (input.Player.Crouch.WasPressedThisFrame()) State = State == StateMovement.Crouch ? StateMovement.Normal : StateMovement.Crouch;
+        if (input.Player.Crouch.WasPressedThisFrame()) stateMovement = stateMovement == StateMovement.Crouch ? StateMovement.Normal : StateMovement.Crouch;
 
-        bool isCrouching = State == StateMovement.Crouch;
+        bool isCrouching = stateMovement == StateMovement.Crouch;
 
         float heightPrev = controller.height;
         controller.height = isCrouching ? heightCrouch : heightNormal;
@@ -208,8 +232,29 @@ public class ControllerInput : MonoBehaviour
 
         if (Mathf.Abs(heightDiff) > 0.01f) controller.Move(heightDiff * Vector3.up);
 
+        xPeer =
+            Mathf.Lerp(
+                xPeer,
+
+                statePeer switch
+                {
+                    StatePeer.None => 0.0f,
+
+                    StatePeer.PeerLeft  => -movePeer,
+                    StatePeer.PeerRight =>  movePeer,
+
+                    _ => 0.0f
+                },
+
+                transPeer * Time.deltaTime
+            ) + xCameraNormal;
+
         camera.transform.localPosition -= cameraOffsetPrev;
-        camera.transform.localPosition = camera.transform.localPosition.WithY(Mathf.Lerp(camera.transform.localPosition.y - heightDiff, isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob, transCrouch * Time.deltaTime)) + cameraOffset;
+        camera.transform.localPosition =
+            camera.transform.localPosition
+                .WithX(xPeer)
+                .WithY(Mathf.Lerp(camera.transform.localPosition.y - heightDiff, isCrouching ? heightCrouchCamera + amtBob * bobMulCrouch : heightNormalCamera + amtBob, transCrouch * Time.deltaTime)) + cameraOffset;
+        
         cameraOffsetPrev = cameraOffset;
 
         tHand.localPosition = tHand.localPosition.WithY(Mathf.Lerp(tHand.localPosition.y - heightDiff, isCrouching ? heightNormalHand * followHandMulBob + amtHandBob * bobMulCrouch : heightNormalHand + amtHandBob, transCrouch * Time.deltaTime));
@@ -217,9 +262,9 @@ public class ControllerInput : MonoBehaviour
 
     private void Sprint()
     {
-        if (input.Player.Sprint.WasPressedThisFrame()) State = State == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
+        if (input.Player.Sprint.WasPressedThisFrame()) stateMovement = stateMovement == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
 
-        bool isSprinting = State == StateMovement.Sprint;
+        bool isSprinting = stateMovement == StateMovement.Sprint;
 
         freqMulBob = isSprinting ? freqBobMulSprint : 1.0f;
         camera.fieldOfView = Mathf.LerpAngle(camera.fieldOfView, isSprinting ? fovSprint : fovNormal, transSprint * Time.deltaTime);
@@ -239,6 +284,26 @@ public class ControllerInput : MonoBehaviour
         float pitchCurr = camera.transform.localEulerAngles.x;
         if (pitchCurr > 180.0f) pitchCurr -= 360.0f;
 
+        if (input.Player.PeerLeft .WasPressedThisFrame()) statePeer = statePeer == StatePeer.PeerLeft  ? StatePeer.None : StatePeer.PeerLeft ;
+        if (input.Player.PeerRight.WasPressedThisFrame()) statePeer = statePeer == StatePeer.PeerRight ? StatePeer.None : StatePeer.PeerRight;
+
+        rotatePeer =
+            Mathf.Lerp(
+                rotatePeer, 
+
+                statePeer switch
+                {
+                    StatePeer.None => 0.0f,
+
+                    StatePeer.PeerLeft  =>  amtPeer,
+                    StatePeer.PeerRight => -amtPeer,
+
+                    _ => 0.0f
+                },
+
+                transPeer * Time.deltaTime
+            );
+
         camera.transform.localRotation = Quaternion.Euler(
             Mathf.Clamp(
                 pitchCurr + pitch,
@@ -249,7 +314,7 @@ public class ControllerInput : MonoBehaviour
             ),
 
             0.0f,
-            0.0f
+            rotatePeer
         );
     }
 
