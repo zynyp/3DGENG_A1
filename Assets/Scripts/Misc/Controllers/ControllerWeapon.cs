@@ -78,9 +78,11 @@ public class ControllerWeapon : MonoBehaviour
     {
         if (weapon == null) return;
 
-        if (Time.time - timeStartShoot > weapon.cooldownSecsShoot && input.Player.Shoot.WasReleasedThisFrame())
+        if (Time.time - timeStartShoot > weapon.cooldownSecsShoot && input.Player.Shoot.IsPressed())
         {
             timeStartShoot = Time.time;
+
+            controllerMovement.ApplyImpulse(weapon.amtRecoil * -transform.forward, weapon.dampingRecoil);
 
             GameObject bullet = Instantiate(weapon.pfBullet);
 
@@ -116,8 +118,6 @@ public class ControllerWeapon : MonoBehaviour
     private void Recoil()
     {
         if (weapon == null) return;
-
-        if (input.Player.Shoot.WasReleasedThisFrame()) controllerMovement.ApplyImpulse(weapon.amtRecoil * -transform.forward, weapon.dampingRecoil);
 
         rotationRecoil =
             Time.time - timeStartShoot < weapon.timeReturnRecoil
