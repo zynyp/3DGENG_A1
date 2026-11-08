@@ -233,6 +233,16 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""SwitchScroll"",
+                    ""type"": ""Value"",
+                    ""id"": ""d58d5c35-3c81-43ba-a313-879de1d62d45"",
+                    ""expectedControlType"": ""Axis"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""Inventory1"",
                     ""type"": ""Button"",
                     ""id"": ""4b768bc9-b61e-4c26-a0a7-08afa6609511"",
@@ -494,6 +504,17 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
                     ""action"": ""Inventory3"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c750096f-7a95-4d79-bdc8-332f8fea67db"",
+                    ""path"": ""<Mouse>/scroll/y"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""SwitchScroll"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -533,6 +554,7 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
         m_Player_PeerRight = m_Player.FindAction("PeerRight", throwIfNotFound: true);
         m_Player_SwitchPrev = m_Player.FindAction("SwitchPrev", throwIfNotFound: true);
         m_Player_SwitchNext = m_Player.FindAction("SwitchNext", throwIfNotFound: true);
+        m_Player_SwitchScroll = m_Player.FindAction("SwitchScroll", throwIfNotFound: true);
         m_Player_Inventory1 = m_Player.FindAction("Inventory1", throwIfNotFound: true);
         m_Player_Inventory2 = m_Player.FindAction("Inventory2", throwIfNotFound: true);
         m_Player_Inventory3 = m_Player.FindAction("Inventory3", throwIfNotFound: true);
@@ -630,6 +652,7 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_PeerRight;
     private readonly InputAction m_Player_SwitchPrev;
     private readonly InputAction m_Player_SwitchNext;
+    private readonly InputAction m_Player_SwitchScroll;
     private readonly InputAction m_Player_Inventory1;
     private readonly InputAction m_Player_Inventory2;
     private readonly InputAction m_Player_Inventory3;
@@ -700,6 +723,10 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/SwitchNext".
         /// </summary>
         public InputAction @SwitchNext => m_Wrapper.m_Player_SwitchNext;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SwitchScroll".
+        /// </summary>
+        public InputAction @SwitchScroll => m_Wrapper.m_Player_SwitchScroll;
         /// <summary>
         /// Provides access to the underlying input action "Player/Inventory1".
         /// </summary>
@@ -780,6 +807,9 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
             @SwitchNext.started += instance.OnSwitchNext;
             @SwitchNext.performed += instance.OnSwitchNext;
             @SwitchNext.canceled += instance.OnSwitchNext;
+            @SwitchScroll.started += instance.OnSwitchScroll;
+            @SwitchScroll.performed += instance.OnSwitchScroll;
+            @SwitchScroll.canceled += instance.OnSwitchScroll;
             @Inventory1.started += instance.OnInventory1;
             @Inventory1.performed += instance.OnInventory1;
             @Inventory1.canceled += instance.OnInventory1;
@@ -842,6 +872,9 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
             @SwitchNext.started -= instance.OnSwitchNext;
             @SwitchNext.performed -= instance.OnSwitchNext;
             @SwitchNext.canceled -= instance.OnSwitchNext;
+            @SwitchScroll.started -= instance.OnSwitchScroll;
+            @SwitchScroll.performed -= instance.OnSwitchScroll;
+            @SwitchScroll.canceled -= instance.OnSwitchScroll;
             @Inventory1.started -= instance.OnInventory1;
             @Inventory1.performed -= instance.OnInventory1;
             @Inventory1.canceled -= instance.OnInventory1;
@@ -1002,6 +1035,13 @@ public partial class @InputMain: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSwitchNext(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SwitchScroll" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSwitchScroll(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Inventory1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

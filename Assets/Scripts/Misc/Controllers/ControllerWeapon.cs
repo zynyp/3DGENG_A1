@@ -38,7 +38,7 @@ public class ControllerWeapon : MonoBehaviour
     private Vector3 posHandNormal;
 
     private float timeStartShoot;
-    private float rotationRecoil;
+    private Vector3 rotationRecoil;
     
     private void Awake()
     {
@@ -69,7 +69,7 @@ public class ControllerWeapon : MonoBehaviour
         posHandNormal = tHand.localPosition;
 
         timeStartShoot = 0.0f;
-        rotationRecoil = 0.0f;
+        rotationRecoil = Vector3.zero;
     }
 
     private void Update()
@@ -104,10 +104,15 @@ public class ControllerWeapon : MonoBehaviour
             bullet.transform.forward = Quaternion.LookRotation(camera.transform.forward) * directionLocal;
 
             bullet.transform.position = camera.transform.position + bullet.transform.forward * weapon.distStartShoot;
+            bullet.transform.localScale = weapon.scaleBullet * Vector3.one;
 
             if (bullet.TryGetComponent<WeaponBullet>(out var w))
             {
                 w.speed = weapon.speedShoot;
+
+                w.damageMin = weapon.damageMinBullet;
+                w.damageMax = weapon.damageMaxBullet;
+
                 w.amtPushHit = weapon.amtPushHit;
             }
          
@@ -139,12 +144,12 @@ public class ControllerWeapon : MonoBehaviour
         rotationRecoil =
             Time.time - timeStartShoot < weapon.timeReturnRecoil
                 ? weapon.torqueRecoil * (Time.time - timeStartShoot) / weapon.timeReturnRecoil
-                : Mathf.Lerp(rotationRecoil, 0.0f, weapon.transRecoil * Time.deltaTime);
+                : Vector3.Lerp(rotationRecoil, Vector3.zero, weapon.transRecoil * Time.deltaTime);
 
         tWeapon.localRotation =
-            Quaternion.AngleAxis(weapon.azimuthPickup, Vector3.up) *
-            Quaternion.AngleAxis(weapon.altitudePickup, Vector3.right) *
-            Quaternion.AngleAxis(rotationRecoil, Vector3.forward);
+            Quaternion.AngleAxis(rotationRecoil.y + weapon. azimuthPickup, Vector3.up     ) *
+            Quaternion.AngleAxis(rotationRecoil.x + weapon.altitudePickup, Vector3.right  ) *
+            Quaternion.AngleAxis(rotationRecoil.z                        , Vector3.forward);
 
         controllerInput.cameraOffset = Time.time - timeStartShoot < weapon.timeShakeRecoil ? Random.insideUnitCircle * weapon.shakeRecoil : Vector3.zero;
     }
@@ -168,8 +173,10 @@ public class ControllerWeapon : MonoBehaviour
 
     private void Switch()
     {
-        if (input.Player.SwitchPrev.WasPressedThisFrame()) iWeapon = iWeapon >                  0 ? iWeapon - 1 : weapons.Length - 1;
-        if (input.Player.SwitchNext.WasPressedThisFrame()) iWeapon = iWeapon < weapons.Length - 1 ? iWeapon + 1 :                  0;
+        float yScroll = input.Player.SwitchScroll.ReadValue<float>();
+
+        if (input.Player.SwitchPrev.WasPressedThisFrame() || (!Mathf.Approximately(yScroll, 0.0f) && yScroll > 0.0f)) iWeapon = iWeapon >                  0 ? iWeapon - 1 : weapons.Length - 1;
+        if (input.Player.SwitchNext.WasPressedThisFrame() || (!Mathf.Approximately(yScroll, 0.0f) && yScroll < 0.0f)) iWeapon = iWeapon < weapons.Length - 1 ? iWeapon + 1 :                  0;
 
         if (input.Player.Inventory1.WasPressedThisFrame()) iWeapon = 0;
         if (input.Player.Inventory2.WasPressedThisFrame()) iWeapon = 1;
@@ -186,8 +193,17 @@ public class ControllerWeapon : MonoBehaviour
     {
         int iSelected = iWeapon;
 
-        for (int i = 0; i < weapons.Length; i++, iSelected = iSelected < weapons.Length - 1 ? iSelected + 1 : 0)
-            if (weapons[iSelected] == null) break;
+        // checks inventory slot availiability
+
+        {
+            int i = 0;
+            for (; i < weapons.Length; i++, iSelected = iSelected < weapons.Length - 1 ? iSelected + 1 : 0)
+                if (weapons[iSelected] == null) break;
+            
+            if (i == weapons.Length) return; // if all the inventory slots are taken, do not pick up the weapon.
+        }
+
+        iWeapon = iSelected;
 
         WeaponInfo info = new()
         {

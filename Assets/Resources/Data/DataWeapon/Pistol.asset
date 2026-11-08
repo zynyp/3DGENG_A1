@@ -23,9 +23,12 @@ MonoBehaviour:
   dampingRecoil: 8.4
   shakeRecoil: 0.046
   timeShakeRecoil: 0.09
-  torqueRecoil: 42.4
+  torqueRecoil: {x: 0, y: 0, z: 42.4}
   transRecoil: 10.8
   timeReturnRecoil: 0.06
   altitudePickup: 180
   azimuthPickup: 90
   pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}
+  scaleBullet: 0
+  damageMinBullet: 0.48
+  damageMaxBullet: 0.84

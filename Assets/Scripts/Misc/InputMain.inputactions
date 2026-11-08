@@ -147,6 +147,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "SwitchScroll",
+                    "type": "Value",
+                    "id": "d58d5c35-3c81-43ba-a313-879de1d62d45",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
                     "name": "Inventory1",
                     "type": "Button",
                     "id": "4b768bc9-b61e-4c26-a0a7-08afa6609511",
@@ -406,6 +416,17 @@
                     "processors": "",
                     "groups": ";PC",
                     "action": "Inventory3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c750096f-7a95-4d79-bdc8-332f8fea67db",
+                    "path": "<Mouse>/scroll/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "SwitchScroll",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

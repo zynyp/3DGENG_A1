@@ -12,20 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d24e01c5535fcff42b52220537aa9c97, type: 3}
   m_Name: CannonGun
   m_EditorClassIdentifier: Assembly-CSharp::DataWeapon
-  speedShoot: 56
-  rangeAngShoot: 2.8
+  speedShoot: 32
+  rangeAngShoot: 1.4
   distStartShoot: 0.56
-  cooldownSecsShoot: 0.09
-  amtPushHit: 2.8
-  posFocus: {x: -0.066, y: -0.24, z: 0.54}
-  transFocus: 5.6
-  amtRecoil: 0.64
-  dampingRecoil: 9.6
-  shakeRecoil: 0.062
-  timeShakeRecoil: 0.07
-  torqueRecoil: 8.4
-  transRecoil: 24.6
-  timeReturnRecoil: 0.06
-  altitudePickup: 180
-  azimuthPickup: 90
+  cooldownSecsShoot: 0.84
+  amtPushHit: 10.6
+  posFocus: {x: 0, y: -0.16, z: 0.56}
+  transFocus: 4.2
+  amtRecoil: 2.64
+  dampingRecoil: 5.4
+  shakeRecoil: 0.144
+  timeShakeRecoil: 0.24
+  torqueRecoil: {x: -24.4, y: 0, z: 0}
+  transRecoil: 8.8
+  timeReturnRecoil: 0.09
+  altitudePickup: -90
+  azimuthPickup: 0
   pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}
+  scaleBullet: 0.42
+  damageMinBullet: 0.56
+  damageMaxBullet: 1.04
