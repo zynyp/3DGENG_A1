@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d24e01c5535fcff42b52220537aa9c97, type: 3}
+  m_Name: CannonGun
+  m_EditorClassIdentifier: Assembly-CSharp::DataWeapon
+  speedShoot: 56
+  rangeAngShoot: 2.8
+  distStartShoot: 0.56
+  cooldownSecsShoot: 0.09
+  amtPushHit: 2.8
+  posFocus: {x: -0.066, y: -0.24, z: 0.54}
+  transFocus: 5.6
+  amtRecoil: 0.64
+  dampingRecoil: 9.6
+  shakeRecoil: 0.062
+  timeShakeRecoil: 0.07
+  torqueRecoil: 8.4
+  transRecoil: 24.6
+  timeReturnRecoil: 0.06
+  altitudePickup: 180
+  azimuthPickup: 90
+  pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}

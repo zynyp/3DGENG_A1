@@ -259,7 +259,5 @@ public class ControllerWeapon : MonoBehaviour
         tWeapon.SetParent(WeaponCurr.Value.tParentPrev, true);
 
         weapons[iWeapon] = null;
-
-        controllerInput.statePeer = ControllerInput.StatePeer.None;
     }
 }

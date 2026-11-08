@@ -15,6 +15,10 @@ public class WeaponBullet : MonoBehaviour
     [SerializeField] private GameObject pfHole;
 
     [NonSerialized] public float speed;
+
+    [NonSerialized] public float damageMin;
+    [NonSerialized] public float damageMax;
+
     [NonSerialized] public float amtPushHit;
 
     private void Start()
