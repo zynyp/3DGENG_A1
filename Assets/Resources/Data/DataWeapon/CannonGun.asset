@@ -32,6 +32,6 @@ MonoBehaviour:
   rotationPickup: {x: 28.8, y: 0, z: 0}
   pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}
   scaleBullet: 0.42
-  damageMinBullet: 0.56
-  damageMaxBullet: 1.04
+  damageMinBullet: 0.72
+  damageMaxBullet: 1.12
   icon: {fileID: 21300000, guid: 65c86e6caab6fad418216d88bcc2edb5, type: 3}
