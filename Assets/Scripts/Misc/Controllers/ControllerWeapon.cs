@@ -27,6 +27,8 @@ public class ControllerWeapon : MonoBehaviour
     [SerializeField] private float      amtDrop;
     [SerializeField] private Vector3 offsetDrop;
 
+    [SerializeField] private Hotbar hotbar;
+
     private ControllerMovement controllerMovement;
     private ControllerInput    controllerInput;
 
@@ -203,6 +205,8 @@ public class ControllerWeapon : MonoBehaviour
         {
             iWeapon = iSelected;
 
+            hotbar.SetSelection(iWeapon);
+
             if (WeaponCurr != null)
             {
                 timeStartShoot = Time.time + WeaponCurr.Value.data.cooldownSecsPickup;
@@ -271,7 +275,11 @@ public class ControllerWeapon : MonoBehaviour
         foreach (Collider collider in colliders) collider.enabled = false;
 
         weapons[iSelected] = info;
+
         iWeapon = iSelected;
+
+        hotbar.SetSelection(iWeapon);
+        hotbar.SetIcon     (iWeapon, data.icon);
 
         if (WeaponCurr != null)
         {
@@ -305,6 +313,8 @@ public class ControllerWeapon : MonoBehaviour
 
         RecursivelySetLayer(tWeapon, WeaponCurr.Value.layerPrev);
         tWeapon.SetParent(WeaponCurr.Value.tParentPrev, true);
+        
+        hotbar.SetIcon(iWeapon, null);
 
         weapons[iWeapon] = null;
     }
