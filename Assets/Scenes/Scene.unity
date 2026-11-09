@@ -2928,6 +2928,7 @@ MonoBehaviour:
     m_Bits: 1024
   tCrosshair: {fileID: 904756269}
   tCrosshairCross: {fileID: 1911421863}
+  yOffsetSwitchHand: -0.64
   amtDrop: 8.8
   offsetDrop: {x: 0, y: 0, z: 0.24}
 --- !u!4 &751760218 stripped

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 using Random = UnityEngine.Random;
@@ -21,6 +22,8 @@ public class ControllerWeapon : MonoBehaviour
     [SerializeField] private Transform tCrosshair;
     [SerializeField] private Transform tCrosshairCross;
 
+    [SerializeField] private float yOffsetSwitchHand;
+
     [SerializeField] private float      amtDrop;
     [SerializeField] private Vector3 offsetDrop;
 
@@ -35,7 +38,10 @@ public class ControllerWeapon : MonoBehaviour
     private InputMain input;
     private new Camera camera;
 
-    private Vector3 posHandNormal;
+    private Vector3   posHandNormal;
+    private float yOffsetHand;
+
+    private bool timeFromShooting;
 
     private float timeStartShoot;
     private Vector3 rotationRecoil;
@@ -66,7 +72,10 @@ public class ControllerWeapon : MonoBehaviour
         weapons = new WeaponInfo?[3];
         iWeapon = 0;
 
-        posHandNormal = tHand.localPosition;
+            posHandNormal = tHand.localPosition;
+        yOffsetHand = 0.0f;
+
+        timeFromShooting = false;
 
         timeStartShoot = 0.0f;
         rotationRecoil = Vector3.zero;
@@ -90,9 +99,10 @@ public class ControllerWeapon : MonoBehaviour
 
         DataWeapon weapon = WeaponCurr.Value.data;
 
-        if (Time.time - timeStartShoot > weapon.cooldownSecsShoot && input.Player.Shoot.IsPressed())
+        if (Time.time - timeStartShoot > (timeFromShooting ? weapon.cooldownSecsShoot : 0.0f) && input.Player.Shoot.IsPressed())
         {
             timeStartShoot = Time.time;
+            timeFromShooting = true;
 
             controllerMovement.ApplyImpulse(weapon.amtRecoil * -transform.forward, weapon.dampingRecoil);
 
@@ -128,7 +138,8 @@ public class ControllerWeapon : MonoBehaviour
 
         bool isCrouching = controllerInput.stateMovement == ControllerInput.StateMovement.Crouch;
 
-        tHand.localPosition = Vector3.Lerp(tHand.localPosition, isCrouching ? weapon.posFocus : posHandNormal, weapon.transFocus * Time.deltaTime);
+        yOffsetHand = Mathf.Clamp01((timeStartShoot - Time.time) / weapon.cooldownSecsPickup) * yOffsetSwitchHand;
+        tHand.localPosition = Vector3.Lerp(tHand.localPosition - yOffsetHand * Vector3.up, isCrouching ? weapon.posFocus : posHandNormal, weapon.transFocus * Time.deltaTime) + yOffsetHand * Vector3.up;
 
         tCrosshair     .gameObject.SetActive(!isCrouching);
         tCrosshairCross.gameObject.SetActive( isCrouching);
@@ -141,9 +152,13 @@ public class ControllerWeapon : MonoBehaviour
         DataWeapon weapon = WeaponCurr.Value.data;
         Transform tWeapon = WeaponCurr.Value.transform;
 
+        float tShoot = Time.time - timeStartShoot;
+
         rotationRecoil =
-            Time.time - timeStartShoot < weapon.timeReturnRecoil
-                ? weapon.torqueRecoil * (Time.time - timeStartShoot) / weapon.timeReturnRecoil
+            timeFromShooting && 0.0f <= tShoot && tShoot < weapon.timeReturnRecoil
+                ? weapon.torqueRecoil * Mathf.Clamp01(tShoot / weapon.timeReturnRecoil) :
+            tShoot < 0.0f
+                ? weapon.rotationPickup * Mathf.Clamp01(-tShoot / weapon.cooldownSecsPickup)
                 : Vector3.Lerp(rotationRecoil, Vector3.zero, weapon.transRecoil * Time.deltaTime);
 
         tWeapon.localRotation =
@@ -151,7 +166,7 @@ public class ControllerWeapon : MonoBehaviour
             Quaternion.AngleAxis(rotationRecoil.x + weapon.altitudePickup, Vector3.right  ) *
             Quaternion.AngleAxis(rotationRecoil.z                        , Vector3.forward);
 
-        controllerInput.cameraOffset = Time.time - timeStartShoot < weapon.timeShakeRecoil ? Random.insideUnitCircle * weapon.shakeRecoil : Vector3.zero;
+        controllerInput.cameraOffset = timeFromShooting && 0.0f <= tShoot && tShoot < weapon.timeShakeRecoil ? Random.insideUnitCircle * weapon.shakeRecoil : Vector3.zero;
     }
 
     private void Hit()
@@ -161,32 +176,44 @@ public class ControllerWeapon : MonoBehaviour
             controllerInput.stateMovement == ControllerInput.StateMovement.Crouch
         ) return;
 
-        Debug.Log("Hitting...");
+        if (input.Player.Hit.WasPressedThisFrame()) Debug.Log("Hitting...");
     }
 
     private void Reload()
     {
         if (WeaponCurr == null) return;
 
-        Debug.Log("Reloading...");
+        if (input.Player.Reload.WasPressedThisFrame()) Debug.Log("Reloading...");
     }
 
     private void Switch()
     {
+        int iSelected = iWeapon;
+
         float yScroll = input.Player.SwitchScroll.ReadValue<float>();
 
-        if (input.Player.SwitchPrev.WasPressedThisFrame() || (!Mathf.Approximately(yScroll, 0.0f) && yScroll > 0.0f)) iWeapon = iWeapon >                  0 ? iWeapon - 1 : weapons.Length - 1;
-        if (input.Player.SwitchNext.WasPressedThisFrame() || (!Mathf.Approximately(yScroll, 0.0f) && yScroll < 0.0f)) iWeapon = iWeapon < weapons.Length - 1 ? iWeapon + 1 :                  0;
+        if (input.Player.SwitchPrev.WasPressedThisFrame() || (!Mathf.Approximately(yScroll, 0.0f) && yScroll > 0.0f)) iSelected = iWeapon >                  0 ? iWeapon - 1 : weapons.Length - 1;
+        if (input.Player.SwitchNext.WasPressedThisFrame() || (!Mathf.Approximately(yScroll, 0.0f) && yScroll < 0.0f)) iSelected = iWeapon < weapons.Length - 1 ? iWeapon + 1 :                  0;
 
-        if (input.Player.Inventory1.WasPressedThisFrame()) iWeapon = 0;
-        if (input.Player.Inventory2.WasPressedThisFrame()) iWeapon = 1;
-        if (input.Player.Inventory3.WasPressedThisFrame()) iWeapon = 2;
+        if (input.Player.Inventory1.WasPressedThisFrame()) iSelected = 0;
+        if (input.Player.Inventory2.WasPressedThisFrame()) iSelected = 1;
+        if (input.Player.Inventory3.WasPressedThisFrame()) iSelected = 2;
 
-        for (int i = 0; i < weapons.Length; i++)
+        if (iSelected != iWeapon)
         {
-            WeaponInfo? info = weapons[i];
-            if (info != null) info.Value.transform.gameObject.SetActive(i == iWeapon);
+            iWeapon = iSelected;
+
+            if (WeaponCurr != null)
+            {
+                timeStartShoot = Time.time + WeaponCurr.Value.data.cooldownSecsPickup;
+                timeFromShooting = false;
+            }
         }
+
+        foreach (WeaponInfo? info in weapons)
+            if (info != null) info.Value.transform.gameObject.SetActive(false);
+
+        if (WeaponCurr != null) WeaponCurr.Value.transform.gameObject.SetActive(true);
     }
 
     public void Pickup(WeaponObject weapon)
@@ -202,8 +229,6 @@ public class ControllerWeapon : MonoBehaviour
             
             if (i == weapons.Length) return; // if all the inventory slots are taken, do not pick up the weapon.
         }
-
-        iWeapon = iSelected;
 
         WeaponInfo info = new()
         {
@@ -246,6 +271,13 @@ public class ControllerWeapon : MonoBehaviour
         foreach (Collider collider in colliders) collider.enabled = false;
 
         weapons[iSelected] = info;
+        iWeapon = iSelected;
+
+        if (WeaponCurr != null)
+        {
+            timeStartShoot = Time.time + WeaponCurr.Value.data.cooldownSecsPickup;
+            timeFromShooting = false;
+        }
     }
 
     public void Drop()

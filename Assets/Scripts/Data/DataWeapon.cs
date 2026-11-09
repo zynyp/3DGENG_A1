@@ -17,12 +17,14 @@ public class DataWeapon : ScriptableObject
     public float    dampingRecoil;
     public float      shakeRecoil;
     public float  timeShakeRecoil;
-    public Vector3   torqueRecoil; // 24.4, 8.4, 42.4
+    public Vector3   torqueRecoil;
     public float      transRecoil;
     public float timeReturnRecoil;
 
-    public float altitudePickup;
-    public float  azimuthPickup;
+    public float     altitudePickup;
+    public float      azimuthPickup;
+    public float cooldownSecsPickup;
+    public Vector3   rotationPickup;
 
     public GameObject   pfBullet;
     public float     scaleBullet;

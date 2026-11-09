@@ -28,6 +28,8 @@ MonoBehaviour:
   timeReturnRecoil: 0.06
   altitudePickup: 180
   azimuthPickup: 90
+  cooldownSecsPickup: 0.56
+  rotationPickup: {x: 0, y: 0, z: -28.8}
   pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}
   scaleBullet: 0
   damageMinBullet: 0.48

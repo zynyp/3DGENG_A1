@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -67,13 +68,13 @@ public class ControllerInput : MonoBehaviour
 
     private new Camera camera;
 
-    public StateMovement stateMovement;
-    public StatePeer     statePeer;
+    [NonSerialized] public StateMovement stateMovement;
+    [NonSerialized] public StatePeer     statePeer;
 
     private HashSet<Transform>          uninteractablesLooked;
     private Dictionary<Transform, WeaponObject> weaponsLooked;
 
-    public  Vector3 cameraOffset;
+    [NonSerialized] public  Vector3 cameraOffset;
     private Vector3 cameraOffsetPrev;
 
     private float       amtBob;
