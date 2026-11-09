@@ -30,4 +30,6 @@ public class DataWeapon : ScriptableObject
     public float     scaleBullet;
     public float damageMinBullet;
     public float damageMaxBullet;
+
+    public Sprite icon;
 }
