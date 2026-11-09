@@ -51,13 +51,13 @@ public class WeaponBullet : MonoBehaviour
         GameObject hole = Instantiate(pfHole);
         hole.transform.SetPositionAndRotation(pos + direction * distHitPopout, Quaternion.FromToRotation(Vector3.up, direction) * Quaternion.AngleAxis(Random.Range(0.0f, 360.0f), Vector3.up));
 
-        hole.transform.SetParent(target, true);
-
         if (
             !Mathf.Approximately(transform.localScale.x, 0.0f) ||
             !Mathf.Approximately(transform.localScale.y, 0.0f) ||
             !Mathf.Approximately(transform.localScale.z, 0.0f)
         ) hole.transform.localScale += transform.localScale.WithY(0.0f);
+
+        hole.transform.SetParent(target, true);
 
         hole.SetActive(true);
 
