@@ -51,7 +51,6 @@ public class ControllerWeapon : MonoBehaviour
     private Vector3 rotationRecoil;
 
     private Material materialRingCooldown;
-    private float angleEndNormal;
 
     private static readonly int idAngleEnd = Shader.PropertyToID("_AngleEnd");
     
@@ -90,7 +89,6 @@ public class ControllerWeapon : MonoBehaviour
         rotationRecoil = Vector3.zero;
 
         materialRingCooldown = ringCooldown.material;
-        angleEndNormal = materialRingCooldown.GetFloat(idAngleEnd);
     }
 
     private void Update()
@@ -111,7 +109,7 @@ public class ControllerWeapon : MonoBehaviour
                     timeFromShooting
                         ? 1.0f - (Time.time - timeStartShoot) / WeaponCurr.Value.data.cooldownSecsShoot
                         : (timeStartShoot - Time.time) / WeaponCurr.Value.data.cooldownSecsPickup
-                ) * angleEndNormal
+                ) * 360.0f
         );
     }
 
