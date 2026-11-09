@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 using Random = UnityEngine.Random;
 
@@ -28,6 +29,7 @@ public class ControllerWeapon : MonoBehaviour
     [SerializeField] private Vector3 offsetDrop;
 
     [SerializeField] private Hotbar hotbar;
+    [SerializeField] private Image ringCooldown;
 
     private ControllerMovement controllerMovement;
     private ControllerInput    controllerInput;
@@ -47,6 +49,11 @@ public class ControllerWeapon : MonoBehaviour
 
     private float timeStartShoot;
     private Vector3 rotationRecoil;
+
+    private Material materialRingCooldown;
+    private float angleEndNormal;
+
+    private static readonly int idAngleEnd = Shader.PropertyToID("_AngleEnd");
     
     private void Awake()
     {
@@ -81,6 +88,9 @@ public class ControllerWeapon : MonoBehaviour
 
         timeStartShoot = 0.0f;
         rotationRecoil = Vector3.zero;
+
+        materialRingCooldown = ringCooldown.material;
+        angleEndNormal = materialRingCooldown.GetFloat(idAngleEnd);
     }
 
     private void Update()
@@ -93,6 +103,16 @@ public class ControllerWeapon : MonoBehaviour
         Reload();
 
         Switch();
+
+        materialRingCooldown.SetFloat(idAngleEnd,
+            WeaponCurr == null
+                ? 0.0f
+                : (
+                    timeFromShooting
+                        ? 1.0f - (Time.time - timeStartShoot) / WeaponCurr.Value.data.cooldownSecsShoot
+                        : (timeStartShoot - Time.time) / WeaponCurr.Value.data.cooldownSecsPickup
+                ) * angleEndNormal
+        );
     }
 
     private void Shoot()

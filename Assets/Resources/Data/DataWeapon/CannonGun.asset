@@ -34,3 +34,4 @@ MonoBehaviour:
   scaleBullet: 0.42
   damageMinBullet: 0.56
   damageMaxBullet: 1.04
+  icon: {fileID: 21300000, guid: 65c86e6caab6fad418216d88bcc2edb5, type: 3}
