@@ -19,8 +19,8 @@ MonoBehaviour:
   amtPushHit: 10.6
   posFocus: {x: 0, y: -0.16, z: 0.56}
   transFocus: 4.2
-  amtRecoil: 2.64
-  dampingRecoil: 5.4
+  amtRecoil: 8.82
+  dampingRecoil: 7.2
   shakeRecoil: 0.144
   timeShakeRecoil: 0.24
   torqueRecoil: {x: -24.4, y: 0, z: 0}
@@ -28,8 +28,8 @@ MonoBehaviour:
   timeReturnRecoil: 0.09
   altitudePickup: -90
   azimuthPickup: 0
-  cooldownSecsPickup: 2.24
-  rotationPickup: {x: -36.2, y: 0, z: 0}
+  cooldownSecsPickup: 1.44
+  rotationPickup: {x: 28.8, y: 0, z: 0}
   pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}
   scaleBullet: 0.42
   damageMinBullet: 0.56
