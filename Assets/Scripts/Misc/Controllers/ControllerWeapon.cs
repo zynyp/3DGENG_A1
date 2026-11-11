@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +10,8 @@ public class ControllerWeapon : MonoBehaviour
     private struct WeaponInfo
     {
         public DataWeapon data;
+        public WeaponObject obj;
+
         public Transform transform;
 
         public Transform tParentPrev;
@@ -18,6 +19,8 @@ public class ControllerWeapon : MonoBehaviour
     }
 
     [SerializeField] private Transform tHand;
+
+    [SerializeField] private Ammobar ammobar;
 
     [SerializeField] private Hotbar hotbar;
     [SerializeField] private Image ringCooldown;
@@ -118,8 +121,10 @@ public class ControllerWeapon : MonoBehaviour
 
         DataWeapon weapon = WeaponCurr.Value.data;
 
-        if (Time.time - timeStartShoot > (timeFromShooting ? weapon.cooldownSecsShoot : 0.0f) && input.Player.Shoot.IsPressed())
+        if (WeaponCurr.Value.obj.nBullets > 0 && Time.time - timeStartShoot > (timeFromShooting ? weapon.cooldownSecsShoot : 0.0f) && input.Player.Shoot.IsPressed())
         {
+            WeaponCurr.Value.obj.nBullets--;
+
             timeStartShoot = Time.time;
             timeFromShooting = true;
 
@@ -217,7 +222,15 @@ public class ControllerWeapon : MonoBehaviour
         foreach (WeaponInfo? info in weapons)
             if (info != null) info.Value.transform.gameObject.SetActive(false);
 
-        if (WeaponCurr != null) WeaponCurr.Value.transform.gameObject.SetActive(true);
+        if (WeaponCurr != null)
+        {
+            WeaponCurr.Value.transform.gameObject.SetActive(true);
+
+            ammobar.nBullets = WeaponCurr.Value.obj.nBullets;
+            ammobar.nBulletsMax = WeaponCurr.Value.data.nBulletsMax;
+        }
+
+        ammobar.gameObject.SetActive(WeaponCurr != null);
     }
 
     public void Pickup(WeaponObject weapon)
@@ -237,6 +250,8 @@ public class ControllerWeapon : MonoBehaviour
         WeaponInfo info = new()
         {
             data = weapon.data,
+            obj = weapon,
+
             transform = weapon.transform,
 
             tParentPrev = weapon.transform.parent,

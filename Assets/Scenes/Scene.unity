@@ -3193,6 +3193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControllerWeapon
   tHand: {fileID: 307188286}
+  ammobar: {fileID: 2111642875}
   hotbar: {fileID: 247784277}
   ringCooldown: {fileID: 1032207343}
   tCrosshair: {fileID: 904756269}
@@ -11455,6 +11456,7 @@ GameObject:
   - component: {fileID: 2111642872}
   - component: {fileID: 2111642874}
   - component: {fileID: 2111642873}
+  - component: {fileID: 2111642875}
   m_Layer: 10
   m_Name: Ammobar
   m_TagString: Untagged
@@ -11521,6 +11523,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2111642871}
   m_CullTransparentMesh: 1
+--- !u!114 &2111642875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2111642871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62e31fa15955dde45b771de79620415f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ammobar
+  tBar: {fileID: 722933089}
+  transBar: 1.44
+  text: {fileID: 547931441}
+  nBullets: 0
+  nBulletsMax: 0
 --- !u!1001 &5343747820930351907
 PrefabInstance:
   m_ObjectHideFlags: 0

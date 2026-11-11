@@ -39,7 +39,7 @@ public class Healthbar : MonoBehaviour
 
     private void Update()
     {
-        float tHealth = interactableDamagable.Health / interactableDamagable.HealthMax;
+        float tHealth = Mathf.Approximately(interactableDamagable.HealthMax, 0.0f) ? 0.0f : interactableDamagable.Health / interactableDamagable.HealthMax;
 
         tBar.localScale = tBar.localScale.WithX(Mathf.Lerp(tBar.localScale.x, Mathf.Max(scaleFirst.x * tHealth, 0.0f), transBar * Time.deltaTime));
         if (timeShrinkSecs >= 0.0f) transform.localScale = transform.localScale.WithY(Mathf.Lerp(transform.localScale.y, 0.0f, transShrink * Time.deltaTime));
