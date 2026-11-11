@@ -77,77 +77,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Hit",
-                    "type": "Button",
-                    "id": "6300f64f-cfae-46e7-b940-522826d1fa7c",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Reload",
-                    "type": "Button",
-                    "id": "3a92a654-d25e-48ce-9b8b-1c01176d409d",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Look",
-                    "type": "Value",
-                    "id": "50fe9b26-d433-4689-87fd-fa7d32de5bc3",
-                    "expectedControlType": "Delta",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true,
-                    "priority": 0
-                },
-                {
-                    "name": "PeerLeft",
-                    "type": "Button",
-                    "id": "923913ba-1f4f-4fe0-a710-0246d01a44d7",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "PeerRight",
-                    "type": "Button",
-                    "id": "8ac9fbf9-3cf4-4014-9e58-dfed337f9040",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "SwitchPrev",
-                    "type": "Button",
-                    "id": "7bdd3f2c-344d-49c7-b8a4-4da9322ed001",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "SwitchNext",
-                    "type": "Button",
-                    "id": "d604d451-92b9-466a-a842-6f70384170eb",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "SwitchScroll",
+                    "name": "Switch",
                     "type": "Value",
                     "id": "d58d5c35-3c81-43ba-a313-879de1d62d45",
                     "expectedControlType": "Axis",
@@ -180,6 +110,36 @@
                     "name": "Inventory3",
                     "type": "Button",
                     "id": "f61139d0-90da-4f6e-ad60-2ff855a9c30d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Look",
+                    "type": "Value",
+                    "id": "50fe9b26-d433-4689-87fd-fa7d32de5bc3",
+                    "expectedControlType": "Delta",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "PeerLeft",
+                    "type": "Button",
+                    "id": "923913ba-1f4f-4fe0-a710-0246d01a44d7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "PeerRight",
+                    "type": "Button",
+                    "id": "8ac9fbf9-3cf4-4014-9e58-dfed337f9040",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -300,28 +260,6 @@
                 },
                 {
                     "name": "",
-                    "id": "6d691c57-1c41-4104-bfc0-8d9d602ccf5a",
-                    "path": "<Keyboard>/x",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";PC",
-                    "action": "Reload",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "a650aca2-6682-4830-bda1-a43967cf3282",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";PC",
-                    "action": "Hit",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "5d1f893f-786e-40b4-934e-08c6f09afea1",
                     "path": "<Keyboard>/e",
                     "interactions": "",
@@ -366,28 +304,6 @@
                 },
                 {
                     "name": "",
-                    "id": "d15eb37a-87d2-45a7-819d-cec148f88c83",
-                    "path": "<Keyboard>/f",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";PC",
-                    "action": "SwitchPrev",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "0c58a9b4-c1df-45b0-be32-625090da46b2",
-                    "path": "<Keyboard>/r",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";PC",
-                    "action": "SwitchNext",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "e7e0e973-e734-491f-a57b-5ed3f9b80877",
                     "path": "<Keyboard>/1",
                     "interactions": "",
@@ -426,9 +342,42 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";PC",
-                    "action": "SwitchScroll",
+                    "action": "Switch",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "1D Axis",
+                    "id": "70e2b448-cbfa-41e6-969a-f0ea5ee1a3ed",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Switch",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "284e78d5-a04c-42a2-909f-6d4086c9169c",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "Switch",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
+                    "id": "034ff981-6a27-414d-82cf-6274fc9b2769",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Switch",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 }
             ]
         }

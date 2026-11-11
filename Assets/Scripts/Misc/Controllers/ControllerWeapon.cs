@@ -18,18 +18,19 @@ public class ControllerWeapon : MonoBehaviour
     }
 
     [SerializeField] private Transform tHand;
-    [SerializeField] private LayerMask layerAlwaysOnTop;
+
+    [SerializeField] private Hotbar hotbar;
+    [SerializeField] private Image ringCooldown;
 
     [SerializeField] private Transform tCrosshair;
     [SerializeField] private Transform tCrosshairCross;
+
+    [SerializeField] private LayerMask layerAlwaysOnTop;
 
     [SerializeField] private float yOffsetSwitchHand;
 
     [SerializeField] private float      amtDrop;
     [SerializeField] private Vector3 offsetDrop;
-
-    [SerializeField] private Hotbar hotbar;
-    [SerializeField] private Image ringCooldown;
 
     private ControllerMovement controllerMovement;
     private ControllerInput    controllerInput;
@@ -94,11 +95,9 @@ public class ControllerWeapon : MonoBehaviour
     private void Update()
     {
         Shoot();
+
         Focus();
         Recoil();
-
-        Hit();
-        Reload();
 
         Switch();
 
@@ -189,31 +188,14 @@ public class ControllerWeapon : MonoBehaviour
         controllerInput.cameraOffset = timeFromShooting && 0.0f <= tShoot && tShoot < weapon.timeShakeRecoil ? Random.insideUnitCircle * weapon.shakeRecoil : Vector3.zero;
     }
 
-    private void Hit()
-    {
-        if (
-            WeaponCurr == null ||
-            controllerInput.stateMovement == ControllerInput.StateMovement.Crouch
-        ) return;
-
-        if (input.Player.Hit.WasPressedThisFrame()) Debug.Log("Hitting...");
-    }
-
-    private void Reload()
-    {
-        if (WeaponCurr == null) return;
-
-        if (input.Player.Reload.WasPressedThisFrame()) Debug.Log("Reloading...");
-    }
-
     private void Switch()
     {
         int iSelected = iWeapon;
 
-        float yScroll = input.Player.SwitchScroll.ReadValue<float>();
+        float yScroll = input.Player.Switch.ReadValue<float>();
 
-        if (input.Player.SwitchPrev.WasPressedThisFrame() || (!Mathf.Approximately(yScroll, 0.0f) && yScroll > 0.0f)) iSelected = iWeapon >                  0 ? iWeapon - 1 : weapons.Length - 1;
-        if (input.Player.SwitchNext.WasPressedThisFrame() || (!Mathf.Approximately(yScroll, 0.0f) && yScroll < 0.0f)) iSelected = iWeapon < weapons.Length - 1 ? iWeapon + 1 :                  0;
+        if (!Mathf.Approximately(yScroll, 0.0f) && yScroll > 0.0f) iSelected = iWeapon >                  0 ? iWeapon - 1 : weapons.Length - 1;
+        if (!Mathf.Approximately(yScroll, 0.0f) && yScroll < 0.0f) iSelected = iWeapon < weapons.Length - 1 ? iWeapon + 1 :                  0;
 
         if (input.Player.Inventory1.WasPressedThisFrame()) iSelected = 0;
         if (input.Player.Inventory2.WasPressedThisFrame()) iSelected = 1;
