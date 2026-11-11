@@ -27,15 +27,7 @@ public class WeaponBullet : MonoBehaviour
 
         float lifetimeSecs = willHit ? hit.distance / speed : durationMaxSecsLifetime;
 
-        if (willHit) 
-        {
-            StartCoroutine(CreateHoleAndDestroy(hit.transform, hit.point, hit.normal, lifetimeSecs));
-
-            if (hit.transform.TryGetComponent<Rigidbody>(out var b)) b.AddForceAtPosition(transform.forward * amtPushHit, hit.point, ForceMode.Impulse);
-            if (hit.transform.TryGetComponent<InteractionHit>(out var h)) h.ForceHit();
-
-            foreach (InteractionDamagable d in hit.transform.GetComponentsInChildren<InteractionDamagable>()) d.Damage(Random.Range(damageMin, damageMax));
-        }
+        if (willHit) StartCoroutine(CreateHoleAndDestroy(hit.transform, hit.point, hit.normal, lifetimeSecs));
         else Destroy(gameObject, lifetimeSecs);
     }
 
@@ -47,7 +39,12 @@ public class WeaponBullet : MonoBehaviour
     private IEnumerator CreateHoleAndDestroy(Transform target, Vector3 pos, Vector3 direction, float delaySecs)
     {
         yield return new WaitForSeconds(delaySecs);
-        
+
+        if (target.TryGetComponent<Rigidbody>(out var b)) b.AddForceAtPosition(transform.forward * amtPushHit, pos, ForceMode.Impulse);
+        if (target.TryGetComponent<InteractionHit>(out var h)) h.ForceHit();
+
+        foreach (InteractionDamagable d in target.GetComponentsInChildren<InteractionDamagable>()) d.Damage(Random.Range(damageMin, damageMax));
+
         GameObject hole = Instantiate(pfHole);
         hole.transform.SetPositionAndRotation(pos + direction * distHitPopout, Quaternion.FromToRotation(Vector3.up, direction) * Quaternion.AngleAxis(Random.Range(0.0f, 360.0f), Vector3.up));
 
