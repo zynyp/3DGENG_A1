@@ -5,4 +5,6 @@
   <Project Path="KinematicSoup.SceneFusion.csproj" />
   <Project Path="FastScriptReload.Runtime.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="UnityTechnologies.ParticlePack.csproj" />
+  <Project Path="UnityTechnologies.ParticlePack.Editor.csproj" />
 </Solution>
