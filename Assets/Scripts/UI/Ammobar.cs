@@ -25,6 +25,6 @@ public class Ammobar : MonoBehaviour
         float tBullets = Mathf.Approximately(nBulletsMax, 0.0f) ? 0.0f : (float)nBullets / (float)nBulletsMax;
 
         tBar.localScale = tBar.localScale.WithY(Mathf.Lerp(tBar.localScale.y, Mathf.Max(scaleFirst.y * tBullets, 0.0f), transBar * Time.deltaTime));
-        text.text = $"{nBullets}\n{nBulletsMax}";
+        text.SetText("{0}\n{1}", nBullets, nBulletsMax);
     }
 }

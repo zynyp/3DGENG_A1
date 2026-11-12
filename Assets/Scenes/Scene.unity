@@ -11536,10 +11536,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ammobar
   tBar: {fileID: 722933089}
-  transBar: 1.44
+  transBar: 3.64
   text: {fileID: 547931441}
-  nBullets: 0
-  nBulletsMax: 0
 --- !u!1001 &5343747820930351907
 PrefabInstance:
   m_ObjectHideFlags: 0
