@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d24e01c5535fcff42b52220537aa9c97, type: 3}
   m_Name: MachineGun
   m_EditorClassIdentifier: Assembly-CSharp::DataWeapon
+  name: Machine Gun
   speedShoot: 56
   rangeAngShoot: 2.8
   distStartShoot: 0.56

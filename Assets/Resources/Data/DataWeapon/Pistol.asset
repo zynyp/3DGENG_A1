@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d24e01c5535fcff42b52220537aa9c97, type: 3}
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::DataWeapon
+  name: Pistol
   speedShoot: 64
   rangeAngShoot: 1.2
   distStartShoot: 0.4
