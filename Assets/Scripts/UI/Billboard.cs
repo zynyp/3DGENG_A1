@@ -16,7 +16,7 @@ public class Billboard : MonoBehaviour
 
     private void Start()
     {
-        posStart = transform.localPosition;
+        posStart = transform.position - transform.parent.position;
     }
 
     private void Update()
