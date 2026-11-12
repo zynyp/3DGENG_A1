@@ -71,8 +71,10 @@ public class ControllerInput : MonoBehaviour
     [NonSerialized] public StateMovement stateMovement;
     [NonSerialized] public StatePeer     statePeer;
 
-    private HashSet<Transform>          uninteractablesLooked;
-    private Dictionary<Transform, WeaponObject> weaponsLooked;
+    private HashSet<Transform> uninteractablesLooked;
+
+    private Dictionary<Transform, ObjectWeapon> weaponsLooked;
+    private Dictionary<Transform, ObjectAmmo> ammoLooked;
 
     [NonSerialized] public  Vector3 cameraOffset;
     private Vector3 cameraOffsetPrev;
@@ -111,6 +113,7 @@ public class ControllerInput : MonoBehaviour
 
         uninteractablesLooked = new();
                 weaponsLooked = new();
+                   ammoLooked = new();
 
         cameraOffsetPrev = Vector3.zero;
         cameraOffset = cameraOffsetPrev;
@@ -332,14 +335,36 @@ public class ControllerInput : MonoBehaviour
                 return;
             }
 
-            if (weaponsLooked.TryGetValue(transform, out var w) || transform.TryGetComponent<WeaponObject>(out w))
+            if (weaponsLooked.TryGetValue(transform, out var w) || transform.TryGetComponent<ObjectWeapon>(out w))
             {
                 if (!weaponsLooked.ContainsKey(transform)) weaponsLooked.Add(transform, w);
 
                 hudHighlight.Show();
-                hudHighlight.SetTextPickup(transform.gameObject);
+                hudHighlight.SetTextPickup(w.data.name);
 
                 if (input.Player.Pickup.WasPressedThisFrame()) controllerWeapon.Pickup(w);
+
+                return;
+            }
+
+            if (ammoLooked.TryGetValue(transform, out var a) || transform.TryGetComponent<ObjectAmmo>(out a))
+            {
+                if (!ammoLooked.ContainsKey(transform)) ammoLooked.Add(transform, a);
+
+                if (!controllerWeapon.IsHoldingWeapon)
+                {
+                    hudHighlight.Hide();
+                    return;
+                }
+
+                hudHighlight.Show();
+                hudHighlight.SetTextPickup(transform.gameObject);
+
+                if (input.Player.Pickup.WasPressedThisFrame())
+                {
+                    controllerWeapon.PickupAmmo(a.nBullets);
+                    Destroy(transform.gameObject);
+                }
 
                 return;
             }

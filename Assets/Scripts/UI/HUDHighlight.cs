@@ -30,6 +30,11 @@ public class HUDHighlight : MonoBehaviour
         this.text.text = $"Pickup {obj.name}";
     }
 
+    public void SetTextPickup(string name)
+    {
+        this.text.text = $"Pickup {name}";
+    }
+
     public void SetTextRaw(string text)
     {
         this.text.text = text;

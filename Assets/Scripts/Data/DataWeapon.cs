@@ -3,6 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "DataWeapon", menuName = "Data/Weapon")]
 public class DataWeapon : ScriptableObject
 {
+    public new string name;
+
     public float        speedShoot;
     public float     rangeAngShoot;
     public float    distStartShoot;

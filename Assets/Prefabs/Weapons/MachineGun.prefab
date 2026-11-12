@@ -124,7 +124,7 @@ PrefabInstance:
       addedObject: {fileID: 3556031797372156334}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdd91e06f63df0749961756d4ffe3532, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8411070738910346933}
+      addedObject: {fileID: 2544282933659735586}
   m_SourcePrefab: {fileID: 100100000, guid: fdd91e06f63df0749961756d4ffe3532, type: 3}
 --- !u!1 &4550641048705596648 stripped
 GameObject:
@@ -179,7 +179,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14, y: 0.04, z: 0.06}
   m_Center: {x: 0.02, y: 0, z: 0}
---- !u!114 &8411070738910346933
+--- !u!114 &2544282933659735586
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -188,7 +188,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 4550641048705596648}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8176fedd50b63b949ad9feebf8256f71, type: 3}
+  m_Script: {fileID: 11500000, guid: 073de260f10ade446a6bf2c7e2102188, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponObject
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectWeapon
   data: {fileID: 11400000, guid: eac6b8798921cc24f9f38080b6fd686b, type: 2}
+  nBullets: 0

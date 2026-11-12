@@ -10,7 +10,7 @@ public class ControllerWeapon : MonoBehaviour
     private struct WeaponInfo
     {
         public DataWeapon data;
-        public WeaponObject obj;
+        public ObjectWeapon obj;
 
         public Transform transform;
 
@@ -42,6 +42,7 @@ public class ControllerWeapon : MonoBehaviour
     private int iWeapon;
 
     private WeaponInfo? WeaponCurr { get { return weapons[iWeapon]; } }
+    public bool IsHoldingWeapon { get { return WeaponCurr != null; } }
 
     private InputMain input;
     private new Camera camera;
@@ -235,7 +236,7 @@ public class ControllerWeapon : MonoBehaviour
         ammobar.gameObject.SetActive(WeaponCurr != null);
     }
 
-    public void Pickup(WeaponObject weapon)
+    public void Pickup(ObjectWeapon weapon)
     {
         int iSelected = iWeapon;
 
@@ -334,5 +335,13 @@ public class ControllerWeapon : MonoBehaviour
         hotbar.SetIcon(iWeapon, null);
 
         weapons[iWeapon] = null;
+    }
+
+    public void PickupAmmo(int nBullets)
+    {
+        if (WeaponCurr == null) return;
+
+        WeaponCurr.Value.obj.nBullets += nBullets;
+        if (WeaponCurr.Value.obj.nBullets > WeaponCurr.Value.data.nBulletsMax) WeaponCurr.Value.obj.nBullets = WeaponCurr.Value.data.nBulletsMax;
     }
 }

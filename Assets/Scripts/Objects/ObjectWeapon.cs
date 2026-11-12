@@ -1,9 +1,10 @@
+using System;
 using UnityEngine;
 
-public class WeaponObject : MonoBehaviour
+public class ObjectWeapon : MonoBehaviour
 {
     public DataWeapon data;
-    public int nBullets;
+    [NonSerialized] public int nBullets;
 
     private void Start()
     {
