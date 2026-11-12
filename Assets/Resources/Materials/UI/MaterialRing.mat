@@ -85,7 +85,7 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _AngleEnd: -1692.8341
+    - _AngleEnd: 360
     - _AngleStart: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1

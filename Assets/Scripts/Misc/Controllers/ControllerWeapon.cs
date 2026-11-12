@@ -92,7 +92,9 @@ public class ControllerWeapon : MonoBehaviour
         timeStartShoot = 0.0f;
         rotationRecoil = Vector3.zero;
 
-        materialRingCooldown = ringCooldown.materialForRendering;
+        // create copy manually since Images do not provide them
+        materialRingCooldown = Instantiate(ringCooldown.material);
+        ringCooldown.material = materialRingCooldown;
     }
 
     private void Update()
