@@ -35,5 +35,8 @@ public class DataWeapon : ScriptableObject
 
     public int nBulletsMax;
 
+    public DataSound audioFXShoot;
+    public DataSound audioFXImpact;
+
     public Sprite icon;
 }

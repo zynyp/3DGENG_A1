@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5778debcff03c094cac6b75ceeae7093, type: 3}
   m_Name: WeaponNoAmmo
   m_EditorClassIdentifier: Assembly-CSharp::DataSound
-  origin: {fileID: 0}
-  sounds: []
-  volumeMin: 0
-  volumeMax: 0
-  pitchMin: 0
-  pitchMax: 0
+  origin: {fileID: 4798116636897241434, guid: fdd9c5dc67097b341836dc44351dbb75, type: 3}
+  sounds:
+  - {fileID: 8300000, guid: 38039a727e4e23b4384db69c1ab082cb, type: 3}
+  volumeMin: 0.88
+  volumeMax: 1.08
+  pitchMin: 0.92
+  pitchMax: 1.08

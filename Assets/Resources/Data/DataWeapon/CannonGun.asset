@@ -36,4 +36,6 @@ MonoBehaviour:
   damageMinBullet: 0.72
   damageMaxBullet: 1.12
   nBulletsMax: 9
+  audioFXShoot: {fileID: 11400000, guid: bb7e1ab341147914e8be5a29d8e3e108, type: 2}
+  audioFXImpact: {fileID: 11400000, guid: d92187cac6214a74a9656e62579f63fb, type: 2}
   icon: {fileID: 21300000, guid: 65c86e6caab6fad418216d88bcc2edb5, type: 3}

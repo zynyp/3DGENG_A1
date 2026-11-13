@@ -7,6 +7,8 @@ public class ObjectTarget : MonoBehaviour
 
     [SerializeField] private Transform tFace;
 
+    [SerializeField] private DataSound audioFXHit;
+
     public bool DoDesaturate { get; set; }
     public bool DoFall       { get; set; }
 
@@ -42,5 +44,10 @@ public class ObjectTarget : MonoBehaviour
         if (rotation > 180.0f) rotation -= 360.0f;
         
         transform.localRotation = Quaternion.AngleAxis(Mathf.LerpAngle(rotation, Mathf.Abs(rotation) < 90.0f ? 0.0f : 180.0f, transFall * Time.deltaTime), Vector3.right);
+    }
+
+    public void PlayHit()
+    {
+        audioFXHit.Play(transform.position);
     }
 }

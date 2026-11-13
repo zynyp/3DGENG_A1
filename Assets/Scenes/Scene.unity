@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 32192209}
   m_Layer: 0
   m_Name: Mesh
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -703,6 +703,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 115607321}
     m_Modifications:
+    - target: {fileID: -8982549791885456392, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.08
@@ -755,9 +759,157 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8439460977769405638, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -8279308590761933640, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -8108135686462812639, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -7801069692472770567, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -6391644227640114964, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -6366517025864505176, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -6284355446591716814, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -5204773752000661603, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -4876808054094043266, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -4500217176763728788, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -4322005600336000840, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -2960463637494700768, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -2620345610184064216, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -2208469543565436234, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -2099660630731644743, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -1536229723587640217, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -904801402184116837, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: -534573807747332345, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 607692860784754394, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
       propertyPath: m_Name
       value: ShooterTank
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 1410372580084510063, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 1779965053422134869, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 1854102326581693846, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 2183857895506986990, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756474004778511051, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 3201252407517150006, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4586379808795544897, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330814553805188761, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5788820889990622010, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618613599475806754, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 6822251681606147680, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 6827205113939620480, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851738704383206060, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7538979436552567680, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7890893488708514847, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8130335211423766711, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8881041319191963377, guid: 2bec6c548076ee549939eea3260b7a0b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3388,6 +3540,8 @@ MonoBehaviour:
   yOffsetSwitchHand: -0.64
   amtDrop: 8.8
   offsetDrop: {x: 0, y: 0, z: 0.24}
+  audioFXPickup: {fileID: 11400000, guid: 446124b0e2509014eb5f7d6d24e61e9d, type: 2}
+  audioFXNoAmmo: {fileID: 11400000, guid: aa522065ae41c3c4e820e2391e525512, type: 2}
 --- !u!4 &751760218 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8400112509839724400, guid: 477ba2646226d2b479ea25de420f3719, type: 3}
@@ -4140,6 +4294,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 115607321}
     m_Modifications:
+    - target: {fileID: -9111579880050259767, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -9075297120701068670, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -9043303695517465665, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -8714019929140035574, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2
@@ -4180,9 +4350,637 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8672944661514380425, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -8637668181551638650, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -8112365335108686176, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7950527106467469934, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7657001633920349824, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7590047326109860701, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7559909457622844988, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7517116544954463693, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7434368073214700983, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7415685247559285817, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7412548128652272768, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7350862594421016636, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7268194866299292837, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7225210749076736750, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7141781335382870816, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -7110549188380210086, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -6991047524526115293, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -6955512528349721418, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -6743772466110144359, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -6685893307337624537, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -6559345346061809056, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -6428742033238996226, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -6372646136508308249, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -6289826190383709101, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -5896339343523912630, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -5893534161650323777, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -5891889446040671116, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -5879865674743175149, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -5226791033582485458, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -5186997464518481163, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -4977478327638013100, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -4876808054094043266, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -4678507220276761133, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -4460305907573805642, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -4415956337856482186, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -4408380049787980522, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -4337260707333680212, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -4161845534907984883, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -4033929745507084039, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -3988229651648152230, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -3691519706058018489, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -3659307471924069079, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -3636167615093010192, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -3587708884845323618, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -3355169551343962476, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -3326572038141384152, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -3123182676267164653, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -3108124634056192008, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -2936867571029941788, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -2607358298913886415, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -2486652797705219106, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -2203042492179691243, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -2126439387760990828, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -2114579062421162844, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -1972873844733668830, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -1855106949047561338, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -1680972081191145104, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -1496254052319902742, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -1412414210287159212, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -1232168733924602850, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -1161810292006739306, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -1110073792895065541, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -636439910007416895, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -623451284534555127, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -505562161009478157, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -485495079453904780, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -417844213230335896, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -347379712972176680, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: -35439841191599542, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1006537355491301, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 118767968188179815, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 122117280803320546, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 169481671828158050, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 206770130471494640, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 256680435835515767, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 278727259197792011, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 818472781692449972, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
       propertyPath: m_Name
       value: LaserSphere
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022665476646521015, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1078399765092005772, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1140256930994987918, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1164378640408135701, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1227171024748543996, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1360770373685306966, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1450436651135109119, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1706517430213693161, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1768232337797925782, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2112737003087058295, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2239980911054492608, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2243156598665492385, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2479866088693161347, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2788296497466499969, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812349557331514208, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2940826698871813165, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2940989737521857372, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2971390118081938321, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2975290064599992340, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 3144316769424068448, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 3177317319783115515, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 3362147521296469292, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 3442005452120293653, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 3568520041802164130, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 3612451290200332663, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 3877285428978125376, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4013835081663604907, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4427755564770067415, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4451288425236431188, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4545709495163016383, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642912159714319468, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4654213247738703971, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669122621668301694, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4998802070202255315, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 5195766909949898520, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 5274906453588029862, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 5330140785427022101, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 5339910419413057685, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 5348733429376523459, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 5551094229556104007, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 5689039301505081589, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 5757983824213469491, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 5939052178371476948, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6024452323420001957, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6029466625331227648, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6074818613645875299, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6348535774988280357, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6527224119471994611, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6572616149898266510, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6673583009269272306, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6738700165956174852, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6814249278175617342, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6853340233504328308, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6889691293412586676, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 6975469786378393066, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7063878144144577550, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7174013792212793717, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7175324580283860967, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7250592043748689992, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7396630403488665293, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7467945989011450678, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7625363675222230961, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7676723721929163779, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7741522989209851559, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8031574120041931958, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8068897613723642776, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8207312908839513615, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8284873414071092515, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8309150754166165996, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8348347965087527588, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8397650320151806830, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8406400606616545411, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8458567121972962776, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727529902019629170, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8793559668395060658, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8848148669552489156, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8853825625323685163, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8949750498637632382, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
+      objectReference: {fileID: 0}
+    - target: {fileID: 9003056423471884122, guid: 197dcd0c226724a42857b165d86d3c01, type: 3}
+      propertyPath: m_TagString
+      value: Metal
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -4686,7 +5484,7 @@ GameObject:
   - component: {fileID: 1352201205}
   m_Layer: 0
   m_Name: Shade
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8972,7 +9770,7 @@ GameObject:
   - component: {fileID: 1780622202}
   m_Layer: 0
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11957,9 +12755,17 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0.00000023841858
       objectReference: {fileID: 0}
+    - target: {fileID: 4904985183281478850, guid: 4c7a72682d9b7c84a913b233f122a1bc, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 6154254959424409041, guid: 4c7a72682d9b7c84a913b233f122a1bc, type: 3}
       propertyPath: m_Name
       value: Healthbar
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154254959424409041, guid: 4c7a72682d9b7c84a913b233f122a1bc, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 7348666084104939545, guid: 4c7a72682d9b7c84a913b233f122a1bc, type: 3}
       propertyPath: m_AnchorMax.x

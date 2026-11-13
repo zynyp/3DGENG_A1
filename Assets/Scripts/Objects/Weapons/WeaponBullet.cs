@@ -21,6 +21,8 @@ public class WeaponBullet : MonoBehaviour
 
     [NonSerialized] public float amtPushHit;
 
+    [NonSerialized] public DataSound audioFXImpact;
+
     private void Start()
     {
         bool willHit = Physics.Raycast(transform.position + transform.forward * distStartCheck, transform.forward, out RaycastHit hit);
@@ -56,8 +58,13 @@ public class WeaponBullet : MonoBehaviour
 
         hole.transform.SetParent(target, true);
 
-        hole.SetActive(true);
+        if (hole.TryGetComponent<WeaponBulletHole>(out var wb))
+        {
+            wb.audioFXImpact = audioFXImpact;
+            wb.impactType = WeaponBulletHole.Transform2ImpactType(target);
+        }
 
+        hole.SetActive(true);
         Destroy(gameObject);
     }
 }

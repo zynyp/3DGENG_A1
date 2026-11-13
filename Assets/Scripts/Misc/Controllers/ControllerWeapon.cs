@@ -35,6 +35,9 @@ public class ControllerWeapon : MonoBehaviour
     [SerializeField] private float      amtDrop;
     [SerializeField] private Vector3 offsetDrop;
 
+    [SerializeField] private DataSound audioFXPickup;
+    [SerializeField] private DataSound audioFXNoAmmo;
+
     private ControllerMovement controllerMovement;
     private ControllerInput    controllerInput;
 
@@ -131,6 +134,8 @@ public class ControllerWeapon : MonoBehaviour
             timeStartShoot = Time.time;
             timeFromShooting = true;
 
+            weapon.audioFXShoot.Play(transform.position);
+
             controllerMovement.ApplyImpulse(weapon.amtRecoil * -transform.forward, weapon.dampingRecoil);
 
             GameObject bullet = Instantiate(weapon.pfBullet);
@@ -151,10 +156,13 @@ public class ControllerWeapon : MonoBehaviour
                 w.damageMax = weapon.damageMaxBullet;
 
                 w.amtPushHit = weapon.amtPushHit;
+
+                w.audioFXImpact = weapon.audioFXImpact;
             }
          
             bullet.SetActive(true);
         }
+        else if (input.Player.Shoot.WasPressedThisFrame() && WeaponCurr.Value.obj.nBullets <= 0) audioFXNoAmmo.Play(transform.position);
     }
 
     private void Focus()
@@ -296,14 +304,13 @@ public class ControllerWeapon : MonoBehaviour
 
         iWeapon = iSelected;
 
-        hotbar.SetSelection(iWeapon);
-        hotbar.SetIcon     (iWeapon, data.icon);
+        timeStartShoot = Time.time + WeaponCurr.Value.data.cooldownSecsPickup;
+        timeFromShooting = false;
 
-        if (WeaponCurr != null)
-        {
-            timeStartShoot = Time.time + WeaponCurr.Value.data.cooldownSecsPickup;
-            timeFromShooting = false;
-        }
+        hotbar.SetSelection(iWeapon);
+        hotbar.SetIcon(iWeapon, data.icon);
+
+        audioFXPickup.Play(transform.position);
     }
 
     public void Drop()
@@ -343,5 +350,7 @@ public class ControllerWeapon : MonoBehaviour
 
         WeaponCurr.Value.obj.nBullets += nBullets;
         if (WeaponCurr.Value.obj.nBullets > WeaponCurr.Value.data.nBulletsMax) WeaponCurr.Value.obj.nBullets = WeaponCurr.Value.data.nBulletsMax;
+
+        audioFXPickup.Play(transform.position);
     }
 }

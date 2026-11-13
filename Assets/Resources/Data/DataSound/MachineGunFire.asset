@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5778debcff03c094cac6b75ceeae7093, type: 3}
   m_Name: MachineGunFire
   m_EditorClassIdentifier: Assembly-CSharp::DataSound
-  origin: {fileID: 0}
+  origin: {fileID: 4798116636897241434, guid: fdd9c5dc67097b341836dc44351dbb75, type: 3}
   sounds:
   - {fileID: 8300000, guid: bfdea9e867abf5a4e90329b7ff763ef1, type: 3}
   - {fileID: 8300000, guid: 9a68dde501948f84ca0bb47c03ebe46e, type: 3}
