@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5778debcff03c094cac6b75ceeae7093, type: 3}
+  m_Name: CannonGunFire
+  m_EditorClassIdentifier: Assembly-CSharp::DataSound
+  origin: {fileID: 0}
+  sounds:
+  - {fileID: 8300000, guid: bfdea9e867abf5a4e90329b7ff763ef1, type: 3}
+  - {fileID: 8300000, guid: 9a68dde501948f84ca0bb47c03ebe46e, type: 3}
+  - {fileID: 8300000, guid: 0ef27efa1ee9d504baa55f4062bf14f7, type: 3}
+  - {fileID: 8300000, guid: e6fe32e84fa35b04ba986f7321018721, type: 3}
+  - {fileID: 8300000, guid: 60ebea5bd29834047921e1aec111a21f, type: 3}
+  volumeMin: 0.88
+  volumeMax: 1.08
+  pitchMin: 0.92
+  pitchMax: 1.08
