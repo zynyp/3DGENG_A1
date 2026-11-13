@@ -21,12 +21,9 @@ public class WeaponBulletHole : MonoBehaviour
     [SerializeField] private float timeFadeSecs;
     [SerializeField] private float timeDestroySecs;
 
-    [SerializeField] private GameObject visualFXImpactSparks;
-
     [SerializeField] private GameObject visualFXImpactDefault;
 
     [SerializeField] private GameObject visualFXImpactEnemy;
-    [SerializeField] private GameObject visualFXImpactEnemyDrop;
 
     [SerializeField] private GameObject visualFXImpactWood;
     [SerializeField] private GameObject visualFXImpactMetal;
@@ -51,36 +48,20 @@ public class WeaponBulletHole : MonoBehaviour
 
         material.mainTexture = textures[Random.Range(0, textures.Length)];
 
-        switch (impactType)
+        GameObject visualFXImpact = impactType switch
         {
-            case ImpactType.Default:
-            {
-                Instantiate(visualFXImpactDefault, transform.position, Quaternion.LookRotation(transform.up));
-                Instantiate(visualFXImpactSparks, transform.position, Quaternion.LookRotation(transform.up));
+            ImpactType.Default => visualFXImpactDefault,
 
-                break;
-            }
-                
-            case ImpactType.Enemy:
-            {
-                Instantiate(visualFXImpactEnemy, transform.position, Quaternion.LookRotation(transform.up));
-                Instantiate(visualFXImpactEnemyDrop, transform.position, Quaternion.LookRotation(transform.up));
+            ImpactType.Enemy => visualFXImpactEnemy,
 
-                break;
-            }
-                
-            case ImpactType.Wood:
-            {
-                Instantiate(visualFXImpactWood, transform.position, Quaternion.LookRotation(transform.up));
-                break;
-            }
-                
-            case ImpactType.Metal:
-            {
-                Instantiate(visualFXImpactMetal, transform.position, Quaternion.LookRotation(transform.up));
-                break;
-            }
-        }
+            ImpactType.Wood  => visualFXImpactWood,
+            ImpactType.Metal => visualFXImpactMetal,
+
+            _ => visualFXImpactDefault
+        };
+
+        GameObject visualFX = Instantiate(visualFXImpact, transform.position, Quaternion.LookRotation(transform.up), transform.parent);
+        visualFX.SetActive(true);
 
         audioFXImpact.Play(transform.position);
     }
@@ -98,7 +79,7 @@ public class WeaponBulletHole : MonoBehaviour
             {
                 "Enemy" => ImpactType.Enemy,
 
-                "Wood" => ImpactType.Wood,
+                "Wood"  => ImpactType.Wood,
                 "Metal" => ImpactType.Metal,
 
                 _ => ImpactType.Default

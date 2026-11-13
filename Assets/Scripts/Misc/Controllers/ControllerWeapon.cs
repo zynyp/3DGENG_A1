@@ -134,7 +134,7 @@ public class ControllerWeapon : MonoBehaviour
             timeStartShoot = Time.time;
             timeFromShooting = true;
 
-            weapon.audioFXShoot.Play(transform.position);
+            weapon.audioFXShoot.Play(transform.position, transform);
 
             controllerMovement.ApplyImpulse(weapon.amtRecoil * -transform.forward, weapon.dampingRecoil);
 
@@ -162,7 +162,7 @@ public class ControllerWeapon : MonoBehaviour
          
             bullet.SetActive(true);
         }
-        else if (input.Player.Shoot.WasPressedThisFrame() && WeaponCurr.Value.obj.nBullets <= 0) audioFXNoAmmo.Play(transform.position);
+        else if (input.Player.Shoot.WasPressedThisFrame() && WeaponCurr.Value.obj.nBullets <= 0) audioFXNoAmmo.Play(transform.position, transform);
     }
 
     private void Focus()
@@ -310,7 +310,7 @@ public class ControllerWeapon : MonoBehaviour
         hotbar.SetSelection(iWeapon);
         hotbar.SetIcon(iWeapon, data.icon);
 
-        audioFXPickup.Play(transform.position);
+        audioFXPickup.Play(transform.position, transform);
     }
 
     public void Drop()
@@ -351,6 +351,6 @@ public class ControllerWeapon : MonoBehaviour
         WeaponCurr.Value.obj.nBullets += nBullets;
         if (WeaponCurr.Value.obj.nBullets > WeaponCurr.Value.data.nBulletsMax) WeaponCurr.Value.obj.nBullets = WeaponCurr.Value.data.nBulletsMax;
 
-        audioFXPickup.Play(transform.position);
+        audioFXPickup.Play(transform.position, transform);
     }
 }

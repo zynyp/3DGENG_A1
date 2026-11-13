@@ -12,9 +12,11 @@ public class DataSound : ScriptableObject
     [SerializeField] private float pitchMin;
     [SerializeField] private float pitchMax;
 
-    public void Play(Vector3 pos)
+    public void Play(Vector3 pos, Transform parent = null)
     {
         AudioSource source = Instantiate(origin, pos, Quaternion.identity);
+        
+        if (parent != null) source.transform.SetParent(parent);
 
         AudioClip clip = sounds[Random.Range(0, sounds.Length)];
 
