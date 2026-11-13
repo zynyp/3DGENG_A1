@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3415577633961028206}
   m_Layer: 0
   m_Name: Target
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -51,6 +51,7 @@ MonoBehaviour:
   transDesaturate: 10.6
   transFall: 14.4
   tFace: {fileID: 3005396781224876070}
+  audioFXHit: {fileID: 11400000, guid: 02153c3eebd970a4daeacd1418bf9e98, type: 2}
 --- !u!54 &4616109798630850930
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -106,6 +107,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 4626535393792054532}
+        m_TargetAssemblyTypeName: ObjectTarget, Assembly-CSharp
+        m_MethodName: PlayHit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   allowMultipleHits: 0
 --- !u!1 &6635670508388155331
 GameObject:
@@ -121,7 +134,7 @@ GameObject:
   - component: {fileID: 814855267442184079}
   m_Layer: 0
   m_Name: Wood
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -233,7 +246,7 @@ GameObject:
   - component: {fileID: 8597799232839524861}
   m_Layer: 0
   m_Name: Target
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

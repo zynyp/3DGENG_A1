@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 2575945215513888822}
   m_Layer: 0
   m_Name: TargetWithStand
-  m_TagString: Untagged
+  m_TagString: Wood
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -433,6 +433,10 @@ PrefabInstance:
     - target: {fileID: 6331035486493208743, guid: 4d3fc2f621f399c40a4da2df77a77acf, type: 3}
       propertyPath: m_Name
       value: Target
+      objectReference: {fileID: 0}
+    - target: {fileID: 6331035486493208743, guid: 4d3fc2f621f399c40a4da2df77a77acf, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
