@@ -5540,7 +5540,7 @@ GameObject:
   - component: {fileID: 6023189088925946057}
   - component: {fileID: 8241164699748549475}
   - component: {fileID: 4641125757919178592}
-  m_Layer: 19
+  m_Layer: 0
   m_Name: FireFlies
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -348,6 +348,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RoomDoors
       objectReference: {fileID: 0}
+    - target: {fileID: 6475851841883151814, guid: fb4b56f63dc86a24a92fd384f2a30711, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7660586508629361842, guid: fb4b56f63dc86a24a92fd384f2a30711, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.5

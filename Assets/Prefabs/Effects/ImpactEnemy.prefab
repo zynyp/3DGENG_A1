@@ -29701,6 +29701,15 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
+          time: 0.072294325
+          value: 0.82045054
+          inSlope: 1.3567046
+          outSlope: 1.3567046
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.65954846
+          outWeight: 0.19852199
+        - serializedVersion: 3
           time: 0.79605293
           value: 1
           inSlope: 0.12397766
@@ -29762,6 +29771,15 @@ ParticleSystem:
           weightedMode: 0
           inWeight: 0.33333334
           outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.072294325
+          value: 0.82045054
+          inSlope: 1.3567046
+          outSlope: 1.3567046
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.65954846
+          outWeight: 0.19852199
         - serializedVersion: 3
           time: 0.79605293
           value: 1

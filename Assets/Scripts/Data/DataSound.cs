@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 [CreateAssetMenu(fileName = "DataSound", menuName = "Data/Sound")]
 public class DataSound : ScriptableObject
@@ -25,7 +26,9 @@ public class DataSound : ScriptableObject
         float volume = Random.Range(volumeMin, volumeMax);
         float pitch  = Random.Range( pitchMin,  pitchMax);
 
-        source.volume = volume;
+        AudioVolumeModifier modifier = source.gameObject.AddComponent<AudioVolumeModifier>();
+        modifier.volume = volume;
+
         source.pitch = pitch;
 
         Destroy(source.gameObject, clip.length / pitch);
