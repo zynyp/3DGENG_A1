@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d24e01c5535fcff42b52220537aa9c97, type: 3}
+  m_Name: ShooterTank
+  m_EditorClassIdentifier: Assembly-CSharp::DataWeapon
+  name: Bullet
+  speedShoot: 24
+  rangeAngShoot: 1.2
+  distStartShoot: 0.4
+  cooldownSecsShoot: 1.26
+  amtPushHit: 5.6
+  posFocus: {x: 0, y: 0, z: 0}
+  transFocus: 0
+  amtRecoil: 5.6
+  dampingRecoil: 2.4
+  shakeRecoil: 0
+  timeShakeRecoil: 0
+  torqueRecoil: {x: 0, y: 0, z: 0}
+  transRecoil: 0
+  timeReturnRecoil: 0
+  altitudePickup: 0
+  azimuthPickup: 0
+  cooldownSecsPickup: 0
+  rotationPickup: {x: 0, y: 0, z: 0}
+  pfBullet: {fileID: 5582081091810546922, guid: abf087bb043fe784e8b1eae3a5bc47a9, type: 3}
+  scaleBullet: 0.18
+  damageMinBullet: 0
+  damageMaxBullet: 0
+  hideBulletHole: 1
+  nBulletsMax: 0
+  audioFXShoot: {fileID: 11400000, guid: 73538cdb5c204bd4c9d3fc43a7aaac98, type: 2}
+  audioFXImpact: {fileID: 11400000, guid: d92187cac6214a74a9656e62579f63fb, type: 2}
+  icon: {fileID: 0}

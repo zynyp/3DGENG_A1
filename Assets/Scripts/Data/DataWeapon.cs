@@ -32,6 +32,7 @@ public class DataWeapon : ScriptableObject
     public float     scaleBullet;
     public float damageMinBullet;
     public float damageMaxBullet;
+    public bool       hideBulletHole;
 
     public int nBulletsMax;
 

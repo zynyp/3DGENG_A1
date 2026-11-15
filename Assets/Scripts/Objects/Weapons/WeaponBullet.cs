@@ -23,13 +23,15 @@ public class WeaponBullet : MonoBehaviour
 
     [NonSerialized] public DataSound audioFXImpact;
 
+    [NonSerialized] public bool hideBulletHole;
+
     private void Start()
     {
         bool willHit = Physics.Raycast(transform.position + transform.forward * distStartCheck, transform.forward, out RaycastHit hit);
 
         float lifetimeSecs = willHit ? hit.distance / speed : durationMaxSecsLifetime;
 
-        if (willHit) StartCoroutine(CreateHoleAndDestroy(hit.transform, hit.point, hit.normal, lifetimeSecs));
+        if (willHit && !hideBulletHole) StartCoroutine(CreateHoleAndDestroy(hit.transform, hit.point, hit.normal, lifetimeSecs));
         else Destroy(gameObject, lifetimeSecs);
     }
 

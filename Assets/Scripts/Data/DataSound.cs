@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Audio;
 
 [CreateAssetMenu(fileName = "DataSound", menuName = "Data/Sound")]
 public class DataSound : ScriptableObject
@@ -13,7 +12,7 @@ public class DataSound : ScriptableObject
     [SerializeField] private float pitchMin;
     [SerializeField] private float pitchMax;
 
-    public void Play(Vector3 pos, Transform parent = null)
+    public void Play(Vector3 pos, Transform parent = null, float volumeMul = 1.0f, float pitchMul = 1.0f)
     {
         AudioSource source = Instantiate(origin, pos, Quaternion.identity);
         
@@ -23,8 +22,8 @@ public class DataSound : ScriptableObject
 
         source.clip = clip;
 
-        float volume = Random.Range(volumeMin, volumeMax);
-        float pitch  = Random.Range( pitchMin,  pitchMax);
+        float volume = Random.Range(volumeMin, volumeMax) * volumeMul;
+        float pitch  = Random.Range( pitchMin,  pitchMax) * pitchMul;
 
         AudioVolumeModifier modifier = source.gameObject.AddComponent<AudioVolumeModifier>();
         modifier.volume = volume;

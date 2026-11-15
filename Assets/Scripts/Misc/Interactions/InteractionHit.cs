@@ -4,7 +4,9 @@ using UnityEngine.Events;
 public class InteractionHit : MonoBehaviour
 {
     [SerializeField] private float thresholdHit;
-    [SerializeField] private UnityEvent onHit;
+    [SerializeField] private UnityEvent   onHit;
+
+    [SerializeField] private LayerMask maskLayerFilter; 
 
     [SerializeField] private bool allowMultipleHits;
 
@@ -17,7 +19,9 @@ public class InteractionHit : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        ContactPoint contact = collision.contacts[0];
+        if ((maskLayerFilter.value & (1 << collision.gameObject.layer)) == 0) return;
+
+        ContactPoint contact = collision.GetContact(0);
 
         if (collision.transform.GetComponent<WeaponBullet>() == null) return;
 

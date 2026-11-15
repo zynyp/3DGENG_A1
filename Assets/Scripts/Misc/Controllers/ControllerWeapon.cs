@@ -273,14 +273,7 @@ public class ControllerWeapon : MonoBehaviour
         Transform tWeapon = info.transform;
 
         tWeapon.SetParent(tHand);
-
-        static void RecursivelySetLayer(Transform transform, int layer)
-        {
-            transform.gameObject.layer = layer;
-            foreach (Transform tChild in transform) RecursivelySetLayer(tChild, layer);
-        }
-
-        RecursivelySetLayer(tWeapon, Mathf.RoundToInt(Mathf.Log(layerAlwaysOnTop.value, 2.0f)));
+        tWeapon.RecursivelySetLayer(Mathf.RoundToInt(Mathf.Log(layerAlwaysOnTop.value, 2.0f)));
 
         tWeapon.SetLocalPositionAndRotation(
             Vector3.zero,

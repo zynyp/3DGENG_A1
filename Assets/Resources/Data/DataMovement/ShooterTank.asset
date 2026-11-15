@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b4b3c6710915d24d82fc4abaedce6c7, type: 3}
   m_Name: ShooterTank
   m_EditorClassIdentifier: Assembly-CSharp::DataMovement
-  speedMove: 4.4
+  speedMove: 3.6
   heightJump: 1.4
   yGravity: -20.4
