@@ -125,6 +125,9 @@ public class EnemyShooterTank : MonoBehaviour
             w.amtPushHit = weaponShoot.amtPushHit;
             w.amtDampingHit = weaponShoot.amtDampingHit;
 
+            w.    shakeRecoil = weaponShoot.    shakeRecoil;
+            w.timeShakeRecoil = weaponShoot.timeShakeRecoil;
+
             w.hideBulletHole = weaponShoot.hideBulletHole;
 
             w.audioFXImpact = weaponShoot.audioFXImpact;

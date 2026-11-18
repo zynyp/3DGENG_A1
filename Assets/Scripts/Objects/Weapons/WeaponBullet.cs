@@ -22,6 +22,9 @@ public class WeaponBullet : MonoBehaviour
     [NonSerialized] public float    amtPushHit;
     [NonSerialized] public float amtDampingHit;
 
+    [NonSerialized] public float timeShakeRecoil;
+    [NonSerialized] public float shakeRecoil;
+
     [NonSerialized] public DataSound audioFXImpact;
 
     [NonSerialized] public bool hideBulletHole;
@@ -49,6 +52,14 @@ public class WeaponBullet : MonoBehaviour
 
         if (target.TryGetComponent<Rigidbody>(out var b)) b.AddForceAtPosition(transform.forward * amtPushHit, pos, ForceMode.Impulse);
         if (target.TryGetComponent<ControllerMovement>(out var m)) m.ApplyImpulse(transform.forward * amtPushHit, amtDampingHit);
+
+        if (target.TryGetComponent<InteractionCameraShake>(out var c))
+        {
+            c.    shakeRecoil =     shakeRecoil;
+            c.timeShakeRecoil = timeShakeRecoil;
+
+            c.Shake();
+        }
 
         foreach (InteractionDamagable d in target.GetComponentsInChildren<InteractionDamagable>()) d.Damage(Random.Range(damageMin, damageMax));
 

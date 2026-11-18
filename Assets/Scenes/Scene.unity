@@ -3138,6 +3138,7 @@ GameObject:
   - component: {fileID: 729579798}
   - component: {fileID: 729579800}
   - component: {fileID: 729579801}
+  - component: {fileID: 729579802}
   m_Layer: 11
   m_Name: Player
   m_TagString: Untagged
@@ -3376,6 +3377,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4096
   allowMultipleHits: 1
+--- !u!114 &729579802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729579791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d193db14539e116409526af9d450c16c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractionCameraShake
+  controllerInput: {fileID: 0}
 --- !u!4 &751760218 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8400112509839724400, guid: 477ba2646226d2b479ea25de420f3719, type: 3}

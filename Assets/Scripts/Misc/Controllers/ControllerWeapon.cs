@@ -163,6 +163,11 @@ public class ControllerWeapon : MonoBehaviour
 
                 w.amtPushHit = weapon.amtPushHit;
                 w.amtDampingHit = weapon.amtDampingHit;
+                
+                w.    shakeRecoil = weapon.    shakeRecoil;
+                w.timeShakeRecoil = weapon.timeShakeRecoil;
+
+                w.hideBulletHole = weapon.hideBulletHole;
 
                 w.audioFXImpact = weapon.audioFXImpact;
             }
