@@ -4668,6 +4668,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1364437887}
   m_CullTransparentMesh: 1
+--- !u!114 &1415631235 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2165923010818097168, guid: e90d53a31754cd74e8c1cc4c43b3a0a7, type: 3}
+  m_PrefabInstance: {fileID: 6794343070251509675}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fee389698f00c3439bc209eefcaeb56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractionDamagable
 --- !u!1 &1482908633
 GameObject:
   m_ObjectHideFlags: 0
@@ -12119,6 +12130,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9137650697846972505, guid: e90d53a31754cd74e8c1cc4c43b3a0a7, type: 3}
+      propertyPath: interactableDamagable
+      value: 
+      objectReference: {fileID: 1415631235}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

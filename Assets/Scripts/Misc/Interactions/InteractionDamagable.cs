@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-[RequireComponent(typeof(MeshFilter))]
 public class InteractionDamagable : MonoBehaviour
 {
     [SerializeField] private MeshRenderer rendererBlush;
@@ -28,10 +27,13 @@ public class InteractionDamagable : MonoBehaviour
 
     private void Start()
     {
-        material = rendererBlush.material;
-        material.color = colorBlush.WithA(0.0f);
+        if (rendererBlush != null)
+        {
+            material = rendererBlush.material;
+            material.color = colorBlush.WithA(0.0f);
 
-        shade = 0.0f;
+            shade = 0.0f;
+        }
 
         HealthMax = healthMax;
         Health = HealthMax;
@@ -41,6 +43,8 @@ public class InteractionDamagable : MonoBehaviour
 
     private void Update()
     {
+        if (rendererBlush == null) return;
+
         float tShade = Time.time - timeStartDamage;
         shade = tShade < timeMaxShade || Health <= 0.0f ? Mathf.Clamp01(tShade / timeMaxShade) : Mathf.Lerp(shade, 0.0f, transShade * Time.deltaTime);
 
