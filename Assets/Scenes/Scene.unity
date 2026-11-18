@@ -426,6 +426,7 @@ GameObject:
   - component: {fileID: 105973328}
   - component: {fileID: 105973330}
   - component: {fileID: 105973329}
+  - component: {fileID: 105973331}
   m_Layer: 5
   m_Name: CanvasOverlay
   m_TagString: Untagged
@@ -496,6 +497,19 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &105973331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105973327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfc007d47eb901244bbed666504259c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtTarget
+  pfHurt: {fileID: 1514880703349227928, guid: 21cf188f8346b1d46b5312d14d905237, type: 3}
 --- !u!1 &115607320
 GameObject:
   m_ObjectHideFlags: 0
@@ -3345,7 +3359,19 @@ MonoBehaviour:
   thresholdHit: 0.28
   onHit:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 105973331}
+        m_TargetAssemblyTypeName: HurtTarget, Assembly-CSharp
+        m_MethodName: Hurt
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   maskLayerFilter:
     serializedVersion: 2
     m_Bits: 4096
