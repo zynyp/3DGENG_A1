@@ -42,6 +42,9 @@ public class ControllerInput : MonoBehaviour
 
     [SerializeField] private float sensitivityLook;
 
+    [SerializeField] private float   radiusMulMoveShoot;
+    [SerializeField] private float radiusMulSprintShoot;
+
     [SerializeField] private float transSpeedMul;
 
     [SerializeField] private float           ampBob;
@@ -213,6 +216,17 @@ public class ControllerInput : MonoBehaviour
 
                 transSpeedMul * Time.deltaTime
             );
+
+        controllerWeapon.radiusMulShoot =
+            stateMovement switch
+            {
+                StateMovement.Normal => input.Player.Move.IsPressed() ? radiusMulMoveShoot : 1.0f,
+
+                StateMovement.Crouch => 1.0f,
+                StateMovement.Sprint => input.Player.Move.IsPressed() ? radiusMulSprintShoot : 1.0f,
+
+                _ => 1.0f
+            };
 
         if (input.Player.Move.WasPressedThisFrame()) timeStartBob = Time.time;
 

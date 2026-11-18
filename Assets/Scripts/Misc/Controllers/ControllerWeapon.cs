@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -37,6 +39,8 @@ public class ControllerWeapon : MonoBehaviour
 
     [SerializeField] private DataSound audioFXPickup;
     [SerializeField] private DataSound audioFXNoAmmo;
+
+    [NonSerialized] public float radiusMulShoot;
 
     private ControllerMovement controllerMovement;
     private ControllerInput    controllerInput;
@@ -93,6 +97,8 @@ public class ControllerWeapon : MonoBehaviour
 
         timeFromShooting = false;
 
+        radiusMulShoot = 1.0f;
+
         timeStartShoot = 0.0f;
         rotationRecoil = Vector3.zero;
 
@@ -140,7 +146,7 @@ public class ControllerWeapon : MonoBehaviour
 
             GameObject bullet = Instantiate(weapon.pfBullet);
 
-            Vector2 posScreenTarget = Random.insideUnitCircle * Mathf.Tan(weapon.rangeAngShoot * Mathf.Deg2Rad);
+            Vector2 posScreenTarget = Mathf.Tan(weapon.rangeAngShoot * Mathf.Deg2Rad) * radiusMulShoot * Random.insideUnitCircle;
 
             Vector3 directionLocal = new Vector3(posScreenTarget.x, posScreenTarget.y, 1.0f).normalized;
             bullet.transform.forward = Quaternion.LookRotation(camera.transform.forward) * directionLocal;
@@ -156,6 +162,7 @@ public class ControllerWeapon : MonoBehaviour
                 w.damageMax = weapon.damageMaxBullet;
 
                 w.amtPushHit = weapon.amtPushHit;
+                w.amtDampingHit = weapon.amtDampingHit;
 
                 w.audioFXImpact = weapon.audioFXImpact;
             }

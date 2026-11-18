@@ -10,7 +10,8 @@ public class DataWeapon : ScriptableObject
     public float    distStartShoot;
     public float cooldownSecsShoot;
 
-    public float amtPushHit;
+    public float    amtPushHit;
+    public float amtDampingHit;
 
     public Vector3 posFocus;
     public float transFocus;

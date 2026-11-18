@@ -19,7 +19,8 @@ public class WeaponBullet : MonoBehaviour
     [NonSerialized] public float damageMin;
     [NonSerialized] public float damageMax;
 
-    [NonSerialized] public float amtPushHit;
+    [NonSerialized] public float    amtPushHit;
+    [NonSerialized] public float amtDampingHit;
 
     [NonSerialized] public DataSound audioFXImpact;
 
@@ -31,7 +32,7 @@ public class WeaponBullet : MonoBehaviour
 
         float lifetimeSecs = willHit ? hit.distance / speed : durationMaxSecsLifetime;
 
-        if (willHit && !hideBulletHole) StartCoroutine(CreateHoleAndDestroy(hit.transform, hit.point, hit.normal, lifetimeSecs));
+        if (willHit) StartCoroutine(HitObject(hit.transform, hit.point, hit.normal, lifetimeSecs));
         else Destroy(gameObject, lifetimeSecs);
     }
 
@@ -40,14 +41,22 @@ public class WeaponBullet : MonoBehaviour
         transform.position += speed * Time.deltaTime * transform.forward;
     }
 
-    private IEnumerator CreateHoleAndDestroy(Transform target, Vector3 pos, Vector3 direction, float delaySecs)
+    private IEnumerator HitObject(Transform target, Vector3 pos, Vector3 direction, float delaySecs)
     {
         yield return new WaitForSeconds(delaySecs);
 
-        if (target.TryGetComponent<Rigidbody>(out var b)) b.AddForceAtPosition(transform.forward * amtPushHit, pos, ForceMode.Impulse);
         if (target.TryGetComponent<InteractionHit>(out var h)) h.ForceHit();
 
+        if (target.TryGetComponent<Rigidbody>(out var b)) b.AddForceAtPosition(transform.forward * amtPushHit, pos, ForceMode.Impulse);
+        if (target.TryGetComponent<ControllerMovement>(out var m)) m.ApplyImpulse(transform.forward * amtPushHit, amtDampingHit);
+
         foreach (InteractionDamagable d in target.GetComponentsInChildren<InteractionDamagable>()) d.Damage(Random.Range(damageMin, damageMax));
+
+        if (hideBulletHole)
+        {
+            Destroy(gameObject);
+            yield break;
+        }
 
         GameObject hole = Instantiate(pfHole);
         hole.transform.SetPositionAndRotation(pos + direction * distHitPopout, Quaternion.FromToRotation(Vector3.up, direction) * Quaternion.AngleAxis(Random.Range(0.0f, 360.0f), Vector3.up));

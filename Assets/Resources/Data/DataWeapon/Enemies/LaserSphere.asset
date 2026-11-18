@@ -18,6 +18,7 @@ MonoBehaviour:
   distStartShoot: 0.4
   cooldownSecsShoot: 2.14
   amtPushHit: 7.6
+  amtDampingHit: 8.4
   posFocus: {x: 0, y: 0, z: 0}
   transFocus: 0
   amtRecoil: 0

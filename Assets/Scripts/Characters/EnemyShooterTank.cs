@@ -123,6 +123,7 @@ public class EnemyShooterTank : MonoBehaviour
             w.damageMax = weaponShoot.damageMaxBullet;
 
             w.amtPushHit = weaponShoot.amtPushHit;
+            w.amtDampingHit = weaponShoot.amtDampingHit;
 
             w.hideBulletHole = weaponShoot.hideBulletHole;
 

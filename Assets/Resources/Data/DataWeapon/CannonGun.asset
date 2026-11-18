@@ -18,6 +18,7 @@ MonoBehaviour:
   distStartShoot: 0.56
   cooldownSecsShoot: 0.84
   amtPushHit: 10.6
+  amtDampingHit: 7.2
   posFocus: {x: 0, y: -0.16, z: 0.56}
   transFocus: 4.2
   amtRecoil: 8.82
@@ -35,6 +36,7 @@ MonoBehaviour:
   scaleBullet: 0.42
   damageMinBullet: 0.72
   damageMaxBullet: 1.12
+  hideBulletHole: 0
   nBulletsMax: 9
   audioFXShoot: {fileID: 11400000, guid: bb7e1ab341147914e8be5a29d8e3e108, type: 2}
   audioFXImpact: {fileID: 11400000, guid: d92187cac6214a74a9656e62579f63fb, type: 2}
