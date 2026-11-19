@@ -110,9 +110,11 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 7085bee02abdd604cbb14ab654e724ee, type: 3}
   timeFadeSecs: 15.6
   timeDestroySecs: 16.4
-  visualFXImpactSparks: {fileID: 3938354874602330963, guid: ded8a18aa1fbe5549b4117f4f7c143fc, type: 3}
   visualFXImpactDefault: {fileID: 3846203042671529409, guid: cfbebfb04afbe1e45bc51f0f64b02cd3, type: 3}
   visualFXImpactEnemy: {fileID: 3270408733081661374, guid: a75a4835df30760429e576ed31f20292, type: 3}
-  visualFXImpactEnemyDrop: {fileID: 1873365741561082631, guid: 0611568c370d8e44aa917cdbf6646c98, type: 3}
   visualFXImpactWood: {fileID: 2757905488761793822, guid: b566b1843eeaa3947a508ce55071aaf7, type: 3}
   visualFXImpactMetal: {fileID: 8608864731809765795, guid: 6288456e1b274d8479fdb52d2215ca46, type: 3}
+  audioFXImpactDefault: {fileID: 0}
+  audioFXImpactEnemy: {fileID: 0}
+  audioFXImpactWood: {fileID: 11400000, guid: 257fc7188c135af468a9827a61a8c68a, type: 2}
+  audioFXImpactMetal: {fileID: 11400000, guid: 0961cc521d790f544b2da6775775f12f, type: 2}

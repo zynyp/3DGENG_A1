@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5778debcff03c094cac6b75ceeae7093, type: 3}
+  m_Name: MetalHit
+  m_EditorClassIdentifier: Assembly-CSharp::DataSound
+  origin: {fileID: 4798116636897241434, guid: fdd9c5dc67097b341836dc44351dbb75, type: 3}
+  sounds:
+  - {fileID: 8300000, guid: 71b5ef3bf3be8484da5e37b6ad5de8a8, type: 3}
+  - {fileID: 8300000, guid: 10f3f65be117e9547937fab30e3fa707, type: 3}
+  - {fileID: 8300000, guid: 1caa2a5faf1b04c4b8d97b48f62f4be3, type: 3}
+  - {fileID: 8300000, guid: eead14225eab55446b0a0088c0ef68b5, type: 3}
+  - {fileID: 8300000, guid: a3cad32c4e6109a418ac79c1d12d4ddc, type: 3}
+  volumeMin: 1.44
+  volumeMax: 1.82
+  pitchMin: 0.92
+  pitchMax: 1.08

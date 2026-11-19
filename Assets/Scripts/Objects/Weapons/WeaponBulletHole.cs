@@ -28,7 +28,14 @@ public class WeaponBulletHole : MonoBehaviour
     [SerializeField] private GameObject visualFXImpactWood;
     [SerializeField] private GameObject visualFXImpactMetal;
 
-    [NonSerialized] public DataSound audioFXImpact;
+    [SerializeField] private DataSound audioFXImpactDefault;
+                                        
+    [SerializeField] private DataSound audioFXImpactEnemy;
+                                        
+    [SerializeField] private DataSound audioFXImpactWood;
+    [SerializeField] private DataSound audioFXImpactMetal;
+
+    [NonSerialized] public DataSound audioFXImpactBullet;
 
     [NonSerialized] public ImpactType impactType;
 
@@ -63,7 +70,21 @@ public class WeaponBulletHole : MonoBehaviour
         GameObject visualFX = Instantiate(visualFXImpact, transform.position, Quaternion.LookRotation(transform.up), transform.parent);
         visualFX.SetActive(true);
 
-        audioFXImpact.Play(transform.position);
+        DataSound audioFXImpact = impactType switch
+        {
+            ImpactType.Default => audioFXImpactDefault,
+
+            ImpactType.Enemy => audioFXImpactEnemy,
+
+            ImpactType.Wood  => audioFXImpactWood,
+            ImpactType.Metal => audioFXImpactMetal,
+
+            _ => audioFXImpactDefault
+        };
+
+        if (audioFXImpact != null) audioFXImpact.Play(transform.position);
+
+        audioFXImpactBullet.Play(transform.position);
     }
 
     private void Update()

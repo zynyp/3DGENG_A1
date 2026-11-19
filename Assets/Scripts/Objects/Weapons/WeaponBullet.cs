@@ -82,7 +82,7 @@ public class WeaponBullet : MonoBehaviour
 
         if (hole.TryGetComponent<WeaponBulletHole>(out var wb))
         {
-            wb.audioFXImpact = audioFXImpact;
+            wb.audioFXImpactBullet = audioFXImpact;
             wb.impactType = WeaponBulletHole.Transform2ImpactType(target);
         }
 
