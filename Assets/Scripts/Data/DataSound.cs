@@ -12,7 +12,7 @@ public class DataSound : ScriptableObject
     [SerializeField] private float pitchMin;
     [SerializeField] private float pitchMax;
 
-    public void Play(Vector3 pos, Transform parent = null, float volumeMul = 1.0f, float pitchMul = 1.0f)
+    public void Play(Vector3 pos, Transform parent = null, float volumeMul = 1.0f, float pitchMul = 1.0f, int nLoops = 1)
     {
         AudioSource source = Instantiate(origin, pos, Quaternion.identity);
         
@@ -30,8 +30,10 @@ public class DataSound : ScriptableObject
 
         source.pitch = pitch;
 
-        Destroy(source.gameObject, clip.length / pitch);
+        source.loop = true;
         source.Play();
+
+        if (nLoops > 0) Destroy(source.gameObject, nLoops * clip.length / pitch);
 
         source.gameObject.SetActive(true);
     }

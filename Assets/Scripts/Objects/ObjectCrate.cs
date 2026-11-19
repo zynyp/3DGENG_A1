@@ -7,8 +7,8 @@ public class ObjectCrate : MonoBehaviour
 
     public void Explode()
     {
-        Instantiate(visualFXDestroy, transform.position, Quaternion.LookRotation(transform.up));
-        visualFXDestroy.SetActive(true);
+        GameObject visualFX = Instantiate(visualFXDestroy, transform.position, Quaternion.LookRotation(transform.up));
+        visualFX.SetActive(true);
 
         audioFXDestroy.Play(transform.position);
 
