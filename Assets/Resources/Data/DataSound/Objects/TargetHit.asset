@@ -13,7 +13,17 @@ MonoBehaviour:
   m_Name: TargetHit
   m_EditorClassIdentifier: Assembly-CSharp::DataSound
   origin: {fileID: 4798116636897241434, guid: fdd9c5dc67097b341836dc44351dbb75, type: 3}
-  sounds: []
+  sounds:
+  - {fileID: 8300000, guid: e79a5b205e8d3cd4a96a733b3b201a91, type: 3}
+  - {fileID: 8300000, guid: b4b42e1e462b3d1498189b84e0595920, type: 3}
+  - {fileID: 8300000, guid: 3eef7cf8d61b02e4e8220dd28c137df5, type: 3}
+  - {fileID: 8300000, guid: f2dcda30129677b469aa6996f44cde22, type: 3}
+  - {fileID: 8300000, guid: 349dc922efbe5c84592287cab1d2a633, type: 3}
+  - {fileID: 8300000, guid: cd5f8bbd85521f240a710b73dbbff218, type: 3}
+  - {fileID: 8300000, guid: eb70c942cd02e4743b3632d9413302ba, type: 3}
+  - {fileID: 8300000, guid: 0d2bf0959fd39bc4c838b4f097e3bd0d, type: 3}
+  - {fileID: 8300000, guid: 7a2b1f726eaa0ca4fbebc24617e9aaea, type: 3}
+  - {fileID: 8300000, guid: 5a8fcdffb6acbf64aabafb53919d5df4, type: 3}
   volumeMin: 1.44
   volumeMax: 1.82
   pitchMin: 0.92
