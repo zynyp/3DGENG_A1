@@ -43,7 +43,10 @@ public class ObjectBarrel : MonoBehaviour
         if (hasNotFlared) return;
         hasNotFlared = false;
 
-        GameObject visualFX = Instantiate(visualFXDestroy, transform.position + transform.rotation * offsetFlare, Quaternion.LookRotation(transform.up));
+        timeExplodeSecs = Time.time + Random.Range(timeMinExplode, timeMaxExplode);
+
+        GameObject visualFX = Instantiate(visualFXFlare, transform.position + transform.rotation * offsetFlare, Quaternion.LookRotation(transform.forward));
+        visualFX.transform.SetParent(transform, true);
         visualFX.SetActive(true);
 
         audioFXFlare.Play(transform.position, transform, nLoops: 0);
@@ -58,7 +61,15 @@ public class ObjectBarrel : MonoBehaviour
         {
             Transform tTarget = collider.transform;
 
-            Vector3 diffToTarget = collider.ClosestPoint(transform.position) - transform.position;
+            Vector3 diffToTarget =
+                (
+                     collider is     BoxCollider ||
+                     collider is  SphereCollider ||
+                     collider is CapsuleCollider || 
+                    (collider is    MeshCollider && (collider as MeshCollider).convex)
+                        ? collider.ClosestPoint(transform.position)
+                        : tTarget.position
+                ) - transform.position;
 
             if (targetsAndDiffs.TryGetValue(tTarget, out Vector3 diffToTargetPrev))
             {

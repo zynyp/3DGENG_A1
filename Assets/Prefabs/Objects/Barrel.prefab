@@ -159,7 +159,7 @@ MonoBehaviour:
   colorDie: {r: 0, g: 0, b: 0, a: 0}
   timeMaxShade: 0
   transShade: 0
-  healthMax: 2.64
+  healthMax: 4.4
   onDamage:
     m_PersistentCalls:
       m_Calls: []
@@ -223,16 +223,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectBarrel
   radiusExplode: 1.64
-  timeMinExplode: 0
-  timeMaxExplode: 0
-  damageMin: 0
-  damageMax: 0
-  amtPushHit: 0
-  amtDampingHit: 0
-  timeShakeRecoil: 0
-  shakeRecoil: 0
-  offsetFlare: {x: 0, y: 0, z: 0}
-  visualFXFlare: {fileID: 0}
-  audioFXFlare: {fileID: 0}
-  visualFXDestroy: {fileID: 0}
-  audioFXDestroy: {fileID: 0}
+  timeMinExplode: 3.64
+  timeMaxExplode: 5.12
+  damageMin: 1.64
+  damageMax: 2.44
+  amtPushHit: 9.26
+  amtDampingHit: 5.4
+  timeShakeRecoil: 0.106
+  shakeRecoil: 0.098
+  offsetFlare: {x: 0.12, y: 0.72, z: 0.14}
+  visualFXFlare: {fileID: 2955765193421282392, guid: 278c67e57fafb6a40bbf19bd3f56be8d, type: 3}
+  audioFXFlare: {fileID: 11400000, guid: 194f118a21f8f6a4dbb59b8c5e38c013, type: 2}
+  visualFXDestroy: {fileID: 8888484256429565612, guid: 752ebc2fda6991c4b89a8d3395ac49b2, type: 3}
+  audioFXDestroy: {fileID: 11400000, guid: ff3caca909de4794e90dad7a8988b71f, type: 2}
