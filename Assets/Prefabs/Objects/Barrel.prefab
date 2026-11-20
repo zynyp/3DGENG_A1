@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 82c51f0426cb6524c8cf33440cecf991, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 82c51f0426cb6524c8cf33440cecf991, type: 3}
       propertyPath: m_LocalRotation.w
@@ -227,11 +227,11 @@ MonoBehaviour:
   timeMaxExplode: 5.12
   damageMin: 1.64
   damageMax: 2.44
-  amtPushHit: 9.26
-  amtDampingHit: 5.4
-  timeShakeRecoil: 0.106
-  shakeRecoil: 0.098
-  offsetFlare: {x: 0.12, y: 0.72, z: 0.14}
+  amtPushHit: 14.4
+  amtDampingHit: 6.6
+  timeShakeRecoil: 0.142
+  shakeRecoil: 0.106
+  offsetFlare: {x: 0.12, y: -0.14, z: 0.72}
   visualFXFlare: {fileID: 2955765193421282392, guid: 278c67e57fafb6a40bbf19bd3f56be8d, type: 3}
   audioFXFlare: {fileID: 11400000, guid: 194f118a21f8f6a4dbb59b8c5e38c013, type: 2}
   visualFXDestroy: {fileID: 8888484256429565612, guid: 752ebc2fda6991c4b89a8d3395ac49b2, type: 3}

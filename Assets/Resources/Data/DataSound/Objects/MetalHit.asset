@@ -19,7 +19,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 1caa2a5faf1b04c4b8d97b48f62f4be3, type: 3}
   - {fileID: 8300000, guid: eead14225eab55446b0a0088c0ef68b5, type: 3}
   - {fileID: 8300000, guid: a3cad32c4e6109a418ac79c1d12d4ddc, type: 3}
-  volumeMin: 0.64
-  volumeMax: 0.88
+  volumeMin: 0.92
+  volumeMax: 1.14
   pitchMin: 0.92
   pitchMax: 1.08
