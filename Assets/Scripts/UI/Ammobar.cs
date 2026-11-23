@@ -22,9 +22,9 @@ public class Ammobar : MonoBehaviour
 
     private void Update()
     {
-        float tBullets = Mathf.Approximately(nBulletsMax, 0.0f) ? 0.0f : (float)nBullets / (float)nBulletsMax;
+        float tBullets = nBulletsMax == 0 ? 0.0f : (float)nBullets / (float)nBulletsMax;
 
-        tBar.localScale = tBar.localScale.WithY(Mathf.Lerp(tBar.localScale.y, Mathf.Max(scaleFirst.y * tBullets, 0.0f), transBar * Time.deltaTime));
+        tBar.localScale = tBar.localScale.WithX(Mathf.Lerp(tBar.localScale.x, Mathf.Max(scaleFirst.x * tBullets, 0.0f), transBar * Time.deltaTime));
         text.SetText("{0}\n{1}", nBullets, nBulletsMax);
     }
 }

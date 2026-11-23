@@ -40,6 +40,9 @@ public class ControllerInput : MonoBehaviour
     [SerializeField] private float        fovSprint;
     [SerializeField] private float freqBobMulSprint;
     [SerializeField] private float      transSprint;
+    [SerializeField] private float     amtMaxSprint;
+    [SerializeField] private float     amtUseSprint;
+    [SerializeField] private float amtRecoverSprint;
 
     [SerializeField] private float sensitivityLook;
 
@@ -61,6 +64,8 @@ public class ControllerInput : MonoBehaviour
 
     [SerializeField] private float            amtPush;
     [SerializeField] private float thresholdStandPush;
+
+    [SerializeField] private Staminabar staminabar;
 
     [SerializeField] private HUDHighlight hudHighlight;
 
@@ -87,6 +92,9 @@ public class ControllerInput : MonoBehaviour
     private float   amtHandBob;
     private float   freqMulBob;
     private float timeStartBob;
+
+    private float    amtSprint;
+    private bool recoverSprint;
 
     private float      xPeer;
     private float rotatePeer;
@@ -121,6 +129,9 @@ public class ControllerInput : MonoBehaviour
 
         cameraOffsetPrev = Vector3.zero;
         cameraOffset = cameraOffsetPrev;
+
+            amtSprint = amtMaxSprint;
+        recoverSprint = false;
 
               amtBob = 0.0f;
           amtHandBob = 0.0f;
@@ -210,7 +221,7 @@ public class ControllerInput : MonoBehaviour
                     StateMovement.Normal => 1.0f,
 
                     StateMovement.Crouch => speedMulCrouch,
-                    StateMovement.Sprint => speedMulSprint,
+                    StateMovement.Sprint => recoverSprint ? 1.0f : speedMulSprint,
 
                     _ => 1.0f
                 },
@@ -224,7 +235,7 @@ public class ControllerInput : MonoBehaviour
                 StateMovement.Normal => input.Player.Move.IsPressed() ? radiusMulMoveShoot : 1.0f,
 
                 StateMovement.Crouch => 1.0f,
-                StateMovement.Sprint => input.Player.Move.IsPressed() ? radiusMulSprintShoot : 1.0f,
+                StateMovement.Sprint => input.Player.Move.IsPressed() && !recoverSprint ? radiusMulSprintShoot : 1.0f,
 
                 _ => 1.0f
             };
@@ -283,11 +294,23 @@ public class ControllerInput : MonoBehaviour
 
     private void Sprint()
     {
-        if (input.Player.Sprint.WasPressedThisFrame()) stateMovement = stateMovement == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
+        if (input.Player.Sprint.WasPressedThisFrame())
+        {
+            stateMovement = stateMovement == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
+            recoverSprint = false;
+        }
 
         bool isSprinting = stateMovement == StateMovement.Sprint;
 
-        freqMulBob = isSprinting ? freqBobMulSprint : 1.0f;
+        staminabar.amtStamina    =    amtSprint;   
+        staminabar.amtStaminaMax = amtMaxSprint;
+
+        if (isSprinting && !recoverSprint && input.Player.Move.IsPressed()) amtSprint -= amtUseSprint * Time.deltaTime;
+        else amtSprint = Mathf.Min(amtSprint + amtRecoverSprint * Time.deltaTime, amtMaxSprint);
+
+        if (amtSprint <= 0.0f) recoverSprint = true;
+
+        freqMulBob = isSprinting && !recoverSprint ? freqBobMulSprint : 1.0f;
         camera.fieldOfView =
             Mathf.LerpAngle(
                 camera.fieldOfView,
@@ -296,7 +319,7 @@ public class ControllerInput : MonoBehaviour
                 {
                     StateMovement.Normal => fovNormal,
 
-                    StateMovement.Sprint => fovSprint,
+                    StateMovement.Sprint => recoverSprint ? fovNormal : fovSprint,
                     StateMovement.Crouch => controllerWeapon.IsHoldingWeapon ? fovCrouch : fovNormal,
 
                     _ => fovNormal
