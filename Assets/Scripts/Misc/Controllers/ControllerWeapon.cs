@@ -62,10 +62,12 @@ public class ControllerWeapon : MonoBehaviour
     private float timeStartShoot;
     private Vector3 rotationRecoil;
 
+    private bool makeWeaponSeeThrough;
+    
     private Material materialRingCooldown;
 
     private static readonly int idAngleEnd = Shader.PropertyToID("_AngleEnd");
-    
+
     private void Awake()
     {
         input = new(); // must be assigned here since OnEnable() runs before Start()
@@ -101,6 +103,8 @@ public class ControllerWeapon : MonoBehaviour
 
         timeStartShoot = 0.0f;
         rotationRecoil = Vector3.zero;
+
+        makeWeaponSeeThrough = false;
 
         // create copy manually since Images do not provide them
         materialRingCooldown = Instantiate(ringCooldown.material);
@@ -231,12 +235,16 @@ public class ControllerWeapon : MonoBehaviour
 
         if (iSelected != iWeapon)
         {
+            if (WeaponCurr != null) WeaponCurr.Value.obj.MakeOpaque();
+
             iWeapon = iSelected;
 
             hotbar.SetSelection(iWeapon);
 
             if (WeaponCurr != null)
             {
+                WeaponCurr.Value.obj.MakeSeeThrough();
+
                 timeStartShoot = Time.time + WeaponCurr.Value.data.cooldownSecsPickup;
                 timeFromShooting = false;
             }
@@ -309,6 +317,8 @@ public class ControllerWeapon : MonoBehaviour
 
         iWeapon = iSelected;
 
+        if (makeWeaponSeeThrough) WeaponCurr.Value.obj.MakeSeeThrough();
+
         timeStartShoot = Time.time + WeaponCurr.Value.data.cooldownSecsPickup;
         timeFromShooting = false;
 
@@ -318,9 +328,21 @@ public class ControllerWeapon : MonoBehaviour
         audioFXPickup.Play(transform.position, transform);
     }
 
+    public void PickupAmmo(int nBullets)
+    {
+        if (WeaponCurr == null) return;
+
+        WeaponCurr.Value.obj.nBullets += nBullets;
+        if (WeaponCurr.Value.obj.nBullets > WeaponCurr.Value.data.nBulletsMax) WeaponCurr.Value.obj.nBullets = WeaponCurr.Value.data.nBulletsMax;
+
+        audioFXPickup.Play(transform.position, transform);
+    }
+
     public void Drop()
     {
         if (WeaponCurr == null) return;
+
+        WeaponCurr.Value.obj.MakeOpaque();
 
         Transform tWeapon = WeaponCurr.Value.transform;
 
@@ -335,13 +357,7 @@ public class ControllerWeapon : MonoBehaviour
 
         tWeapon.localPosition += offsetDrop;
 
-        static void RecursivelySetLayer(Transform transform, int layer)
-        {
-            transform.gameObject.layer = layer;
-            foreach (Transform tChild in transform) RecursivelySetLayer(tChild, layer);
-        }
-
-        RecursivelySetLayer(tWeapon, WeaponCurr.Value.layerPrev);
+        tWeapon.RecursivelySetLayer(WeaponCurr.Value.layerPrev);
         tWeapon.SetParent(WeaponCurr.Value.tParentPrev, true);
         
         hotbar.SetIcon(iWeapon, null);
@@ -349,13 +365,15 @@ public class ControllerWeapon : MonoBehaviour
         weapons[iWeapon] = null;
     }
 
-    public void PickupAmmo(int nBullets)
+    public void MakeSeeThrough()
     {
-        if (WeaponCurr == null) return;
+        makeWeaponSeeThrough = true;
+        if (WeaponCurr != null) WeaponCurr.Value.obj.MakeSeeThrough();
+    }
 
-        WeaponCurr.Value.obj.nBullets += nBullets;
-        if (WeaponCurr.Value.obj.nBullets > WeaponCurr.Value.data.nBulletsMax) WeaponCurr.Value.obj.nBullets = WeaponCurr.Value.data.nBulletsMax;
-
-        audioFXPickup.Play(transform.position, transform);
+    public void MakeOpaque()
+    {
+        makeWeaponSeeThrough = false;
+        if (WeaponCurr != null) WeaponCurr.Value.obj.MakeOpaque();
     }
 }

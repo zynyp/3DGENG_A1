@@ -28,13 +28,14 @@ public class ControllerInput : MonoBehaviour
 
     [SerializeField] private Transform tHand;
 
-    [SerializeField] private float   heightCrouch;
-    [SerializeField] private float   heightCrouchCamera;
-    [SerializeField] private float      fovCrouch;
-    [SerializeField] private float speedMulCrouch;
-    [SerializeField] private float   bobMulCrouch;
-    [SerializeField] private float    transCrouch;
-    [SerializeField] private float  handMulCrouch;
+    [SerializeField] private float        heightCrouch;
+    [SerializeField] private float        heightCrouchCamera;
+    [SerializeField] private float           fovCrouch;
+    [SerializeField] private float      speedMulCrouch;
+    [SerializeField] private float        bobMulCrouch;
+    [SerializeField] private float         transCrouch;
+    [SerializeField] private float       handMulCrouch;
+    [SerializeField] private float opacityWeaponCrouch;
 
     [SerializeField] private float   speedMulSprint;
     [SerializeField] private float        fovSprint;
@@ -253,7 +254,13 @@ public class ControllerInput : MonoBehaviour
 
     private void Crouch()
     {
-        if (input.Player.Crouch.WasPressedThisFrame()) stateMovement = stateMovement == StateMovement.Crouch ? StateMovement.Normal : StateMovement.Crouch;
+        if (input.Player.Crouch.WasPressedThisFrame())
+        {
+            stateMovement = stateMovement == StateMovement.Crouch ? StateMovement.Normal : StateMovement.Crouch;
+
+            if (stateMovement == StateMovement.Crouch) controllerWeapon.MakeSeeThrough();
+            else controllerWeapon.MakeOpaque();
+        }
 
         bool isCrouching = stateMovement == StateMovement.Crouch;
 
@@ -297,7 +304,7 @@ public class ControllerInput : MonoBehaviour
         if (input.Player.Sprint.WasPressedThisFrame())
         {
             stateMovement = stateMovement == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
-            recoverSprint = false;
+            if (stateMovement == StateMovement.Sprint) recoverSprint = false;
         }
 
         bool isSprinting = stateMovement == StateMovement.Sprint;
@@ -391,6 +398,8 @@ public class ControllerInput : MonoBehaviour
             if (weaponsLooked.TryGetValue(transform, out var w) || transform.TryGetComponent<ObjectWeapon>(out w))
             {
                 if (!weaponsLooked.ContainsKey(transform)) weaponsLooked.Add(transform, w);
+
+                w.opacitySeeThrough = opacityWeaponCrouch;
 
                 hudHighlight.Show();
                 hudHighlight.SetTextPickup(w.data.name);
