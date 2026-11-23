@@ -30,6 +30,7 @@ public class ControllerInput : MonoBehaviour
 
     [SerializeField] private float   heightCrouch;
     [SerializeField] private float   heightCrouchCamera;
+    [SerializeField] private float      fovCrouch;
     [SerializeField] private float speedMulCrouch;
     [SerializeField] private float   bobMulCrouch;
     [SerializeField] private float    transCrouch;
@@ -287,7 +288,22 @@ public class ControllerInput : MonoBehaviour
         bool isSprinting = stateMovement == StateMovement.Sprint;
 
         freqMulBob = isSprinting ? freqBobMulSprint : 1.0f;
-        camera.fieldOfView = Mathf.LerpAngle(camera.fieldOfView, isSprinting ? fovSprint : fovNormal, transSprint * Time.deltaTime);
+        camera.fieldOfView =
+            Mathf.LerpAngle(
+                camera.fieldOfView,
+
+                stateMovement switch
+                {
+                    StateMovement.Normal => fovNormal,
+
+                    StateMovement.Sprint => fovSprint,
+                    StateMovement.Crouch => controllerWeapon.IsHoldingWeapon ? fovCrouch : fovNormal,
+
+                    _ => fovNormal
+                },
+                
+                transSprint * Time.deltaTime
+            );
     }
 
     private void Look()
