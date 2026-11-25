@@ -15,13 +15,13 @@ public class InteractionEnter : MonoBehaviour
         hasEntered = false;
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collider)
     {
         if (!allowMultipleEntries && hasEntered) return;
 
         bool isTarget = false;
         foreach (Transform tTarget in tTargets)
-            if (tTarget == collision.transform)
+            if (tTarget == collider.transform)
             {
                 isTarget = true;
                 break;
