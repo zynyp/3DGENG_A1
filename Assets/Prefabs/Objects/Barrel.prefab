@@ -222,7 +222,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b053dac8ce8eee429e452700aead208, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectBarrel
-  radiusExplode: 5.12
+  radiusExplode: 4.64
   timeMinExplode: 3.64
   timeMaxExplode: 5.12
   damageMin: 1.64
