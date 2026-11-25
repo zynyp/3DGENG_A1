@@ -147,6 +147,9 @@ public class ControllerWeapon : MonoBehaviour
             weapon.audioFXShoot.Play(transform.position, transform);
 
             controllerMovement.ApplyImpulse(weapon.amtRecoil * -transform.forward, weapon.dampingRecoil);
+            controllerInput.AddCameraOffset(weapon.shakeRecoil, weapon.timeShakeRecoil);
+
+            weapon.audioFXShoot.Play(transform.position, transform);
 
             GameObject bullet = Instantiate(weapon.pfBullet);
 

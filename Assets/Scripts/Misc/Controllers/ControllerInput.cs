@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+using Random = UnityEngine.Random;
+
 [RequireComponent(typeof(ControllerMovement))]
 [RequireComponent(typeof(ControllerWeapon))]
 
@@ -86,7 +88,9 @@ public class ControllerInput : MonoBehaviour
     private Dictionary<Transform, ObjectWeapon> weaponsLooked;
     private Dictionary<Transform, ObjectAmmo> ammoLooked;
 
-    [NonSerialized] public  Vector3 cameraOffset;
+    private List<(float, float, float)> cameraOffsetRadiusDurationTimeStart;
+
+    private Vector3 cameraOffset;
     private Vector3 cameraOffsetPrev;
 
     private float       amtBob;
@@ -127,6 +131,8 @@ public class ControllerInput : MonoBehaviour
         uninteractablesLooked = new();
                 weaponsLooked = new();
                    ammoLooked = new();
+
+        cameraOffsetRadiusDurationTimeStart = new();
 
         cameraOffsetPrev = Vector3.zero;
         cameraOffset = cameraOffsetPrev;
@@ -289,6 +295,23 @@ public class ControllerInput : MonoBehaviour
             ) + xCameraNormal;
 
         camera.transform.localPosition -= cameraOffsetPrev;
+
+        cameraOffset = Vector3.zero;
+        for (int i = 0; i < cameraOffsetRadiusDurationTimeStart.Count;)
+        {
+            var (radius, durationSecs, timeStartSecs) = cameraOffsetRadiusDurationTimeStart[i];
+
+            if (Time.time - timeStartSecs > durationSecs)
+            {
+                cameraOffsetRadiusDurationTimeStart.RemoveAt(i);
+                continue;
+            }
+
+            cameraOffset += (Vector3)Random.insideUnitCircle * radius;
+
+            i++;
+        }
+
         camera.transform.localPosition =
             camera.transform.localPosition
                 .WithX(xPeer)
@@ -441,6 +464,11 @@ public class ControllerInput : MonoBehaviour
     private void Drop()
     {
         if (input.Player.Drop.WasPressedThisFrame()) controllerWeapon.Drop();
+    }
+
+    public void AddCameraOffset(float radius, float durationSecs)
+    {
+        cameraOffsetRadiusDurationTimeStart.Add((radius, durationSecs, Time.time));
     }
 
     private void CursorLock()

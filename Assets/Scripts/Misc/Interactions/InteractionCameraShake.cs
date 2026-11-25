@@ -11,26 +11,13 @@ public class InteractionCameraShake : MonoBehaviour
 
     private ControllerInput controllerInput;
 
-    private float timeStartShake;
-
     private void Awake()
     {
         controllerInput = GetComponent<ControllerInput>();    
     }
 
-    private void Start()
-    {
-        timeStartShake = 0.0f;
-    }
-
-    private void Update()
-    {
-        float tShoot = Time.time - timeStartShake;
-        controllerInput.cameraOffset = 0.0f <= tShoot && tShoot < timeShakeRecoil ? Random.insideUnitCircle * shakeRecoil : Vector3.zero;
-    }
-
     public void Shake()
     {
-        timeStartShake = Time.time;
+        controllerInput.AddCameraOffset(shakeRecoil, timeShakeRecoil);
     }
 }
