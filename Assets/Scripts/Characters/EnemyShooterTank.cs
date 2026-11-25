@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(ControllerMovement))]
+[RequireComponent(typeof(InteractionDamagable))]
 public class EnemyShooterTank : MonoBehaviour
 {
     private enum StateMovement
@@ -17,6 +18,8 @@ public class EnemyShooterTank : MonoBehaviour
     [SerializeField] private float distMinRetreatTarget;
     [SerializeField] private float distMaxRetreatTarget;
 
+    [SerializeField] private float amtDampingRotate;
+
     [SerializeField] private float speedMulRetreat;
 
     [SerializeField] private Vector3  offsetCheckJump;
@@ -29,15 +32,24 @@ public class EnemyShooterTank : MonoBehaviour
     private      StateMovement movement;
     private ControllerMovement controllerMovement;
 
+    private InteractionDamagable interactionDamagable;
+
     private float timeShoot;
 
     private void Awake()
     {
         controllerMovement = GetComponent<ControllerMovement>();
+        interactionDamagable = GetComponent<InteractionDamagable>();
     }
 
     private void Start()
     {
+        if (interactionDamagable.Health <= 0.0f)
+        {
+            enabled = false;
+            return;
+        }
+
         movement = StateMovement.Idle;
         timeShoot = Time.time;
     }
@@ -94,7 +106,7 @@ public class EnemyShooterTank : MonoBehaviour
 
         controllerMovement.DoJump = Physics.Raycast(transform.position + transform.rotation * offsetCheckJump + transform.forward * distStartCheckJump, transform.forward, distMaxCheckJump);
 
-        transform.rotation = Quaternion.LookRotation(diffToTarget);
+        transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.LookRotation(diffToTarget), amtDampingRotate * Time.deltaTime);
 
         if (Time.time - timeShoot < weaponShoot.cooldownSecsShoot) return;
         timeShoot = Time.time;

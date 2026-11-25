@@ -327,11 +327,11 @@ public class ControllerWeapon : MonoBehaviour
         audioFXPickup.Play(transform.position, transform);
     }
 
-    public void PickupAmmo(int nBullets)
+    public void PickupAmmo()
     {
         if (WeaponCurr == null) return;
 
-        WeaponCurr.Value.obj.nBullets += nBullets;
+        WeaponCurr.Value.obj.nBullets += Random.Range(WeaponCurr.Value.data.nBulletsMinAmmo, WeaponCurr.Value.data.nBulletsMaxAmmo);
         if (WeaponCurr.Value.obj.nBullets > WeaponCurr.Value.data.nBulletsMax) WeaponCurr.Value.obj.nBullets = WeaponCurr.Value.data.nBulletsMax;
 
         audioFXPickup.Play(transform.position, transform);

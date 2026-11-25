@@ -3,6 +3,7 @@ using UnityEngine;
 
 using Random = UnityEngine.Random;
 
+[RequireComponent(typeof(InteractionDamagable))]
 public class EnemyLaserSphere : MonoBehaviour
 {
     [Serializable]
@@ -15,17 +16,32 @@ public class EnemyLaserSphere : MonoBehaviour
     [SerializeField] private Transform tTargetShoot;
     
     [SerializeField] private Target[] targets;
-    
+
+    [SerializeField] private float amtDampingRotate;
+
     [SerializeField] private DataWeapon     weaponShoot;
     [SerializeField] private LayerMask layerBulletShoot;
+
+    private InteractionDamagable interactionDamagable;
 
     private Vector3? posBeginning;
     private float timeSecsStart;
 
     private float timeShoot;
 
+    private void Awake()
+    {
+        interactionDamagable = GetComponent<InteractionDamagable>();
+    }
+
     private void Start()
     {
+        if (interactionDamagable.Health <= 0.0f)
+        {
+            enabled = false;
+            return;
+        }
+
         posBeginning = null;
         timeSecsStart = Time.time;
 
@@ -68,8 +84,10 @@ public class EnemyLaserSphere : MonoBehaviour
             }
         }
 
-        transform.position = Vector3.Lerp(targetStart.pos, targetEnd.pos, (tDiff - targetStart.timeSecs) / Mathf.Max(targetEnd.timeSecs - targetStart.timeSecs, 0.0001f));
-        transform.LookAt(tTargetShoot);
+        transform.SetPositionAndRotation(
+            Vector3.Lerp(targetStart.pos, targetEnd.pos, (tDiff - targetStart.timeSecs) / Mathf.Max(targetEnd.timeSecs - targetStart.timeSecs, 0.0001f)),
+            Quaternion.Lerp(transform.rotation, Quaternion.LookRotation(tTargetShoot.position - transform.position), amtDampingRotate * Time.deltaTime)
+        );
 
         if (Time.time - timeShoot < weaponShoot.cooldownSecsShoot) return;
         timeShoot = Time.time;

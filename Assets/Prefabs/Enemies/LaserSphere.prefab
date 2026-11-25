@@ -1516,11 +1516,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLaserSphere
   tTargetShoot: {fileID: 0}
-  targets:
-  - pos: {x: 3, y: 3, z: 0}
-    timeSecs: 2
-  - pos: {x: -3, y: 3, z: 0}
-    timeSecs: 4
+  targets: []
+  amtDampingRotate: 6.8
   weaponShoot: {fileID: 11400000, guid: fa0111ae564b66a45a69ddfbf185505f, type: 2}
   layerBulletShoot:
     serializedVersion: 2
@@ -1542,7 +1539,7 @@ MonoBehaviour:
   colorDie: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.7529412}
   timeMaxShade: 0.18
   transShade: 2.8
-  healthMax: 4.8
+  healthMax: 3.6
   onDamage:
     m_PersistentCalls:
       m_Calls:

@@ -447,7 +447,7 @@ public class ControllerInput : MonoBehaviour
 
                 if (input.Player.Pickup.WasPressedThisFrame())
                 {
-                    controllerWeapon.PickupAmmo(a.nBullets);
+                    controllerWeapon.PickupAmmo();
                     Destroy(transform.gameObject);
                 }
 
