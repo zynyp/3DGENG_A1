@@ -144,8 +144,6 @@ public class ControllerWeapon : MonoBehaviour
             timeStartShoot = Time.time;
             timeFromShooting = true;
 
-            weapon.audioFXShoot.Play(transform.position, transform);
-
             controllerMovement.ApplyImpulse(weapon.amtRecoil * -transform.forward, weapon.dampingRecoil);
             controllerInput.AddCameraOffset(weapon.shakeRecoil, weapon.timeShakeRecoil);
 
@@ -161,22 +159,22 @@ public class ControllerWeapon : MonoBehaviour
             bullet.transform.position = camera.transform.position + bullet.transform.forward * weapon.distStartShoot;
             bullet.transform.localScale = weapon.scaleBullet * Vector3.one;
 
-            if (bullet.TryGetComponent<WeaponBullet>(out var w))
+            if (bullet.TryGetComponent<WeaponBullet>(out var b))
             {
-                w.speed = weapon.speedShoot;
+                b.speed = weapon.speedShoot;
 
-                w.damageMin = weapon.damageMinBullet;
-                w.damageMax = weapon.damageMaxBullet;
+                b.damageMin = weapon.damageMinBullet;
+                b.damageMax = weapon.damageMaxBullet;
 
-                w.amtPushHit = weapon.amtPushHit;
-                w.amtDampingHit = weapon.amtDampingHit;
+                b.amtPushHit = weapon.amtPushHit;
+                b.amtDampingHit = weapon.amtDampingHit;
                 
-                w.    shakeRecoil = weapon.    shakeRecoil;
-                w.timeShakeRecoil = weapon.timeShakeRecoil;
+                b.    shakeRecoil = weapon.    shakeRecoil;
+                b.timeShakeRecoil = weapon.timeShakeRecoil;
 
-                w.hideBulletHole = weapon.hideBulletHole;
+                b.hideBulletHole = weapon.hideBulletHole;
 
-                w.audioFXImpact = weapon.audioFXImpact;
+                b.audioFXImpact = weapon.audioFXImpact;
             }
          
             bullet.SetActive(true);
@@ -219,8 +217,6 @@ public class ControllerWeapon : MonoBehaviour
             Quaternion.AngleAxis(rotationRecoil.y + weapon. azimuthPickup, Vector3.up     ) *
             Quaternion.AngleAxis(rotationRecoil.x + weapon.altitudePickup, Vector3.right  ) *
             Quaternion.AngleAxis(rotationRecoil.z                        , Vector3.forward);
-
-        controllerInput.cameraOffset = timeFromShooting && 0.0f <= tShoot && tShoot < weapon.timeShakeRecoil ? Random.insideUnitCircle * weapon.shakeRecoil : Vector3.zero;
     }
 
     private void Switch()
@@ -229,8 +225,8 @@ public class ControllerWeapon : MonoBehaviour
 
         float yScroll = input.Player.Switch.ReadValue<float>();
 
-        if (!Mathf.Approximately(yScroll, 0.0f) && yScroll > 0.0f) iSelected = iWeapon >                  0 ? iWeapon - 1 : weapons.Length - 1;
-        if (!Mathf.Approximately(yScroll, 0.0f) && yScroll < 0.0f) iSelected = iWeapon < weapons.Length - 1 ? iWeapon + 1 :                  0;
+        if (input.Player.Switch.WasPressedThisFrame() && !Mathf.Approximately(yScroll, 0.0f) && yScroll > 0.0f) iSelected = iWeapon >                  0 ? iWeapon - 1 : weapons.Length - 1;
+        if (input.Player.Switch.WasPressedThisFrame() && !Mathf.Approximately(yScroll, 0.0f) && yScroll < 0.0f) iSelected = iWeapon < weapons.Length - 1 ? iWeapon + 1 :                  0;
 
         if (input.Player.Inventory1.WasPressedThisFrame()) iSelected = 0;
         if (input.Player.Inventory2.WasPressedThisFrame()) iSelected = 1;
@@ -246,7 +242,7 @@ public class ControllerWeapon : MonoBehaviour
 
             if (WeaponCurr != null)
             {
-                WeaponCurr.Value.obj.MakeSeeThrough();
+                if (makeWeaponSeeThrough) WeaponCurr.Value.obj.MakeSeeThrough();
 
                 timeStartShoot = Time.time + WeaponCurr.Value.data.cooldownSecsPickup;
                 timeFromShooting = false;

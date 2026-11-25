@@ -16,6 +16,8 @@ public class ObjectWeapon : MonoBehaviour
     private Dictionary<MeshRenderer, Material[]> materialsOrig;
     private List<Material>                       materialsCopy;
 
+    private bool isSeeThrough;
+
     private void Start()
     {
         nBullets = data.nBulletsMax;
@@ -25,11 +27,16 @@ public class ObjectWeapon : MonoBehaviour
         materialsOrig = new();
         materialsCopy = new();
 
+        isSeeThrough = false;
+
         foreach (MeshRenderer renderer in renderers) materialsOrig[renderer] = renderer.sharedMaterials;
     }
 
     public void MakeSeeThrough()
     {
+        if (isSeeThrough) return;
+        isSeeThrough = true;
+
         foreach (Material material in materialsCopy) Destroy(material);
         materialsCopy.Clear();
 
@@ -57,6 +64,9 @@ public class ObjectWeapon : MonoBehaviour
 
     public void MakeOpaque()
     {
+        if (!isSeeThrough) return;
+        isSeeThrough = false;
+        
         foreach (MeshRenderer renderer in renderers)
             if (materialsOrig.TryGetValue(renderer, out Material[] materials)) renderer.sharedMaterials = materials;
 

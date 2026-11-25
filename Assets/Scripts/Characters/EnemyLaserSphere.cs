@@ -88,22 +88,22 @@ public class EnemyLaserSphere : MonoBehaviour
 
         bullet.transform.RecursivelySetLayer(Mathf.RoundToInt(Mathf.Log(layerBulletShoot.value, 2.0f)));
 
-        if (bullet.TryGetComponent<WeaponBullet>(out var w))
+        if (bullet.TryGetComponent<WeaponBullet>(out var b))
         {
-            w.speed = weaponShoot.speedShoot;
+            b.speed = weaponShoot.speedShoot;
 
-            w.damageMin = weaponShoot.damageMinBullet;
-            w.damageMax = weaponShoot.damageMaxBullet;
+            b.damageMin = weaponShoot.damageMinBullet;
+            b.damageMax = weaponShoot.damageMaxBullet;
 
-            w.amtPushHit = weaponShoot.amtPushHit;
-            w.amtDampingHit = weaponShoot.amtDampingHit;
+            b.amtPushHit = weaponShoot.amtPushHit;
+            b.amtDampingHit = weaponShoot.amtDampingHit;
             
-            w.    shakeRecoil = weaponShoot.    shakeRecoil;
-            w.timeShakeRecoil = weaponShoot.timeShakeRecoil;
+            b.    shakeRecoil = weaponShoot.    shakeRecoil;
+            b.timeShakeRecoil = weaponShoot.timeShakeRecoil;
 
-            w.hideBulletHole = weaponShoot.hideBulletHole;
+            b.hideBulletHole = weaponShoot.hideBulletHole;
 
-            w.audioFXImpact = weaponShoot.audioFXImpact;
+            b.audioFXImpact = weaponShoot.audioFXImpact;
         }
 
         bullet.SetActive(true);

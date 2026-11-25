@@ -23,8 +23,8 @@ MonoBehaviour:
   transFocus: 4.2
   amtRecoil: 8.82
   dampingRecoil: 7.2
-  shakeRecoil: 0.144
-  timeShakeRecoil: 0.24
+  shakeRecoil: 0.192
+  timeShakeRecoil: 0.36
   torqueRecoil: {x: -24.4, y: 0, z: 0}
   transRecoil: 8.8
   timeReturnRecoil: 0.09
