@@ -1413,7 +1413,7 @@ MonoBehaviour:
   textGoal: {fileID: 340126385}
   visualFXFire: {fileID: 6132132756604248614, guid: 114121609722c6f4abef4a8f3403aebf, type: 3}
   audioFXFire: {fileID: 11400000, guid: a6034d20b0dd06a429a314f55330ac1c, type: 2}
-  offsetFire: {x: 0, y: 0.35, z: -0.2}
+  offsetFire: {x: 0, y: 0.35, z: -0.1}
 --- !u!114 &178554286
 MonoBehaviour:
   m_ObjectHideFlags: 0
