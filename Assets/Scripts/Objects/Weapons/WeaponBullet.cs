@@ -10,9 +10,12 @@ public class WeaponBullet : MonoBehaviour
     [SerializeField] private float durationMaxSecsLifetime;
 
     [SerializeField] private float distStartCheck;
+    [SerializeField] private float distMaxCheck;
     [SerializeField] private float distHitPopout;
 
     [SerializeField] private GameObject pfHole;
+
+    [SerializeField] private LayerMask layerRaycast;
 
     [NonSerialized] public float speed;
 
@@ -31,7 +34,7 @@ public class WeaponBullet : MonoBehaviour
 
     private void Start()
     {
-        bool willHit = Physics.Raycast(transform.position + transform.forward * distStartCheck, transform.forward, out RaycastHit hit);
+        bool willHit = Physics.Raycast(transform.position + transform.forward * distStartCheck, transform.forward, out RaycastHit hit, distMaxCheck, layerRaycast);
 
         float lifetimeSecs = willHit ? hit.distance / speed : durationMaxSecsLifetime;
 
@@ -49,6 +52,7 @@ public class WeaponBullet : MonoBehaviour
         yield return new WaitForSeconds(delaySecs);
 
         if (target.TryGetComponent<InteractionHit>(out var h)) h.ForceHit();
+        foreach (InteractionDamagable d in target.GetComponentsInChildren<InteractionDamagable>()) d.Damage(Random.Range(damageMin, damageMax));
 
         if (target.TryGetComponent<Rigidbody>(out var b)) b.AddForceAtPosition(transform.forward * amtPushHit, pos, ForceMode.Impulse);
         if (target.TryGetComponent<ControllerMovement>(out var m)) m.ApplyImpulse(transform.forward * amtPushHit, amtDampingHit);
@@ -60,8 +64,6 @@ public class WeaponBullet : MonoBehaviour
 
             c.Shake();
         }
-
-        foreach (InteractionDamagable d in target.GetComponentsInChildren<InteractionDamagable>()) d.Damage(Random.Range(damageMin, damageMax));
 
         if (hideBulletHole)
         {

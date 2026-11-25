@@ -177,8 +177,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponBullet
   durationMaxSecsLifetime: 10.6
   distStartCheck: 0.08
+  distMaxCheck: 128
   distHitPopout: 0.02
   pfHole: {fileID: 4183631473631935896, guid: 0c78d793ad5871d44af0c72a3f2461ed, type: 3}
+  layerRaycast:
+    serializedVersion: 2
+    m_Bits: 7223
 --- !u!33 &-8581665501464751602
 MeshFilter:
   m_ObjectHideFlags: 0

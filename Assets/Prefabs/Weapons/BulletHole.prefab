@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 870750996884483596}
   - component: {fileID: 8245297123423950019}
   - component: {fileID: 1776460880129606681}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: BulletHole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
