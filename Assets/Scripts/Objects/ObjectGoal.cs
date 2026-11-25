@@ -8,7 +8,7 @@ public class ObjectGoal : MonoBehaviour
 
     public void MakeFire()
     {
-        GameObject visualFX = Instantiate(visualFXFire, transform.position + transform.rotation * offsetFire, Quaternion.LookRotation(transform.forward));
+        GameObject visualFX = Instantiate(visualFXFire, transform.position + transform.rotation * offsetFire, Quaternion.LookRotation(transform.up));
         visualFX.transform.SetParent(transform, true);
         visualFX.SetActive(true);
 
