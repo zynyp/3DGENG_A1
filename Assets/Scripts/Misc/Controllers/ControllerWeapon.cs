@@ -179,7 +179,7 @@ public class ControllerWeapon : MonoBehaviour
          
             bullet.SetActive(true);
         }
-        else if (input.Player.Shoot.WasPressedThisFrame() && WeaponCurr.Value.obj.nBullets <= 0) audioFXNoAmmo.Play(transform.position, transform);
+        else if (input.Player.Shoot.WasPressedThisFrame() && (!timeFromShooting || WeaponCurr.Value.obj.nBullets <= 0)) audioFXNoAmmo.Play(transform.position, transform);
     }
 
     private void Focus()
