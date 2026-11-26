@@ -328,6 +328,8 @@ public class ControllerInput : MonoBehaviour
         {
             stateMovement = stateMovement == StateMovement.Sprint ? StateMovement.Normal : StateMovement.Sprint;
             if (stateMovement == StateMovement.Sprint) recoverSprint = false;
+
+            controllerWeapon.MakeOpaque();
         }
 
         bool isSprinting = stateMovement == StateMovement.Sprint;
