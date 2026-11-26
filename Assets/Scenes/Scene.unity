@@ -231,7 +231,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5571134022567915888, guid: 7c4542b535abfb84cacd46a2d421433a, type: 3}
       propertyPath: m_Name
-      value: Ammo (3)
+      value: Ammo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6821,7 +6821,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5571134022567915888, guid: 7c4542b535abfb84cacd46a2d421433a, type: 3}
       propertyPath: m_Name
-      value: Ammo (4)
+      value: Ammo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7988,7 +7988,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5571134022567915888, guid: 7c4542b535abfb84cacd46a2d421433a, type: 3}
       propertyPath: m_Name
-      value: Ammo (5)
+      value: Ammo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10198,7 +10198,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5571134022567915888, guid: 7c4542b535abfb84cacd46a2d421433a, type: 3}
       propertyPath: m_Name
-      value: Ammo (2)
+      value: Ammo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26792,7 +26792,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5571134022567915888, guid: 7c4542b535abfb84cacd46a2d421433a, type: 3}
       propertyPath: m_Name
-      value: Ammo (4)
+      value: Ammo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26979,7 +26979,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5571134022567915888, guid: 7c4542b535abfb84cacd46a2d421433a, type: 3}
       propertyPath: m_Name
-      value: Ammo (3)
+      value: Ammo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36262,7 +36262,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5571134022567915888, guid: 7c4542b535abfb84cacd46a2d421433a, type: 3}
       propertyPath: m_Name
-      value: Ammo (1)
+      value: Ammo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -37221,7 +37221,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5571134022567915888, guid: 7c4542b535abfb84cacd46a2d421433a, type: 3}
       propertyPath: m_Name
-      value: Ammo (2)
+      value: Ammo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
